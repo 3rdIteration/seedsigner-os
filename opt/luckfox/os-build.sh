@@ -2650,6 +2650,7 @@ menu "SeedSigner"
         source "package/python-pygp/Config.in"
         source "package/python-smbus2/Config.in"
         source "package/libraqm/Config.in"
+        source "package/btcrecover/Config.in"
 endmenu
 CONFIGMENU
     fi

@@ -18,7 +18,7 @@ on:
       app_branch:
         description: 'SeedSigner app branch'
         required: false
-        default: 'dev'
+        default: 'btcrecover-seed-typo-demo'
       seedsigner_release_tag:
         description: 'SeedSigner app release tag (overrides app branch if set)'
         required: false
@@ -201,7 +201,7 @@ jobs:
             --smartcard
             ${{ (inputs.variant || 'dev') == 'dev' && '--dev' || '' }}
             --app-repo=${{ inputs.app_repo || 'https://github.com/3rdIteration/seedsigner' }}
-            --app-branch=${{ inputs.seedsigner_release_tag || inputs.app_branch || 'dev' }}
+            --app-branch=${{ inputs.seedsigner_release_tag || inputs.app_branch || 'btcrecover-seed-typo-demo' }}
         run: docker compose up --force-recreate --build --exit-code-from build-images
 
       # actions/cache tars these as the unprivileged runner user, but the
