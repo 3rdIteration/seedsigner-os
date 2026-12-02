@@ -1,0 +1,12 @@
+config BR2_PACKAGE_BTCRECOVER
+	bool "btcrecover"
+	depends on BR2_PACKAGE_PYTHON3
+	help
+	  BTCRecover (3rdIteration fork), trimmed to what seedrecover's
+	  BIP39 path needs. Installed to /opt/btcrecover for the SeedSigner
+	  "Seed typo recovery (BTCRecover)" demo tool, which runs it in a
+	  child process. No extra Python packages are required: secp256k1
+	  comes from embit's bundled libsecp256k1 (via ctypes), hashing from
+	  the Python standard library.
+
+	  https://github.com/3rdIteration/btcrecover
