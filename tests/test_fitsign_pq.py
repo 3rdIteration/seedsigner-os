@@ -2,7 +2,8 @@
 """Tests for the hybrid SLH-DSA signature in fitsign.py (pq-* subcommands).
 
 Uses the synthetic FIT from test_fitsign.py and the committed RSA dev key. The
-PQ key is derived from fixed 48-byte entropy, as a BIP85 child would be.
+PQ key is derived from fixed entropy, as a BIP85 child would be. Default set
+128s; 192s and 256s are exercised end to end too.
 """
 import os, sys, struct, hashlib, shutil, tempfile, unittest, importlib.util, contextlib, io
 from unittest import mock
@@ -223,6 +224,44 @@ class Hybrid(unittest.TestCase):
             buf = bytearray(f.read())
         self.assertEqual(fs.fdt_props(buf)[fs.PQ_NODE]["value"][0], b"\x00" * 7856)
         self.assertEqual(fs.signed_digest(buf), fs.signed_digest(self.pq_then_rsa))
+
+    def test_boot_context_is_the_pinned_one(self):
+        self.assertEqual(fs.PQ_CTX, slhdsa.CTX_BOOT)
+        buf = bytearray(self.pq_then_rsa)
+        sig = fs.fdt_props(buf)[fs.PQ_NODE]["value"][0]
+        # one key may sign both tiers; a boot signature is never a rootfs one
+        self.assertFalse(slhdsa.verify(PQ_PK, fs.signed_digest(buf), sig, slhdsa.CTX_ROOTFS))
+        self.assertTrue(slhdsa.verify(PQ_PK, fs.signed_digest(buf), sig, slhdsa.CTX_BOOT))
+
+    def test_higher_security_sets_roundtrip(self):
+        for algo in ("slh-dsa-sha2-192s", "slh-dsa-sha2-256s"):
+            name, n, size = fs.PQ_ALGOS[algo]
+            sk, pk = slhdsa.keygen_from_entropy(bytes.fromhex("5e" * 3 * n), name)
+            img = self.path(algo + ".img", self.plain)
+            key = self.path(algo + ".key", sk)
+            rc, out = run("pq-sign", img, "--algo", algo, "--pq-key", key, "--key", tf.DEV_KEY)
+            self.assertEqual(rc, 0, out)
+            with open(img, "rb") as f:
+                buf = bytearray(f.read())
+            self.assertEqual(len(fs.fdt_props(buf)[fs.PQ_NODE]["value"][0]), size)
+            self.assertTrue(fs.verify_buf(buf, RSA_N))
+            self.assertEqual(fs.pq_problems(buf, pk, required=True, algo=algo), [])
+            pub = self.path(algo + ".pub", pk)
+            self.assertEqual(run("pq-verify", img, "--pq-pubkey", pub, "--algo", algo,
+                                 "--pubkey", tf.DEV_PUB)[0], 0)
+            # the verifier pins the set from its key: a 128s expectation refuses it
+            self.assertNotEqual(fs.pq_problems(buf, pk, required=True,
+                                               algo="slh-dsa-sha2-128s"), [])
+            self.assertEqual(run("pq-verify", img, "--pq-pubkey", pub,
+                                 "--algo", "slh-dsa-sha2-128s")[0], 2)
+            # and a key of the wrong size is refused rather than misread
+            self.assertNotEqual(fs.pq_problems(buf, PQ_PK, required=True), [])
+            with self.assertRaises(fs.FitError):            # 128s key on a 192s/256s node
+                fs.pq_sign_buf(bytearray(buf), PQ_SK)
+
+    def test_unknown_algo_is_refused(self):
+        with self.assertRaises(fs.FitError):
+            fs.pq_prepare(bytearray(self.plain), "slh-dsa-sha2-128-reduced")
 
     def test_rockchip_totalsize_and_partition_padding(self):
         """Root /totalsize (Rockchip) plus zero padding past it, as uboot.img is

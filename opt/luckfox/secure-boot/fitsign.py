@@ -58,11 +58,11 @@ Pure stdlib.
 
 Optional hybrid post-quantum signature (prototype - no U-Boot verifies it yet):
 
-  pq-prepare   <img> [-o <f>]            add an empty /configurations/conf/pq-signature
+  pq-prepare   <img> [--algo A] [-o <f>] add an empty /configurations/conf/pq-signature
   pq-digest    <img> [-o <f>]            the 32 bytes the PQ key signs (= `digest`)
   pq-sign      <img> --pq-key <k> [--key <pem>] [-o]   SLH-DSA sign (+ RSA re-sign)
   pq-sign      <img> --sig <f> [--pq-pubkey <p>] [-o]  splice an external PQ signature
-  pq-verify    <img> --pq-pubkey <p> [--pubkey <pem>]  check PQ (and RSA) signatures
+  pq-verify    <img> --pq-pubkey <p> [--algo A] [--pubkey <pem>]  check PQ (+ RSA)
 
 See the HYBRID PQ SIGNATURE section below for what is covered and why.
 
@@ -74,12 +74,15 @@ A full offline key swap of the whole chain is therefore:
   fitsign.py  rehash uboot.img  &&  fitsign.py sign uboot.img --key new.key
   fitsign.py  sign   boot.img   --key new.key          # carries no key itself
 
-HYBRID PQ SIGNATURE. An SLH-DSA-SHA2-128s signature (slhdsa.py, FIPS 205) in
-the node /configurations/conf/pq-signature, with properties `algo` =
-"slh-dsa-sha2-128s" and `value` (7856 bytes). It signs the SAME 32-byte
+HYBRID PQ SIGNATURE. An SLH-DSA signature (slhdsa.py, FIPS 205) in the node
+/configurations/conf/pq-signature, with properties `algo` (default
+"slh-dsa-sha2-128s"; also -192s / -256s, and the f sets) and `value` (7856 /
+16224 / 29792 bytes for 128s / 192s / 256s). It signs the SAME 32-byte
 signed_digest() the RSA signature signs, as a pure FIPS 205 message under the
-context string PQ_CTX (domain separation from the rootfs signature, which may
-share the key). It is a hybrid: both must verify; neither replaces the other.
+pinned context string PQ_CTX (so a signature can never be replayed as a rootfs
+one, even if both tiers share a key). It is a hybrid: both must verify; neither
+replaces the other. A verifier pins the parameter set from its key, never
+from the image (pq-verify --algo).
 
   * The node's PROPERTIES are outside the RSA-signed region (the node is not in
     `hashed-nodes`), so once the node exists RSA and PQ can be signed in either
@@ -109,12 +112,22 @@ FDT_BEGIN_NODE, FDT_END_NODE, FDT_PROP, FDT_NOP, FDT_END = 1, 2, 3, 4, 9
 FDT_MAGIC = 0xd00dfeed
 SIG_NODE = "/configurations/conf/signature"
 PQ_NODE = "/configurations/conf/pq-signature"
-PQ_ALGO = "slh-dsa-sha2-128s"
-PQ_PARAMS_NAME = "SLH-DSA-SHA2-128s"
-PQ_SIG_BYTES, PQ_SK_BYTES, PQ_PK_BYTES = 7856, 64, 32
+# node `algo` -> (slhdsa parameter set, n, signature bytes). Standard FIPS 205
+# sets only. Hardcoded so the non-PQ commands never need slhdsa.py;
+# _slhdsa() cross-checks the table against it.
+PQ_ALGOS = {
+    "slh-dsa-sha2-128s": ("SLH-DSA-SHA2-128s", 16, 7856),
+    "slh-dsa-sha2-192s": ("SLH-DSA-SHA2-192s", 24, 16224),
+    "slh-dsa-sha2-256s": ("SLH-DSA-SHA2-256s", 32, 29792),
+    "slh-dsa-sha2-128f": ("SLH-DSA-SHA2-128f", 16, 17088),
+    "slh-dsa-sha2-192f": ("SLH-DSA-SHA2-192f", 24, 35664),
+    "slh-dsa-sha2-256f": ("SLH-DSA-SHA2-256f", 32, 49856),
+}
+PQ_DEFAULT_ALGO = "slh-dsa-sha2-128s"
 # FIPS 205 context string. Fixed, never read from the image: an attacker-chosen
 # context would be a domain-separation bypass.
-PQ_CTX = b"seedsigner-fit-v1"
+# (= slhdsa.CTX_BOOT; the rootfs tier uses CTX_ROOTFS, so one key may serve both)
+PQ_CTX = b"seedsigner-luckfox-boot-v1"
 
 
 class FitError(RkError):
@@ -642,8 +655,17 @@ def _slhdsa():
         import slhdsa
     except ImportError:
         raise FitError("PQ commands need slhdsa.py beside fitsign.py")
-    assert slhdsa.PARAMS[PQ_PARAMS_NAME].sig_bytes == PQ_SIG_BYTES
+    assert slhdsa.CTX_BOOT == PQ_CTX
+    for name, n, size in PQ_ALGOS.values():
+        assert (slhdsa.PARAMS[name].n, slhdsa.PARAMS[name].sig_bytes) == (n, size)
     return slhdsa
+
+
+def _pq_algo(algo):
+    try:
+        return PQ_ALGOS[algo]
+    except KeyError:
+        raise FitError("unsupported PQ algo %r (have: %s)" % (algo, ", ".join(PQ_ALGOS)))
 
 
 def _fdt_prop_bytes(nameoff, value):
@@ -651,16 +673,19 @@ def _fdt_prop_bytes(nameoff, value):
     return b + b"\x00" * (-len(b) % 4)
 
 
-def pq_prepare(buf):
-    """Return a NEW FIT with an empty pq-signature node added to the signed
-    configuration. The node changes the tree structure, which IS hashed, so any
-    existing RSA signature is stale afterwards: prepare first, then sign both.
+def pq_prepare(buf, algo=PQ_DEFAULT_ALGO):
+    """Return a NEW FIT with an empty pq-signature node for `algo` added to the
+    signed configuration. The node changes the tree structure, which IS hashed,
+    so any existing RSA signature is stale afterwards: prepare first, then sign
+    both.
 
-    The FDT grows by ~7.9 KiB. External payloads (mkimage -E, `data-position`)
-    that would now overlap it are moved up by a 0x200-aligned delta, with their
+    The FDT grows by the signature size (7.9 KiB for 128s, up to 29 KiB for
+    256s). External payloads (mkimage -E, `data-position`) that would now
+    overlap it are moved up by a 0x200-aligned delta, with their
     `data-position` and the root `/totalsize` updated; trailing zero padding
     (uboot.img is padded to its partition) absorbs the growth where it can.
     """
+    _name, _n, sig_bytes = _pq_algo(algo)
     props = fdt_props(buf)
     if PQ_NODE in props:
         raise FitError("%s already exists" % PQ_NODE)
@@ -674,7 +699,7 @@ def pq_prepare(buf):
         raise FitError("strings block does not directly follow the structure block")
     conf = PQ_NODE.rsplit("/", 1)[0]
     at = None
-    for kind, path, _n, s, _e in fdt_tokens(buf):
+    for kind, path, _n2, s, _e in fdt_tokens(buf):
         if kind == "end" and path == conf:
             at = s
     if at is None:
@@ -694,8 +719,8 @@ def pq_prepare(buf):
 
     name = PQ_NODE.rsplit("/", 1)[1].encode() + b"\x00"
     node = struct.pack(">I", FDT_BEGIN_NODE) + name + b"\x00" * (-len(name) % 4)
-    node += _fdt_prop_bytes(soff("algo"), PQ_ALGO.encode() + b"\x00")
-    node += _fdt_prop_bytes(soff("value"), b"\x00" * PQ_SIG_BYTES)
+    node += _fdt_prop_bytes(soff("algo"), algo.encode() + b"\x00")
+    node += _fdt_prop_bytes(soff("value"), b"\x00" * sig_bytes)
     node += struct.pack(">I", FDT_END_NODE)
 
     fdt = bytearray(buf[:at]) + node + bytes(buf[at:h["off_strings"]]) + strings
@@ -727,20 +752,19 @@ def pq_prepare(buf):
 
 
 def _pq_node(buf):
-    """The pq-signature node's properties, or None. Raises if it is malformed."""
+    """(props, algo) of the pq-signature node, or None. Raises if malformed."""
     pq = fdt_props(buf).get(PQ_NODE)
     if pq is None:
         return None
     algo = pq.get("algo", (b"", 0))[0].rstrip(b"\x00").decode("latin1")
-    if algo != PQ_ALGO:
-        raise FitError("%s has algo %r; only %r is supported" % (PQ_NODE, algo, PQ_ALGO))
-    if len(pq.get("value", (b"", 0))[0]) != PQ_SIG_BYTES:
-        raise FitError("%s value must be %d bytes" % (PQ_NODE, PQ_SIG_BYTES))
+    _name, _n, sig_bytes = _pq_algo(algo)
+    if len(pq.get("value", (b"", 0))[0]) != sig_bytes:
+        raise FitError("%s value must be %d bytes for %s" % (PQ_NODE, sig_bytes, algo))
     hashed = signature_node(buf).get("hashed-nodes", (b"", 0))[0].split(b"\x00")
     if PQ_NODE.encode() in hashed:
         raise FitError("%s is listed in hashed-nodes: its value would sit inside the "
                        "RSA-signed region, making the two signatures circular" % PQ_NODE)
-    return pq
+    return pq, algo
 
 
 def pq_message(buf):
@@ -752,63 +776,91 @@ def pq_message(buf):
 
 
 def pq_splice(buf, value):
-    pq = _pq_node(buf)
-    if pq is None:
+    got = _pq_node(buf)
+    if got is None:
         raise FitError("no %s node - run pq-prepare first" % PQ_NODE)
-    raw, off = pq["value"]
+    raw, off = got[0]["value"]
     if len(value) != len(raw):
         raise FitError("PQ signature is %d bytes, expected %d" % (len(value), len(raw)))
     buf[off:off + len(value)] = value
 
 
 def pq_sign_buf(buf, sk):
-    """SLH-DSA-sign a prepared FIT in place. Deterministic (FIPS 205
-    opt_rand = PK.seed), and it reads only the RSA-signed region, so it gives the
-    same bytes whether RSA was signed before, after, or not at all."""
+    """SLH-DSA-sign a prepared FIT in place, with the parameter set its node
+    names. Deterministic (FIPS 205 opt_rand = PK.seed), and it reads only the
+    RSA-signed region, so it gives the same bytes whether RSA was signed
+    before, after, or not at all - and on any device holding the same key."""
     slh = _slhdsa()
+    got = _pq_node(buf)
+    if got is None:
+        raise FitError("no %s node - run pq-prepare first" % PQ_NODE)
+    name, n, _size = _pq_algo(got[1])
+    if len(sk) != 4 * n:
+        raise FitError("a %s private key is %d bytes, got %d" % (got[1], 4 * n, len(sk)))
     zero_fdt_padding(buf)                  # changes no hashed byte; reproducibility
-    sig = slh.sign(bytes(sk), pq_message(buf), PQ_CTX, params=PQ_PARAMS_NAME)
+    sig = slh.sign(bytes(sk), pq_message(buf), PQ_CTX, params=name)
     pq_splice(buf, sig)
-    if pq_problems(buf, slh.public_key(bytes(sk), PQ_PARAMS_NAME), required=True):
+    if pq_problems(buf, slh.public_key(bytes(sk), name), required=True):
         raise FitError("internal error: freshly made PQ signature does not verify")
     return sig
 
 
-def pq_problems(buf, pq_pk, required=False):
+def pq_problems(buf, pq_pk, required=False, algo=None):
     """[] when the PQ signature is good - or absent and not `required`, so a
-    FIT with no PQ node passes unchanged. The RSA half is verify_buf()'s job."""
+    FIT with no PQ node passes unchanged. `algo` pins the expected parameter
+    set (the verifier's key knows its own; never trust the image to choose).
+    The RSA half is verify_buf()'s job."""
     try:
-        pq = _pq_node(buf)
+        got = _pq_node(buf)
     except FitError as e:
         return [str(e)]
-    if pq is None:
+    if got is None:
         return ["no %s node" % PQ_NODE] if required else []
+    pq, node_algo = got
+    if algo is not None and node_algo != algo:
+        return ["%s is %s, expected %s" % (PQ_NODE, node_algo, algo)]
+    name, n, _size = PQ_ALGOS[node_algo]
+    if len(pq_pk) != 2 * n:
+        return ["a %s public key is %d bytes, got %d" % (node_algo, 2 * n, len(pq_pk))]
     if not _slhdsa().verify(bytes(pq_pk), signed_digest(buf), pq["value"][0], PQ_CTX,
-                            params=PQ_PARAMS_NAME):
+                            params=name):
         return ["SLH-DSA signature does not verify"]
     return []
 
 
-def _load_pq(path, want):
+def _load_pq(path, sizes):
+    """A key/signature file, raw or hex, of any length in `sizes`."""
     with open(path, "rb") as f:
-        return _slhdsa()._key_bytes(f.read(), want)
+        raw = f.read()
+    if len(raw) in sizes:
+        return raw
+    try:
+        b = bytes.fromhex(raw.decode("ascii").strip())
+    except (UnicodeDecodeError, ValueError):
+        b = b""
+    if len(b) not in sizes:
+        raise FitError("%s: expected %s bytes (raw or hex)"
+                       % (path, " / ".join(str(x) for x in sorted(sizes))))
+    return b
 
 
 def cmd_pq_prepare(a):
-    buf = pq_prepare(read(a.image))
+    buf = pq_prepare(read(a.image), a.algo)
     dst = write_out(buf, a.image, a.out)
-    print("added %s to %s; sign it now with pq-sign and sign (RSA), in either order"
-          % (PQ_NODE, dst))
+    print("added %s (%s) to %s; sign it now with pq-sign and sign (RSA), in either "
+          "order" % (PQ_NODE, a.algo, dst))
     return 0
 
 
 def cmd_pq_digest(a):
-    d = pq_message(read(a.image))
+    buf = read(a.image)
+    d = pq_message(buf)
+    algo = _pq_node(buf)[1]
     if a.out:
         with open(a.out, "wb") as f:
             f.write(d)
-        print("wrote %s (%d bytes); sign it with SLH-DSA-SHA2-128s, context %r"
-              % (a.out, len(d), PQ_CTX.decode()))
+        print("wrote %s (%d bytes); sign it with %s, pure mode, context %r"
+              % (a.out, len(d), PQ_ALGOS[algo][0], PQ_CTX.decode()))
     else:
         print(d.hex())
     return 0
@@ -817,27 +869,25 @@ def cmd_pq_digest(a):
 def cmd_pq_sign(a):
     buf = read(a.image)
     if _pq_node(buf) is None:
-        buf = pq_prepare(buf)
-        print("added %s - the structure changed, so the RSA signature must be (re)made "
-              "after this" % PQ_NODE)
+        buf = pq_prepare(buf, a.algo)
+        print("added %s (%s) - the structure changed, so the RSA signature must be "
+              "(re)made after this" % (PQ_NODE, a.algo))
+    algo = _pq_node(buf)[1]
+    _name, n, size = PQ_ALGOS[algo]
     if a.pq_key:
-        pq_sign_buf(buf, _load_pq(a.pq_key, PQ_SK_BYTES))
-        how = "signed (verified)"
+        pq_sign_buf(buf, _load_pq(a.pq_key, {4 * n}))
+        how = "signed with %s (verified)" % algo
     else:
-        with open(a.sig, "rb") as f:
-            value = f.read()
-        if len(value) != PQ_SIG_BYTES:
-            value = _slhdsa()._key_bytes(value, PQ_SIG_BYTES)
-        pq_splice(buf, value)
+        pq_splice(buf, _load_pq(a.sig, {size}))
         if a.pq_pubkey:
-            p = pq_problems(buf, _load_pq(a.pq_pubkey, PQ_PK_BYTES), required=True)
+            p = pq_problems(buf, _load_pq(a.pq_pubkey, {2 * n}), required=True)
             if p:
                 raise FitError("spliced PQ signature does NOT verify: %s" % "; ".join(p))
         how = "spliced" + (" (verified)" if a.pq_pubkey else " (NOT verified)")
     if a.key:
         _algo_check(signature_node(buf), a.image)
-        n, _e, d = load_privkey(a.key)
-        sign_buf(buf, n, d)
+        n_, _e, d = load_privkey(a.key)
+        sign_buf(buf, n_, d)
         how += " + RSA re-signed"
     print("PQ %s: %s" % (how, write_out(buf, a.image, a.out)))
     return 0
@@ -845,7 +895,8 @@ def cmd_pq_sign(a):
 
 def cmd_pq_verify(a):
     buf = read(a.image)
-    problems = pq_problems(buf, _load_pq(a.pq_pubkey, PQ_PK_BYTES), required=True)
+    pk = _load_pq(a.pq_pubkey, {2 * n for _nm, n, _s in PQ_ALGOS.values()})
+    problems = pq_problems(buf, pk, required=True, algo=a.algo)
     if a.pubkey:
         _algo_check(signature_node(buf), a.image)
         if not verify_buf(buf, load_pubkey(a.pubkey)[0]):
@@ -855,8 +906,8 @@ def cmd_pq_verify(a):
         for p in problems:
             print("   - %s" % p)
         return 2
-    print("OK: %s carries a valid SLH-DSA-SHA2-128s signature%s over its FIT metadata"
-          % (a.image, " and a valid RSA-PSS signature" if a.pubkey else ""))
+    print("OK: %s carries a valid %s signature%s over its FIT metadata"
+          % (a.image, _pq_node(buf)[1], " and a valid RSA-PSS signature" if a.pubkey else ""))
     return 0
 
 
@@ -888,17 +939,22 @@ def main(argv=None):
     sk.add_argument("--pubkey", required=True, help="the new RSA public key PEM")
     sk.add_argument("--old-pubkey", required=True, help="the key currently embedded")
     add("canonicalise", cmd_canonicalise, out=True)
-    add("pq-prepare", cmd_pq_prepare, out=True)
+    pp = add("pq-prepare", cmd_pq_prepare, out=True)
+    pp.add_argument("--algo", default=PQ_DEFAULT_ALGO, choices=list(PQ_ALGOS))
     pd = add("pq-digest", cmd_pq_digest)
     pd.add_argument("-o", "--out", help="write the raw 32 bytes here")
     ps = add("pq-sign", cmd_pq_sign, out=True)
     g = ps.add_mutually_exclusive_group(required=True)
-    g.add_argument("--pq-key", help="SLH-DSA-SHA2-128s private key (64 bytes, raw or hex)")
-    g.add_argument("--sig", help="an externally made PQ signature (7856 bytes, raw or hex)")
+    g.add_argument("--pq-key", help="SLH-DSA private key (4n bytes, raw or hex)")
+    g.add_argument("--sig", help="an externally made PQ signature (raw or hex)")
     ps.add_argument("--pq-pubkey", help="with --sig: verify the result against this key")
     ps.add_argument("--key", help="also (re-)sign RSA with this private key PEM")
+    ps.add_argument("--algo", default=PQ_DEFAULT_ALGO, choices=list(PQ_ALGOS),
+                    help="parameter set when the node does not exist yet")
     pv = add("pq-verify", cmd_pq_verify)
-    pv.add_argument("--pq-pubkey", required=True, help="SLH-DSA public key (32 bytes)")
+    pv.add_argument("--pq-pubkey", required=True, help="SLH-DSA public key (2n bytes)")
+    pv.add_argument("--algo", choices=list(PQ_ALGOS),
+                    help="require this parameter set (default: the node's own)")
     pv.add_argument("--pubkey", help="also check the RSA signature against this PEM")
 
     a = p.parse_args(argv)

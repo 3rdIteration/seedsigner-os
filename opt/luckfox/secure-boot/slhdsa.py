@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""slhdsa.py - SLH-DSA (FIPS 205) for the SHA2 category-1 parameter sets.
+"""slhdsa.py - SLH-DSA (FIPS 205), the six SHA2 parameter sets.
 
-A pure-stdlib implementation of SLH-DSA-SHA2-128s and SLH-DSA-SHA2-128f, the
-stateless hash-based signature standardised in FIPS 205 (August 2024). It is
+A pure-stdlib implementation of SLH-DSA-SHA2-{128,192,256}{s,f}, the stateless
+hash-based signature standardised in FIPS 205 (August 2024). The "s" (small)
+sets are the default: "f" only signs faster, with bigger signatures, and is no
+more robust. It is
 the post-quantum half of a HYBRID signature (see fitsign.py `pq-sign`): it is
 only ever used alongside the existing RSA-PSS / Ed25519 signatures, never in
 place of them, so a bug here can cost availability, never the classical
@@ -15,16 +17,23 @@ device, and re-using a one-time-key index there is a total break. SLH-DSA has
 no state to lose.
 
 KEYS FROM A SEED. FIPS 205 key generation takes three n-byte seeds (SK.seed,
-SK.prf, PK.seed). keygen_from_entropy() splits 3n = 48 bytes of entropy (e.g. a
-BIP85-derived 48-byte HEX child) into them in that order, so the same entropy
-always yields the same key pair on any device.
+SK.prf, PK.seed). keygen_from_entropy() splits 3n bytes of entropy (48 / 72 /
+96 for the 128 / 192 / 256 sets, e.g. a BIP85-derived HEX child) into them in
+that order, so the same entropy always yields the same key pair on any device.
+
+KEY REUSE IS SAFE. Every set here is a standard FIPS 205 set, rated for up to
+2^64 signatures per key, and stateless: there is no index to reuse. Signing is
+deterministic, so re-signing the same message - on another device, or after
+re-deriving the key from its seed - reproduces the same signature, which
+reveals nothing new. Each use of a key is domain-separated by a pinned context
+string (CTX_BOOT, CTX_ROOTFS).
 
 DETERMINISTIC SIGNING. sign() defaults to the FIPS 205 deterministic variant
 (opt_rand = PK.seed), so the same key, message and context always produce the
 same signature bytes - which is what keeps a signed build reproducible.
 
-VALIDATED against the NIST ACVP-Server FIPS 205 vectors (keyGen, sigGen,
-sigVer), see tests/test_slhdsa.py. Do not change this file without re-running
+VALIDATED, for every set in PARAMS, against the NIST ACVP-Server FIPS 205
+vectors (keyGen, sigGen, sigVer), see tests/test_slhdsa.py. Do not change this file without re-running
 them.
 
 NOT CONSTANT-TIME. Python cannot promise that; this is for an offline signing
@@ -69,11 +78,25 @@ class Params:
         self.sig_bytes = n * (1 + k * (1 + a) + h + d * self.len)
 
 
-PARAMS = {
-    "SLH-DSA-SHA2-128s": Params("SLH-DSA-SHA2-128s", 16, 63, 7, 9, 12, 14, 4, 30),
-    "SLH-DSA-SHA2-128f": Params("SLH-DSA-SHA2-128f", 16, 66, 22, 3, 6, 33, 4, 34),
-}
+# Only the standard FIPS 205 sets, each rated for up to 2^64 signatures per
+# key. No reduced-signature-count variant is (or should be) added here.
+PARAMS = {q.name: q for q in (
+    #      name                 n   h   d  h'  a   k  lg_w m
+    Params("SLH-DSA-SHA2-128s", 16, 63, 7, 9, 12, 14, 4, 30),
+    Params("SLH-DSA-SHA2-128f", 16, 66, 22, 3, 6, 33, 4, 34),
+    Params("SLH-DSA-SHA2-192s", 24, 63, 7, 9, 14, 17, 4, 39),
+    Params("SLH-DSA-SHA2-192f", 24, 66, 22, 3, 8, 33, 4, 42),
+    Params("SLH-DSA-SHA2-256s", 32, 64, 8, 8, 14, 22, 4, 47),
+    Params("SLH-DSA-SHA2-256f", 32, 68, 17, 4, 9, 35, 4, 49),
+)}
 DEFAULT = "SLH-DSA-SHA2-128s"
+
+# FIPS 205 context strings, one per use of a key. Pinned forever: changing one
+# invalidates every signature made under it. Because the context is bound into
+# the signed message (0x00 || len(ctx) || ctx || M), a signature made for one
+# tier never verifies as the other, even when both tiers share a key.
+CTX_BOOT = b"seedsigner-luckfox-boot-v1"        # FIT region digest (fitsign.py)
+CTX_ROOTFS = b"seedsigner-luckfox-rootfs-v1"    # rootfs pre-hash (future)
 
 # ADRS types (FIPS 205 §4.2)
 WOTS_HASH, WOTS_PK, TREE, FORS_TREE, FORS_ROOTS, WOTS_PRF, FORS_PRF = range(7)
@@ -109,30 +132,50 @@ def _base_2b(x, b, out_len):
     return out
 
 
-def _mgf1_sha256(seed, length):
+def _mgf1(hf, seed, length):
     out = b""
     c = 0
     while len(out) < length:
-        out += hashlib.sha256(seed + c.to_bytes(4, "big")).digest()
+        out += hf(seed + c.to_bytes(4, "big")).digest()
         c += 1
     return out[:length]
+
+
+def _big_hash(p):
+    """SHA-256 for category 1 (n = 16); SHA-512 for categories 3 and 5, where
+    FIPS 205 §11.2.2 switches H_msg, PRF_msg, H and T_l (but NOT F or PRF)."""
+    return hashlib.sha256 if p.n == 16 else hashlib.sha512
 
 
 # --- the tweakable hash context ---------------------------------------------
 
 class _Ctx:
-    """One (parameter set, PK.seed) pair. F, H, T_l and PRF all start with
-    SHA-256(PK.seed || 0^(64-n)), exactly one compression block, so it is
-    hashed once and copied (FIPS 205 §11.2.1 for n = 16)."""
+    """One (parameter set, PK.seed) pair. Every tweakable hash starts with
+    PK.seed padded to exactly one compression block, so that block is hashed
+    once and copied (FIPS 205 §11.2):
+
+      F, PRF  Trunc_n(SHA-256(PK.seed || 0^(64-n)  || ADRS^c || m))   all sets
+      H, T_l  the same with SHA-512 and 0^(128-n) for n = 24 / 32, SHA-256
+              (identical to F) for n = 16."""
 
     def __init__(self, p, pk_seed, sk_seed=None):
         self.p, self.n = p, p.n
         self.pk_seed, self.sk_seed = pk_seed, sk_seed
         self._st = hashlib.sha256(pk_seed + b"\x00" * (64 - p.n))
+        if p.n == 16:
+            self._sth = self._st
+        else:
+            self._sth = hashlib.sha512(pk_seed + b"\x00" * (128 - p.n))
 
     def th(self, adrs_c, m):
-        """F / H / T_l / PRF: Trunc_n(SHA-256(PK.seed || pad || ADRS^c || m))."""
+        """F / PRF."""
         h = self._st.copy()
+        h.update(adrs_c + m)
+        return h.digest()[:self.n]
+
+    def thh(self, adrs_c, m):
+        """H / T_l."""
+        h = self._sth.copy()
         h.update(adrs_c + m)
         return h.digest()[:self.n]
 
@@ -155,7 +198,7 @@ class _Ctx:
         for i in range(p.len):
             sk = self.th(_adrs(layer, tree, WOTS_PRF, kp, i, 0), self.sk_seed)
             tmp.append(self._chain(sk, 0, w1, _adrs(layer, tree, WOTS_HASH, kp, i, 0)[:-4]))
-        return self.th(_adrs(layer, tree, WOTS_PK, kp), b"".join(tmp))
+        return self.thh(_adrs(layer, tree, WOTS_PK, kp), b"".join(tmp))
 
     def _wots_msg(self, m):
         p = self.p
@@ -180,7 +223,7 @@ class _Ctx:
         for i, mi in enumerate(self._wots_msg(m)):
             tmp.append(self._chain(sig[i * n:(i + 1) * n], mi, w1 - mi,
                                    _adrs(layer, tree, WOTS_HASH, kp, i, 0)[:-4]))
-        return self.th(_adrs(layer, tree, WOTS_PK, kp), b"".join(tmp))
+        return self.thh(_adrs(layer, tree, WOTS_PK, kp), b"".join(tmp))
 
     # --- XMSS (FIPS 205 §6) ----------------------------------------------
 
@@ -193,7 +236,7 @@ class _Ctx:
         auth = []
         for z in range(1, hp + 1):
             auth.append(level[(idx >> (z - 1)) ^ 1])
-            level = [self.th(_adrs(layer, tree, TREE, 0, z, i),
+            level = [self.thh(_adrs(layer, tree, TREE, 0, z, i),
                              level[2 * i] + level[2 * i + 1])
                      for i in range(len(level) // 2)]
         return auth, level[0]
@@ -209,10 +252,10 @@ class _Ctx:
             a = auth[k * n:(k + 1) * n]
             if (idx >> k) & 1 == 0:
                 ti >>= 1
-                node = self.th(_adrs(layer, tree, TREE, 0, k + 1, ti), node + a)
+                node = self.thh(_adrs(layer, tree, TREE, 0, k + 1, ti), node + a)
             else:
                 ti = (ti - 1) >> 1
-                node = self.th(_adrs(layer, tree, TREE, 0, k + 1, ti), a + node)
+                node = self.thh(_adrs(layer, tree, TREE, 0, k + 1, ti), a + node)
         return node
 
     # --- hypertree (FIPS 205 §7) -----------------------------------------
@@ -258,7 +301,7 @@ class _Ctx:
             for z in range(1, p.a + 1):
                 out.append(level[(ix >> (z - 1)) ^ 1])
                 zb = i << (p.a - z)
-                level = [self.th(_adrs(0, idx_tree, FORS_TREE, kp, z, zb + t),
+                level = [self.thh(_adrs(0, idx_tree, FORS_TREE, kp, z, zb + t),
                                  level[2 * t] + level[2 * t + 1])
                          for t in range(len(level) // 2)]
         return b"".join(out)
@@ -276,22 +319,23 @@ class _Ctx:
                 a = part[(j + 1) * n:(j + 2) * n]
                 if (ix >> j) & 1 == 0:
                     ti >>= 1
-                    node = self.th(_adrs(0, idx_tree, FORS_TREE, kp, j + 1, ti), node + a)
+                    node = self.thh(_adrs(0, idx_tree, FORS_TREE, kp, j + 1, ti), node + a)
                 else:
                     ti = (ti - 1) >> 1
-                    node = self.th(_adrs(0, idx_tree, FORS_TREE, kp, j + 1, ti), a + node)
+                    node = self.thh(_adrs(0, idx_tree, FORS_TREE, kp, j + 1, ti), a + node)
             roots.append(node)
-        return self.th(_adrs(0, idx_tree, FORS_ROOTS, kp), b"".join(roots))
+        return self.thh(_adrs(0, idx_tree, FORS_ROOTS, kp), b"".join(roots))
 
 
-# --- message hashing (FIPS 205 §11.2.1, n = 16) ------------------------------
+# --- message hashing (FIPS 205 §11.2.1 / §11.2.2) ----------------------------
 
 def _h_msg(p, r, pk_seed, pk_root, m):
-    return _mgf1_sha256(r + pk_seed + hashlib.sha256(r + pk_seed + pk_root + m).digest(), p.m)
+    hf = _big_hash(p)
+    return _mgf1(hf, r + pk_seed + hf(r + pk_seed + pk_root + m).digest(), p.m)
 
 
 def _prf_msg(p, sk_prf, opt_rand, m):
-    return hmac.new(sk_prf, opt_rand + m, hashlib.sha256).digest()[:p.n]
+    return hmac.new(sk_prf, opt_rand + m, _big_hash(p)).digest()[:p.n]
 
 
 def _split_digest(p, digest):
@@ -458,22 +502,26 @@ def _bench(rounds):
     print("python %s on %s (%s)" % (platform.python_version(), platform.machine(),
                                     platform.platform()))
     calls = [0]
-    real = _Ctx.th, _Ctx._chain
+    real = _Ctx.th, _Ctx.thh, _Ctx._chain
 
     def th(self, adrs_c, m):
         calls[0] += 1
         return real[0](self, adrs_c, m)
 
+    def thh(self, adrs_c, m):
+        calls[0] += 1
+        return real[1](self, adrs_c, m)
+
     def chain(self, x, start, steps, prefix):
         calls[0] += steps
-        return real[1](self, x, start, steps, prefix)
+        return real[2](self, x, start, steps, prefix)
 
     msg = hashlib.sha256(b"bench").digest()
-    for name in sorted(PARAMS, reverse=True):
+    for name in sorted(PARAMS, key=lambda k: (k[-1] != "s", k)):
         p = PARAMS[name]
         best = {}
         for r in range(rounds):
-            ent = hashlib.sha256(b"%d" % r).digest() + bytes(16)
+            ent = hashlib.shake_256(b"%d" % r).digest(3 * p.n)
             t = time.perf_counter()
             sk, pk = keygen_from_entropy(ent, p)
             best["keygen"] = min(best.get("keygen", 1e9), time.perf_counter() - t)
@@ -484,18 +532,18 @@ def _bench(rounds):
             if not verify(pk, msg, sig, params=p):
                 raise SlhDsaError("self-check failed")
             best["verify"] = min(best.get("verify", 1e9), time.perf_counter() - t)
-        _Ctx.th, _Ctx._chain = th, chain
+        _Ctx.th, _Ctx.thh, _Ctx._chain = th, thh, chain
         try:
             counts = {}
-            for op, fn in (("keygen", lambda: keygen_from_entropy(bytes(48), p)),
+            for op, fn in (("keygen", lambda: keygen_from_entropy(bytes(3 * p.n), p)),
                            ("sign", lambda: sign(sk, msg, params=p)),
                            ("verify", lambda: verify(pk, msg, sig, params=p))):
                 calls[0] = 0
                 fn()
                 counts[op] = calls[0]
         finally:
-            _Ctx.th, _Ctx._chain = real
-        print("%s  sig %d B  pk %d B" % (name, p.sig_bytes, 2 * p.n))
+            _Ctx.th, _Ctx.thh, _Ctx._chain = real
+        print("%s  sig %d B  pk %d B  sk %d B" % (name, p.sig_bytes, 2 * p.n, 4 * p.n))
         for op in ("keygen", "sign", "verify"):
             print("   %-7s %9.3f s   %9d hash calls   %.2f us/call"
                   % (op, best[op], counts[op], 1e6 * best[op] / max(counts[op], 1)))
