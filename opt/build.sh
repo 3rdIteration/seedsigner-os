@@ -141,6 +141,7 @@ compile_translations_and_fonts() {
 
   # See the pinned pip install below for why this is not simply "latest".
   local fonttools_version="4.64.0"
+  local babel_version="2.18.0"
 
   # create virtual env to compile translation files and slim down font files
   virtualenv .translation-venv
@@ -155,7 +156,12 @@ compile_translations_and_fonts() {
   # (4.63.0 vs 4.64.0 differ by 532-550 bytes per CJK font with byte-identical
   # glyf/cmap/GSUB), so an unpinned install makes the rootfs hash depend on when
   # the build ran. Keep in lockstep with opt/luckfox/compile-translations.sh.
-  retry_network "pip install babel" pip install babel || exit
+  #
+  # babel is PINNED for the same reason: it writes its own version into the
+  # header of compiled .mo files ("Generated-By: Babel x.y.z", seen in the
+  # ca/id/tr catalogs), so a new Babel release changes the rootfs and with it
+  # the kernel build-id. 2.18.0 is what the SeSi-0.8.7+ShSi-B13 images used.
+  retry_network "pip install babel" pip install "babel==${babel_version}" || exit
   retry_network "pip install fonttools" pip install "fonttools==${fonttools_version}" || exit
   retry_network "pip install -e ." pip install -e . || exit
 
