@@ -2,7 +2,7 @@
 # Verify that the STOCK upstream SeedSigner release images are reproducible from CI.
 #
 # Dispatches the app repo's "Build Pi & Lafrite" workflow (build-buildroot.yml)
-# with the *upstream* repos (seedsigner/seedsigner + seedsigner/seedsigner-os)
+# with the *upstream* repos (SeedSigner/seedsigner + SeedSigner/seedsigner-os)
 # and smartcard disabled, i.e. a stock build with no SeedKeeper additions. The
 # app is cloned inside build.sh with the authentic repo URL and branch, so
 # version.json records fork=SeedSigner and name=<source-ref> exactly like the
@@ -42,8 +42,8 @@ APP_REF="${1:?usage: stock-verify.sh <app-ref> <os-ref> [options]}"
 OS_REF="${2:?usage: stock-verify.sh <app-ref> <os-ref> [options]}"
 shift 2
 
-UPSTREAM_APP="seedsigner/seedsigner"
-UPSTREAM_OS="seedsigner/seedsigner-os"
+UPSTREAM_APP="SeedSigner/seedsigner"
+UPSTREAM_OS="SeedSigner/seedsigner-os"
 WF_REPO="3rdIteration/seedsigner"
 BOARDS="pi0 pi02w pi2 pi4"
 EXPECT_FILE=""

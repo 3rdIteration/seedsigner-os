@@ -258,8 +258,8 @@ On a production mismatch, in order of likelihood:
 
 To verify the **official upstream** release hashes (e.g. "does SeedSigner/seedsigner's published
 `seedsigner_os.X.Y.Z.pi0.img` hash reproduce from the pinned refs?"), use `stock-verify.sh`. It
-dispatches the app repo's `build-buildroot.yml` with `app-repo=seedsigner/seedsigner`,
-`os-repo=seedsigner/seedsigner-os`, `smartcard=false`, `dev=false` — a stock build with no SeedKeeper
+dispatches the app repo's `build-buildroot.yml` with `app-repo=SeedSigner/seedsigner`,
+`os-repo=SeedSigner/seedsigner-os`, `smartcard=false`, `dev=false` — a stock build with no SeedKeeper
 additions — waits for every board, collects the `sha256sum` outputs from the run logs into a manifest,
 and optionally compares against expected hashes:
 
@@ -279,6 +279,11 @@ proved byte-identical; cpio mtimes are pinned).
 
 Gotchas specific to this path:
 
+- **Owner casing is load-bearing.** `version.json`'s `fork` field is parsed verbatim from the clone
+  URL's owner, so the `app-repo` must be spelled exactly as the devs spelled theirs
+  (`SeedSigner/seedsigner`, capital `S`). A lowercase `seedsigner` changes one byte in
+  `version.json` and desyncs every whole-image hash. (Verified: the 0.8.8 repro matched all four Pi
+  boards only with the canonical casing.)
 - **Pass the OS tag's commit SHA, not the tag name.** Upstream sometimes has a branch AND a tag with
   the same name (e.g. `0.8.8`), which resolve ambiguously; the release images were built from the
   **tag** commit, which may be ahead of the branch tip.
