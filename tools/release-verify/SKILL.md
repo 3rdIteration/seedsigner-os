@@ -1,6 +1,6 @@
 ---
 name: release-verify
-description: Cut and verify a paired SeedSigner/SeedSignerOS release (tag SeSi-X.Y.Z+ShSi-Bnn[-pre]) end to end — version bump, submodule pin, docs/screenshots, prereleases + tags, CI dispatch, and local rebuild with byte-identical SHA-256 verification. Use when the user mentions a release tag, cutting/making a release, reproducible builds, hash verification, or "does my local build match CI" for seedsigner-os.
+description: Cut and verify a paired SeedSigner/SeedSignerOS release (tag SeSi-X.Y.Z+ShSi-Bnn[-pre]) end to end — version bump, submodule pin, docs/screenshots, prereleases + tags, CI dispatch, and local rebuild with byte-identical SHA-256 verification. Also covers verifying STOCK upstream release hashes (no smartcard). Use when the user mentions a release tag, cutting/making a release, reproducible builds, hash verification, upstream release hash repro, or "does my local build match CI" for seedsigner-os.
 ---
 
 # SeedSigner / SeedSignerOS Release Ceremony & Verification
@@ -253,6 +253,42 @@ On a production mismatch, in order of likelihood:
 3. **App ref drift** — wrong tag/branch changes app code *and* image filenames.
 4. Real non-determinism — `python3 tools/imgdiff.py local.img ci.img` (Pi/Lafrite only; NAND is not
    imgdiff-able — compare the per-file `sha256sums.txt` inside the bundles).
+
+## Stock upstream verification (no smartcard)
+
+To verify the **official upstream** release hashes (e.g. "does SeedSigner/seedsigner's published
+`seedsigner_os.X.Y.Z.pi0.img` hash reproduce from the pinned refs?"), use `stock-verify.sh`. It
+dispatches the app repo's `build-buildroot.yml` with `app-repo=seedsigner/seedsigner`,
+`os-repo=seedsigner/seedsigner-os`, `smartcard=false`, `dev=false` — a stock build with no SeedKeeper
+additions — waits for every board, collects the `sha256sum` outputs from the run logs into a manifest,
+and optionally compares against expected hashes:
+
+```sh
+# Compare against a GitHub release's asset digests (upstream 0.8.8 example):
+tools/release-verify/stock-verify.sh 0.8.8 e53b517639d04141d18745c8b537d79ea33cb2d1 \
+  --release SeedSigner/seedsigner@0.8.8
+
+# Or against a hand-written sha256sum-format file:
+tools/release-verify/stock-verify.sh <app-ref> <os-ref> --expect devs.sha256
+```
+
+Why this reproduces the devs' offline builds: `build.sh` clones the app repo itself with the authentic
+URL + branch, so `version.json` records `fork=SeedSigner` and `name=<source-ref>` — the only field
+that was observed to differ between CI and the devs' 0.8.8 images (everything else in the initramfs
+proved byte-identical; cpio mtimes are pinned).
+
+Gotchas specific to this path:
+
+- **Pass the OS tag's commit SHA, not the tag name.** Upstream sometimes has a branch AND a tag with
+  the same name (e.g. `0.8.8`), which resolve ambiguously; the release images were built from the
+  **tag** commit, which may be ahead of the branch tip.
+- `--boards` defaults to the four Pi boards; `lafrite` only has smartcard configs and is not
+  stock-buildable.
+- The app ref must be the exact branch/tag the devs built from — `version.json` records the branch
+  **name** and the branch **tip** at build time; a moved branch tip changes both app bytes and the
+  `git describe` version string.
+- Upstream release assets may be `.img.zip` — `--release` only matches `.img` digests; unzip-compare
+  manually if upstream only published zips.
 
 ## Gotchas
 
