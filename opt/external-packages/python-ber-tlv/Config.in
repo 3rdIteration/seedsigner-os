@@ -1,0 +1,6 @@
+config BR2_PACKAGE_PYTHON_BER_TLV
+	bool "python-ber-tlv"
+	help
+	  BER-TLV encoding and decoding in pure Python.
+
+	  https://github.com/toumilov/python-ber-tlv

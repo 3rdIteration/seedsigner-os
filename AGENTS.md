@@ -302,7 +302,7 @@ the Pi set). Keep it in sync when the app gains a dependency.
 `freetype`, `libraqm`, `jpeg`/`jpeg-turbo`, `libpng`.
 
 **Smartcard / hardware-wallet features — all platforms:**
-`python-pyscard`, `python-pysatochip`, `python-pgpy`, `python-keycard-py`, `python-specter-card`,
+`python-pyscard`, `python-pysatochip`, `python-pgpy`, `python-keycard-py`, `python-ber-tlv`, `python-specter-card`,
 `python-pygp`, `ccid-sec1210`, `pcsc-lite`, `gnupg2`, `pinentry`.
 
 **Single-version rule:** every external package in `opt/external-packages/` pins ONE version for all
