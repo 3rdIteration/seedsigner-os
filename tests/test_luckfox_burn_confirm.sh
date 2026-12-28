@@ -2,7 +2,8 @@
 #
 # Tests the confirmation build-local.sh demands before it builds a loader that burns
 # the secure-boot fuse (confirm_fit_burn), and that a normal build undoes the arming an
-# earlier one left in the reused SDK checkout (arm_fit_burn_key_hash).
+# earlier one left in the reused SDK checkout (arm_fit_burn_key_hash). Also that a build
+# is signed with the key it was given, not one left there (provision_fit_build_keys).
 #
 # Run: bash tests/test_luckfox_burn_confirm.sh
 set -o errexit -o pipefail
@@ -21,7 +22,7 @@ fails=0
   echo 'print_error() { echo "E $1"; }; print_step() { echo "I $1"; }'
   echo "SCRIPT_DIR='${repo_dir}/opt/luckfox'"
   grep '^FIT_BURN_TOKEN=' "${script}"
-  sed -n '/^confirm_fit_burn() {/,/^}/p;/^arm_fit_burn_key_hash() {/,/^}/p;/^apply_fit_signature_config() {/,/^}/p' "${script}"
+  sed -n '/^confirm_fit_burn() {/,/^}/p;/^arm_fit_burn_key_hash() {/,/^}/p;/^apply_fit_signature_config() {/,/^}/p;/^provision_fit_build_keys() {/,/^}/p;/^remove_fit_build_key() {/,/^}/p' "${script}"
   echo '"$@"; echo REACHED'
 } > "${tmp}/funcs.sh"
 
@@ -67,12 +68,40 @@ else
 fi
 
 echo "== key left in the SDK checkout by an earlier build"
+mkdir "${tmp}/new"
+for k in dev.key dev.pubkey dev.crt; do echo "own ${k}" > "${tmp}/own/${k}"; echo "new ${k}" > "${tmp}/new/${k}"; done
+# Provision, then show the key the build would sign with
+provision() { run "$@" bash -c 'keys="$1"; set --; . "$0" provision_fit_build_keys "${keys}"; cat "${keys}"/dev.*' \
+  "${tmp}/funcs.sh" "${uboot}/keys"; }
+has() { [ "$(cat "${work}"/old-fit-key-*/dev.key 2>/dev/null)" = "$1" ] && echo REACHED || true; }
+public_text="$(sed -n 2p "${public}")"
+
 fresh "${public}"
-check "differs from the supplied key: refused" no "different key" \
-  "$(run "${burn[@]}" SEEDSIGNER_SB_CONFIRM=${token} SEEDSIGNER_FIT_KEY_DIR="${tmp}/own" "${sh[@]}" confirm_fit_burn)"
+check "public key left, own key given: own key signs" yes $'own dev.crt\nown dev.key\nown dev.pubkey' \
+  "$(provision SEEDSIGNER_FIT_KEY_DIR="${tmp}/own")"
+check "the copy of the own key is gone afterwards" yes "" "$([ ! -e "${uboot}/keys/dev.key" ] && echo REACHED)"
+check "the original is still there" yes "" "$([ -f "${tmp}/own/dev.key" ] && echo REACHED)"
+check "public key left: nothing moved aside" no "" "$(has "$(cat "${public}")")"
 fresh "${tmp}/own/dev.key"
-check "same as the supplied key: fine" yes "ONLY boot" \
-  "$(run "${burn[@]}" SEEDSIGNER_SB_CONFIRM=${token} SEEDSIGNER_FIT_KEY_DIR="${tmp}/own" "${sh[@]}" confirm_fit_burn)"
+check "own key left, none given: public key signs" yes "${public_text}" "$(provision X=)"
+check "the key left there is kept" yes "" "$(has "own dev.key")"
+check "the public key stays in place" yes "" "$(cmp "${uboot}/keys/dev.key" "${public}" && echo REACHED)"
+fresh "${tmp}/own/dev.key"
+check "old key left, new one given: new key signs" yes "new dev.key" "$(provision SEEDSIGNER_FIT_KEY_DIR="${tmp}/new")"
+check "the old one is kept" yes "" "$(has "own dev.key")"
+fresh
+check "incomplete key dir: refused" no "missing dev.key" "$(provision SEEDSIGNER_FIT_KEY_DIR="${work}")"
+cp "${tmp}/own/"dev.* "${uboot}/keys/"
+check "key dir inside the SDK checkout: refused" no "Move your key" "$(provision SEEDSIGNER_FIT_KEY_DIR="${uboot}/keys")"
+check "and that key is untouched" yes "" "$(cmp "${uboot}/keys/dev.key" "${tmp}/own/dev.key" && echo REACHED)"
+fresh
+run SEEDSIGNER_FIT_KEY_DIR="${tmp}/own" bash -c 'keys="$1"; set --; . "$0" provision_fit_build_keys "${keys}"; false' \
+  "${tmp}/funcs.sh" "${uboot}/keys" > /dev/null
+check "failed build: the copy is gone too" yes "" "$([ ! -e "${uboot}/keys/dev.key" ] && echo REACHED)"
+fresh
+run SEEDSIGNER_FIT_KEY_DIR="${tmp}/own" bash -c 'keys="$1"; set --; . "$0" provision_fit_build_keys "${keys}"; kill -INT $$; sleep 1' \
+  "${tmp}/funcs.sh" "${uboot}/keys" > /dev/null
+check "interrupted build: the copy is gone too" yes "" "$([ ! -e "${uboot}/keys/dev.key" ] && echo REACHED)"
 
 echo "== arming"
 fresh
@@ -90,6 +119,10 @@ run "${burn[@]}" SEEDSIGNER_SB_CONFIRM=${token} "${sh[@]}" arm_fit_burn_key_hash
 check "an unsigned build disarms it too" yes "disarmed" \
   "$(run SEEDSIGNER_FIT_SIGNATURE=0 SEEDSIGNER_FIT_BURN_KEY_HASH=1 "${sh[@]}" apply_fit_signature_config)"
 check "make.sh is pristine after that" yes "" "$(cmp "${uboot}/make.sh" "${tmp}/pristine" && echo REACHED)"
+
+mkdir "${uboot}/configs"; echo CONFIG_FIT_SIGNATURE=y > "${uboot}/configs/luckfox_rv1106_uboot_defconfig"
+check "unsigned build in a checkout set up for signing: refused" no "can't boot" \
+  "$(run SEEDSIGNER_FIT_SIGNATURE=0 "${sh[@]}" apply_fit_signature_config)"
 
 [ "${fails}" -eq 0 ] || { echo "${fails} failure(s)"; exit 1; }
 echo "all passed"

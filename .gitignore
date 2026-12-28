@@ -13,6 +13,8 @@ opt/luckfox/cache/
 # Repos the Luckfox build clones at build time (SDK + app)
 luckfox-pico/
 opt/luckfox-pico/
+# Signing keys build-local.sh moved out of the SDK checkout: PRIVATE, never commit
+opt/old-fit-key-*/
 opt/seedsigner/
 build-artifacts/
 # Build-time generated OS identity/provenance marker (Pi/La Frite overlay)

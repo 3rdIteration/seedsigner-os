@@ -1109,8 +1109,14 @@ apply_otp_size_patch() {
 apply_fit_signature_config() {
     local ubootdir="$WORK_DIR/luckfox-pico/sysdrv/source/uboot/u-boot"
     if [ "${SEEDSIGNER_FIT_SIGNATURE:-0}" != "1" ]; then
-        # The checkout may still be armed, and its defconfig signed, by an earlier build
+        # The checkout may still be armed by an earlier build
         SEEDSIGNER_FIT_BURN_KEY_HASH=0 arm_fit_burn_key_hash "$ubootdir"
+        # That U-Boot would refuse the unsigned boot.img: an image that can't boot
+        if grep -qs '^CONFIG_FIT_SIGNATURE=y' "$ubootdir"/configs/luckfox_rv1106_uboot*defconfig; then
+            print_error "an earlier signed build left this SDK checkout set up for signing; an unsigned image from it can't boot."
+            print_error "  Build with SEEDSIGNER_FIT_SIGNATURE=1, or restore a pristine SDK checkout (prepare-sdk-checkout.sh)."
+            exit 1
+        fi
         return 0
     fi
     local cfgdir="$ubootdir/configs"
@@ -1147,23 +1153,11 @@ confirm_fit_burn() {
     [ "${SEEDSIGNER_FIT_SIGNATURE:-0}" = "1" ] || return 0
     [ "${SEEDSIGNER_FIT_BURN_KEY_HASH:-0}" = "1" ] || return 0
     local public_key="$SCRIPT_DIR/secure-boot/dev-keys/dev.key"
-    local kept_key="$WORK_DIR/luckfox-pico/sysdrv/source/uboot/u-boot/keys/dev.key"
-    local own_key="" key="$public_key" answer=""
-    [ -z "${SEEDSIGNER_FIT_KEY_DIR:-}" ] || own_key="$SEEDSIGNER_FIT_KEY_DIR/dev.key"
+    local key="$public_key" answer=""
 
-    # provision_fit_build_keys reuses a key that is already in the SDK checkout, even
-    # over SEEDSIGNER_FIT_KEY_DIR. The fuse can't be re-keyed, so don't go on with that.
-    if [ -f "$kept_key" ]; then
-        if [ -n "$own_key" ] && ! cmp -s "$own_key" "$kept_key"; then
-            print_error "refusing to arm the OTP burn: the SDK checkout holds a different key from an earlier build,"
-            print_error "  and that one would be burned instead of SEEDSIGNER_FIT_KEY_DIR=$SEEDSIGNER_FIT_KEY_DIR"
-            print_error "  Start from a pristine SDK checkout (delete $WORK_DIR/luckfox-pico) and build again."
-            exit 1
-        fi
-        key="$kept_key"
-    elif [ -n "$own_key" ]; then
-        [ -f "$own_key" ] || { print_error "SEEDSIGNER_FIT_KEY_DIR has no dev.key: $own_key"; exit 1; }
-        key="$own_key"
+    if [ -n "${SEEDSIGNER_FIT_KEY_DIR:-}" ]; then
+        key="$SEEDSIGNER_FIT_KEY_DIR/dev.key"
+        [ -f "$key" ] || { print_error "SEEDSIGNER_FIT_KEY_DIR has no dev.key: $key"; exit 1; }
     fi
 
     [ "${SEEDSIGNER_SB_CONFIRM:-}" != "$FIT_BURN_TOKEN" ] || [ -z "${FIT_BURN_CONFIRMED:-}" ] || return 0
@@ -1237,13 +1231,15 @@ arm_fit_burn_key_hash() {
     print_success "armed: pack_fit_image now signs with --burn-key-hash"
 }
 
-# Lay down the dev.{key,pubkey,crt} the in-SDK signing needs. Three sources, in
-# order: an existing triple already in the tree (kept SDK checkout) is reused; a
-# real key supplied via SEEDSIGNER_FIT_KEY_DIR is copied in and its pubkey ends up
-# embedded in the loader (no host resign needed); otherwise the committed PUBLIC
-# dev key (secure-boot/dev-keys/) is used as a placeholder — its pubkey is meant
-# to be replaced on the host by `fit-sign.sh --key-dir <real>` over the exported
-# fit-sign tree.
+# Lay down the dev.{key,pubkey,crt} the in-SDK signing needs: the real key from
+# SEEDSIGNER_FIT_KEY_DIR, whose pubkey ends up embedded in the loader (no host
+# resign needed), or else the committed PUBLIC dev key (secure-boot/dev-keys/) as a
+# placeholder — its pubkey is meant to be replaced on the host by
+# `fit-sign.sh --key-dir <real>` over the exported fit-sign tree.
+#
+# The SDK checkout outlives the build. Whatever key an earlier one left in it is
+# never used: it would sign this build with a key nobody asked for. Our own copy of a
+# real key is removed when the script exits (remove_fit_build_key).
 #
 # Why the fixed public key rather than a fresh random one: it keeps the signed
 # build reproducible, and it makes the "skipped the re-sign, then burned the OTP"
@@ -1253,30 +1249,57 @@ arm_fit_burn_key_hash() {
 # a secret key. See secure-boot/dev-keys/README.md.
 provision_fit_build_keys() {
     local keydir="$1" k
+    local devkeys="$SCRIPT_DIR/secure-boot/dev-keys"
+    local s="${SEEDSIGNER_FIT_KEY_DIR:-$devkeys}"
+    for k in dev.key dev.pubkey dev.crt; do
+        [ -f "$s/$k" ] && continue
+        if [ -n "${SEEDSIGNER_FIT_KEY_DIR:-}" ]; then
+            print_error "SEEDSIGNER_FIT_KEY_DIR=$s is missing $k (need dev.key + dev.pubkey + dev.crt; generate with secure-boot/make-dev-keys.sh)"
+        else
+            print_error "committed public dev key missing: $s/$k (stale checkout?)"
+        fi
+        exit 1
+    done
     mkdir -p "$keydir"
-    if [ -f "$keydir/dev.key" ] && [ -f "$keydir/dev.pubkey" ] && [ -f "$keydir/dev.crt" ]; then
-        print_success "reusing existing FIT signing key already in $keydir"
-        return 0
+    if [ "$s" -ef "$keydir" ]; then
+        print_error "SEEDSIGNER_FIT_KEY_DIR points into the SDK checkout: $s"
+        print_error "  Move your key out of it: that folder is overwritten and cleaned by builds."
+        exit 1
     fi
+
+    # A key we don't know may be the only copy, and a fused board is lost without it:
+    # move it out of the SDK checkout (a reset wipes that) instead of overwriting it.
+    if [ -f "$keydir/dev.key" ] && ! cmp -s "$keydir/dev.key" "$s/dev.key" \
+            && ! cmp -s "$keydir/dev.key" "$devkeys/dev.key"; then
+        local aside
+        aside="$(mktemp -d "$WORK_DIR/old-fit-key-XXXXXX")" || { print_error "cannot move the old key out of $keydir"; exit 1; }
+        mv "$keydir"/dev.* "$aside/" || { print_error "cannot move the old key out of $keydir"; exit 1; }
+        print_warning "the SDK checkout held another FIT signing key. It is not used for this build; moved to:"
+        print_warning "  $aside"
+        print_warning "  Delete it if you have a copy, or keep it somewhere safe. To sign with it, set SEEDSIGNER_FIT_KEY_DIR."
+    fi
+
+    [ -z "${SEEDSIGNER_FIT_KEY_DIR:-}" ] || trap remove_fit_build_key EXIT
+    for k in dev.key dev.pubkey dev.crt; do
+        rm -f "$keydir/$k"
+        cp "$s/$k" "$keydir/$k" || { print_error "cannot copy $s/$k to $keydir"; exit 1; }
+    done
     if [ -n "${SEEDSIGNER_FIT_KEY_DIR:-}" ]; then
-        local s="$SEEDSIGNER_FIT_KEY_DIR"
-        for k in dev.key dev.pubkey dev.crt; do
-            [ -f "$s/$k" ] || { print_error "SEEDSIGNER_FIT_KEY_DIR=$s is missing $k (need dev.key + dev.pubkey + dev.crt; generate with secure-boot/make-dev-keys.sh)"; exit 1; }
-        done
-        cp "$s/dev.key" "$s/dev.pubkey" "$s/dev.crt" "$keydir/"
         print_success "using supplied FIT signing key from SEEDSIGNER_FIT_KEY_DIR (its pubkey is embedded in the loader; no host resign needed)"
         return 0
     fi
-    local devkeys="$SCRIPT_DIR/secure-boot/dev-keys"
-    for k in dev.key dev.pubkey dev.crt; do
-        [ -f "$devkeys/$k" ] || { print_error "committed public dev key missing: $devkeys/$k (stale checkout?)"; exit 1; }
-    done
-    cp "$devkeys/dev.key" "$devkeys/dev.pubkey" "$devkeys/dev.crt" "$keydir/"
     print_step "Using the committed PUBLIC dev key as the FIT build placeholder"
     print_success "  this key is NOT secret and grants NO protection — re-sign the exported fit-sign"
     print_success "  tree with your real secret key (fit-sign.sh --key-dir <real>) before you burn."
     print_success "  (A burn done with this placeholder is recoverable but unsecurable; see"
     print_success "   secure-boot/dev-keys/README.md.)"
+}
+
+# Runs when the script exits, also after a failure or Ctrl-C: don't leave a copy of the
+# real private key in the SDK checkout. The original is in SEEDSIGNER_FIT_KEY_DIR.
+remove_fit_build_key() {
+    rm -f "$WORK_DIR/luckfox-pico/sysdrv/source/uboot/u-boot/keys/dev.key" \
+        || print_error "could not remove the copy of your signing key from the SDK checkout's u-boot/keys/"
 }
 
 # When the boot.img FIT is signed, u-boot must NOT rewrite the kernel DTB's
