@@ -57,7 +57,7 @@ Development builds (`-dev`) include networking, SSH access, and debugging tools.
 
 ### Kernel Configuration
 
-The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack (and, on La Frite, display output) to reduce attack surface and image size.
+The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size.
 
 **Networking (disabled in non-dev):**
 
@@ -76,10 +76,13 @@ The most significant difference between dev and non-dev builds. Non-dev kernels 
 
 | Option | Dev | Non-Dev | Purpose |
 |--------|-----|---------|---------|
-| `CONFIG_DRM` | Enabled | Disabled on La Frite only; still enabled on Pi | Direct Rendering Manager |
-| `CONFIG_FRAMEBUFFER_CONSOLE` | Enabled | Disabled on La Frite only; still enabled on Pi | Text console on framebuffer |
+| `CONFIG_DRM` | Enabled | Disabled on La Frite; built in on Pi (see below) | Direct Rendering Manager |
+| `CONFIG_FRAMEBUFFER_CONSOLE` | Enabled | Disabled on La Frite; built in on Pi (see below) | Text console on framebuffer |
 | `CONFIG_AUXDISPLAY` | Enabled (Pi dev) | Disabled | Auxiliary display devices |
+| `CONFIG_DMA_BCM2708` | Enabled (Pi) | Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles | DMA the Pi's HDMI framebuffer driver needs |
 | `CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA) | Enabled (Pi dev) | Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles | DMA buffer sharing for HDMI |
+
+La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen.
 
 **Other kernel differences:**
 
