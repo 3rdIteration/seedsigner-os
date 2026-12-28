@@ -34,7 +34,7 @@ Every insert/remove appends to `/tmp/diy-mount.log`. Notes for reading it:
 - It lives on **tmpfs**, so it is wiped on reboot. A missing file means "no mount events since boot",
   not a failure.
 - Human-readable lines are prefixed with a timestamp (e.g. `Thu Aug 27 00:30:11 UTC 2026`).
-- Each event ends with one machine-readable result block starting at the marker line
+- Each insert event ends with one machine-readable result block starting at the marker line
   `=== diy-tools result ===`. The **last complete block** in the file is the current state; earlier
   blocks are history from previous card insertions.
 - Block lines are plain `key=value` pairs (no timestamp). Values may contain spaces but never newlines.

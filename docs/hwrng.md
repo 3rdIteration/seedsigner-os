@@ -32,7 +32,7 @@ There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool,
 | Luckfox Pico (RV1103/RV1106) | `rockchip-rng` (`rockchip,trngv1`) | **999** | yes | yes | via both |
 | Pi — smartcard builds | `bcm2835-rng` / `iproc-rng200` | 0 | no | yes | via `rngd` |
 | Pi — plain builds | `bcm2835-rng` / `iproc-rng200` | 0 | no | yes *(added — see below)* | via `rngd` |
-| La Frite (smartcard only) | `meson-rng` | not audited | — | yes | via `rngd` |
+| La Frite (smartcard only) | `meson-rng` | not set, so the core default of 1024 applies (kernel 6.6) | yes | yes | via both |
 
 ### Luckfox Pico
 
@@ -73,7 +73,7 @@ Two related notes:
   it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config`
   and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver
   was built anyway — correct, but by accident. It is now set explicitly.
-- Every Pi and La Frite board removes `/etc/init.d/S20seedrng` in `post-build.sh`, so no entropy
+- Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy
   seed is carried across reboots on any platform. `rngd` refills the pool at boot instead.
 
 ## Verifying on a device
@@ -81,7 +81,7 @@ Two related notes:
 Use a **dev** image — the non-dev UART has no shell.
 
 ```sh
-# 1. Which RNG is registered?  Expect "rockchip" on Luckfox, "bcm2835-rng" on Pi.
+# 1. Which RNG is registered?  Expect "rockchip" on Luckfox, "<address>.rng" on Pi.
 cat /sys/devices/virtual/misc/hw_random/rng_current
 
 # 2. Does the device produce different bytes each read?

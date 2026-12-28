@@ -44,16 +44,16 @@ If you're unsure, most people should specify `pi0`.
 export BOARD_TYPE=pi0
 ```
 
-Set your target release version of the SeedSigner code (see: https://github.com/SeedSigner/seedsigner/releases):
+Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):
 
 ```bash
 
-# e.g. 0.8.0, 0.7.0, etc
-export RELEASE_TAG=x.y.z
+# e.g. SeSi-0.8.7+ShSi-B13, SeSi-0.8.7+ShSi-B12, etc
+export RELEASE_TAG=SeSi-x.y.z+ShSi-Bnn
 
 ```
 
-Checkout the branch associated to the target release version of the SeedSigner code (e.g. 0.8.6, 0.8.0, etc)
+Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)
 ```bash
 git checkout $RELEASE_TAG
 ```
@@ -66,7 +66,7 @@ git submodule update
 
 #### Start the build!
 ```bash
-SS_ARGS="--$BOARD_TYPE --app-repo=https://github.com/3rdIteration/seedsigner --smartcard" docker compose up --force-recreate --build
+SS_ARGS="--$BOARD_TYPE --app-repo=https://github.com/3rdIteration/seedsigner --app-branch=$RELEASE_TAG --smartcard" docker compose up --force-recreate --build
 ```
 </p>
 </details>
@@ -108,14 +108,14 @@ If you're unsure, most people should specify `pi0`.
 $env:BOARD_TYPE = 'pi0'
 ```
 
-Set your target release version of the SeedSigner code (see: https://github.com/SeedSigner/seedsigner/releases):
+Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):
 
 ```powershell
-# e.g. "0.8.0", "0.7.0", etc
-$env:RELEASE_TAG = "x.y.z"  
+# e.g. "SeSi-0.8.7+ShSi-B13", "SeSi-0.8.7+ShSi-B12", etc
+$env:RELEASE_TAG = "SeSi-x.y.z+ShSi-Bnn"  
 ```
 
-Checkout the branch associated to the target release version of the SeedSigner code (e.g. 0.8.6, 0.8.0, etc)
+Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)
 ```powershell
 git checkout $env:RELEASE_TAG
 ```
@@ -128,7 +128,7 @@ git submodule update
 
 #### Start the build!
 ```powershell
-$env:SS_ARGS = "--$env:BOARD_TYPE --app-branch=$env:RELEASE_TAG"
+$env:SS_ARGS = "--$env:BOARD_TYPE --app-repo=https://github.com/3rdIteration/seedsigner --app-branch=$env:RELEASE_TAG --smartcard"
 docker compose up --force-recreate --build
 ```
 
@@ -143,11 +143,11 @@ Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 
 When the build completes you'll see:
 ```bash
 seedsigner-os-build-images-1  | /opt/buildroot
-seedsigner-os-build-images-1  | {image hash}  /opt/../images/seedsigner_os.{RELEASE_TAG}.{BOARD_TYPE}.img
+seedsigner-os-build-images-1  | {image hash}  /opt/../images/seedsigner_os.{RELEASE_TAG}_.{BOARD_TYPE}-smartcard.img
 seedsigner-os-build-images-1 exited with code 0
 ```
 
-The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the main github repo](https://github.com/SeedSigner/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. If the hashes match, then you have successfully confirmed the reproducible build!
+The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!
 
 **Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds.
 
@@ -159,8 +159,8 @@ Don't rebuild to investigate — compare the two images directly:
 python3 tools/imgdiff.py your-build.img published-release.img
 ```
 
-[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file inside the image differs, and for
-program binaries which embedded string differs. It needs only Python 3 (no mtools, no loopback mount) and
+[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images,
+which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and
 exits `0` when the images are byte-identical. See
 [agents.md](agents.md#verifying-reproducibility) for how to interpret the output.
 
@@ -169,9 +169,9 @@ The completed image file will be in the `images` subdirectory.
 cd images
 ls -l
 
-total 26628
--rw-r--r-- 1 root root       97 Sep 11 02:09 README.md
--rw-r--r-- 1 root root 27262976 Sep 11 18:49 seedsigner_os.{RELEASE_TAG}.{BOARD_TYPE}.img
+total 524292
+-rw-r--r-- 1 root root        97 Sep 11 02:09 README.md
+-rw-r--r-- 1 root root 536870912 Jul  1  2025 seedsigner_os.{RELEASE_TAG}_.{BOARD_TYPE}-smartcard.img
 ```
 
 That image can be burned to an SD card and run in your SeedSigner.
@@ -241,8 +241,10 @@ copies into the SDK's Buildroot:
 Note `BR2_WGET` (the *host's* download command, used while building) is
 unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips).
 
-The Luckfox SDK and app `git clone`s are not yet retried — see
-`opt/luckfox/os-build.sh` and `build-local.sh`.
+The SDK build steps are also retried when a failure looks transient
+(`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are
+`5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet
+retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`.
 
 <br/>
 <br/>
@@ -253,13 +255,13 @@ The Luckfox SDK and app `git clone`s are not yet retried — see
 ## Board configs
 | Board                        | Image Name                              | Build Script Option |
 | ---------------------------- | --------------------------------------- | ------------------- |
-|Raspberry Pi Zero             |`seedsigner_os.<tag>.pi0.img`            | --pi0               |
-|Raspberry Pi Zero W           |`seedsigner_os.<tag>.pi0.img`            | --pi0               |
-|Raspberry Pi 2 Model B        |`seedsigner_os.<tag>.pi2.img`            | --pi2               |
-|Raspberry Pi Zero 2 W         |`seedsigner_os.<tag>.pi02w.img`          | --pi02w             |
-|Raspberry Pi 3 Model B        |`seedsigner_os.<tag>.pi02w.img`          | --pi02w             |
-|Raspberry Pi 4 Model B        |`seedsigner_os.<tag>.pi4.img`            | --pi4               |
-|La Frite (AML-S805X-AC)       |`seedsigner_os.<tag>.lafrite.img`        | --lafrite           |
-|Build all targets             |(all of the above)                       | --all               |
+|Raspberry Pi Zero             |`seedsigner_os.<tag>_.pi0-smartcard.img` | --pi0 --smartcard   |
+|Raspberry Pi Zero W           |`seedsigner_os.<tag>_.pi0-smartcard.img` | --pi0 --smartcard   |
+|Raspberry Pi 2 Model B        |`seedsigner_os.<tag>_.pi2-smartcard.img` | --pi2 --smartcard   |
+|Raspberry Pi Zero 2 W         |`seedsigner_os.<tag>_.pi02w-smartcard.img`| --pi02w --smartcard |
+|Raspberry Pi 3 Model B        |`seedsigner_os.<tag>_.pi02w-smartcard.img`| --pi02w --smartcard |
+|Raspberry Pi 4 Model B        |`seedsigner_os.<tag>_.pi4-smartcard.img` | --pi4 --smartcard   |
+|La Frite (AML-S805X-AC)       |`seedsigner_os.<tag>_.lafrite-smartcard.img`| --lafrite --smartcard|
+|Build all targets             |(all of the above)                       | --all --smartcard   |
 
 For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md).

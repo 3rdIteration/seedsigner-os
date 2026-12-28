@@ -16,7 +16,7 @@ SeedSigner OS is a Buildroot-based embedded Linux distribution for Raspberry Pi 
 - **`Dockerfile`** - Debian 12 container with Buildroot dependencies
 - **`docker-compose.yml`** - Mounts `opt/` and `images/` into the container
 - **`opt/buildroot/`** - Git submodule (Buildroot itself)
-- **`opt/<board>/`** - Board-specific configs (pi0, pi2, pi02w, pi4, lafrite)
+- **`opt/<board>/`** - Board-specific configs (pi0, pi2, pi02w, pi4 and their `-smartcard`/`-dev` variants, lafrite-smartcard, lafrite-smartcard-dev)
 - **`opt/external-packages/`** - Custom Buildroot packages not in upstream Buildroot
 - **`opt/rootfs-overlay/`** - Files overlaid onto the root filesystem
 
@@ -95,7 +95,7 @@ sha256sum python-mnemonic-0.20.tar.gz
 
 ```bash
 cd /opt/buildroot
-make BR2_EXTERNAL="/opt/external-packages" O="/output" -C /opt/buildroot pi0_defconfig
+make BR2_EXTERNAL="../pi0/" O="/output" -C /opt/buildroot pi0_defconfig
 ```
 
 **Step 3: Test just source download (fastest validation)**
@@ -122,16 +122,13 @@ Once source download works, test that the package actually builds:
 make <pkg-name>
 ```
 
-This compiles and installs the package into Buildroot's staging directory without building the entire OS.
+This compiles and installs the package into Buildroot's target directory without building the entire OS.
 
-**Step 5: Verify the package is in the staging area**
+**Step 5: Verify the package is in the target filesystem**
 
 ```bash
 # Check the package was built
-ls /output/staging/usr/lib/python3*/site-packages/<pkg>/
-
-# For Python packages specifically, check pip can find it
-/output/host/bin/python3 -c "import <module_name>"
+ls /output/target/usr/lib/python3*/site-packages/<pkg>/
 ```
 
 #### Common Mistakes When Adding Packages
@@ -158,10 +155,10 @@ make menuconfig
 
 2. Then update the defconfig file:
 ```bash
-cp .config /opt/pi0/configs/pi0_defconfig
+make savedefconfig BR2_DEFCONFIG=/opt/pi0/configs/pi0_defconfig
 ```
 
-Or manually add `BR2_PACKAGE_<NAME>=y` to the appropriate Config.in or defconfig.
+Or manually add `BR2_PACKAGE_<NAME>=y` to the defconfig. In both cases, the board's `Config.in` must `source` the package's `Config.in`.
 
 ### 3. Testing `opt/rootfs-overlay/` Changes (Filesystem Overlays)
 
@@ -182,7 +179,7 @@ python3 -c "import <module>"                     # if editing python files
 **Lightweight test — validate defconfig syntax:**
 ```bash
 cd /output
-make BR2_EXTERNAL="/opt/external-packages" -C /opt/buildroid pi0_defconfig 2>&1 | tail -5
+make BR2_EXTERNAL="../pi0/" O="/output" -C /opt/buildroot pi0_defconfig 2>&1 | tail -5
 # If it doesn't error out, the defconfig is valid
 ```
 
@@ -225,7 +222,7 @@ sets `BR2_TARGET_ROOTFS_INITRAMFS=y` + `BR2_TARGET_ROOTFS_CPIO_GZIP=y`, so there
 filesystem — the entire userland is a gzipped cpio linked into the kernel `Image`. The tool walks the FAT
 boot partition itself, pulls the initramfs back out of the kernel, and compares all ~6769 rootfs entries
 (mode, uid/gid, mtime, size, sha256, archive order). The MBR/partition/FAT/squashfs/ELF stages are generic,
-so it still reports usefully on other boards, but only lafrite carries its rootfs inside the kernel.
+so it still reports usefully on other boards, but it can only unpack the rootfs of lafrite: Pi images also carry it inside the kernel, but in a self-extracting `zImage`.
 
 The stage that usually names the culprit outright is the **embedded-string diff**: when a differing file is
 an ELF, the tool compares the multiset of printable strings in each copy. One changed string shifts every
@@ -264,6 +261,6 @@ and verification procedures are in [reproducibility.md](reproducibility.md).
 | "Translation catalog directory not found" | Branch without translations | Normal warning, build continues |
 | "Disk full" during mkfs.fat | Partition too small | Edit `post-image-seedsigner.sh`, increase `dd count` |
 | Buildroot symlink broken (Windows) | Git autocrlf/symlinks not configured | Reclone with Developer Mode + proper git config |
-| Container exits immediately | Missing or invalid SS_ARGS | Use at least `SS_ARGS="--no-op"` |
+| Container exits immediately | Invalid SS_ARGS | Use at least `SS_ARGS="--no-op"` |
 | `make <pkg>-source` hash mismatch | Wrong sha256 in `.hash` file | Redownload tarball, run `sha256sum`, update `.hash` |
 | `make <pkg>` "unknown target" | Package not enabled or .mk has wrong name | Check filename matches package name, verify BR2_EXTERNAL is set |

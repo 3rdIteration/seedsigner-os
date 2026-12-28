@@ -8,7 +8,7 @@ GitHub Actions builds are automatically triggered for every pull request, so you
 
 ## Development cycle using docker
 
-Each time the `docker compose up` command runs, a full build from scratch is performed. You can optionally run `docker compose up -d` in detached mode by adding the `-d` flag. This will run the container in the background. To have faster development cycles you'll likely want to avoid building the OS from scratch each time. To avoid recreating the docker image/container each time, you have a few different routes. One such route is to pass the options `--no-op` (which is the default) to the `SS_ARGS` env variable when running `docker-compose up`. This will cause the container to skip the build steps but keep the container running in the background until you explicitly stop it. You can then launch a shell session into the container and work interactively, running any specific build commands you desire.
+Each time the `docker compose up` command runs with a board in `SS_ARGS`, a full build from scratch is performed. You can optionally run `docker compose up -d` in detached mode by adding the `-d` flag. This will run the container in the background. To have faster development cycles you'll likely want to avoid building the OS from scratch each time. To avoid recreating the docker image/container each time, you have a few different routes. One such route is to pass the options `--no-op` (which is the default) to the `SS_ARGS` env variable when running `docker-compose up`. This will cause the container to skip the build steps but keep the container running in the background until you explicitly stop it. You can then launch a shell session into the container and work interactively, running any specific build commands you desire.
 
 First make sure that the submodules are in sync:
 ```bash
@@ -20,7 +20,7 @@ Using docker compose will start the container (create new container if one does 
 SS_ARGS="--no-op" docker compose up -d --no-recreate
 ```
 
-If you want to start a new container environment, use `--force-recreate` instead of `--no-create`
+If you want to start a new container environment, use `--force-recreate` instead of `--no-recreate`
 ```bash
 SS_ARGS="--no-op" docker compose up -d --force-recreate --build
 ```
@@ -61,7 +61,7 @@ You just need to edit the `post-image-seedsigner.sh` script in your target board
 
 ```
 # Create disk image.
-dd if=/dev/zero of=disk.img bs=1M count=26 #26 MB
+dd if=/dev/zero of=disk.img bs=1M count=60  # block size (1MB) * count = size allocated for image
 ```
 
 Increase the `count` to create a larger disk image and then re-run your build.
@@ -71,11 +71,11 @@ Increase the `count` to create a larger disk image and then re-run your build.
 
 By default, the docker-compose.yml is configured to create a container volume of the *images* directory in the repo. This is where all the image files are written out after the container completes building the OS from source. That volume is accessible from the host. The image files are named using this convention:
 
-`seedsigner_os.<app_repo_branch>.<board_config>.img`
+`seedsigner_os.<app_repo_branch>_.<board_config>.img`
 
 Example name for a `pi0` built off the 0.5.2 branch would be named:
 
-`seedsigner_os.0.5.2.pi0.img`
+`seedsigner_os.0.5.2_.pi0.img`
 
 
 ## Development Configs
@@ -116,9 +116,9 @@ The Dropbear SSH host key is cached on the MicroSD card under `dropbear/` so tha
 
 To authorize your own SSH public key, place an `authorized_keys` file on the MicroSD card at `dropbear/authorized_keys`. At boot this file replaces the built-in dev key, so only the keys you provide will be accepted. If the file is absent, the default bundled dev key is used.
 
-Password logins are disabled for SSH, but the console still auto‑logs in as root with the default `passworDT` password.
+Password logins are disabled for SSH, but the console still opens a root shell without asking for a password.
 The images also include `git` (with HTTPS support so repositories can be cloned directly from sites like GitHub) and `rsync` for convenient remote development and file transfer.
-Python `pip` is available in dev images, but the rootfs does not include all build dependencies required to compile arbitrary packages from source. For best results, install prebuilt wheels targeting Python 3.12 on armv7l (for example from https://bjia56.github.io/armv7l-wheels/ or a wheel you compile yourself).
+Python `pip` is available in dev images, but the rootfs does not include all build dependencies required to compile arbitrary packages from source. For best results, install prebuilt wheels targeting Python 3.12 and your board's architecture: armv6l on Pi Zero / Zero W, aarch64 on La Frite, armv7l on the other Pi boards (for example, for armv7l, from https://bjia56.github.io/armv7l-wheels/ or a wheel you compile yourself).
 
 For basic diagnostics, development builds provide the `ping` utility as well as a `network-info` page on the device's Tools screen. The page displays the unit's hostname, assigned IP address(es), default gateway and DNS servers. The classic `ifconfig` tool is also available for inspecting or manually bringing interfaces up and down if networking does not come up automatically.
 
