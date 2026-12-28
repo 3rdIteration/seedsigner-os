@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 12:32+0000\n"
+"POT-Creation-Date: 2026-12-28 13:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -663,8 +663,8 @@ msgid "Kernel Configuration"
 msgstr "Kernel-Konfiguration"
 
 #: docs/build_profiles.md
-msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack (and, on La Frite, display output) to reduce attack surface and image size."
-msgstr "Der wichtigste Unterschied zwischen Dev- und Non-Dev-Builds. Bei Non-Dev-Kerneln wird der Netzwerk-Stack entfernt (und bei La Frite die Display-Ausgabe), um Angriffsfläche und Image-Größe zu verringern."
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "Der wichtigste Unterschied zwischen Dev- und Non-Dev-Builds. Bei Non-Dev-Kerneln wird der Netzwerk-Stack entfernt und die Display-Ausgabe eingeschränkt, um Angriffsfläche und Image-Größe zu verringern."
 
 #: docs/build_profiles.md
 msgid "**Networking (disabled in non-dev):**"
@@ -727,8 +727,8 @@ msgid "**Display/HDMI:**"
 msgstr "**Display/HDMI:**"
 
 #: docs/build_profiles.md
-msgid "Disabled on La Frite only; still enabled on Pi"
-msgstr "Nur auf La Frite deaktiviert; auf dem Pi weiterhin aktiviert"
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "Auf La Frite deaktiviert; auf dem Pi fest eingebaut (siehe unten)"
 
 #: docs/build_profiles.md
 msgid "Direct Rendering Manager"
@@ -747,16 +747,24 @@ msgid "Auxiliary display devices"
 msgstr "Zusätzliche Anzeigegeräte"
 
 #: docs/build_profiles.md
-msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
-msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
-
-#: docs/build_profiles.md
 msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
 msgstr "Auf `pi0-smartcard` deaktiviert; auf den anderen Pi-Smartcard-Profilen aktiviert"
 
 #: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "DMA, die der HDMI-Framebuffer-Treiber des Pi benötigt"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
 msgid "DMA buffer sharing for HDMI"
 msgstr "DMA-Buffer-Sharing für HDMI"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite entfernt die Grafiktreiber. Die Pi-Kernel behalten sie, aber ohne `CONFIG_DMA_BCM2708` kann der HDMI-Framebuffer-Treiber nicht starten; so schaltet `pi0-smartcard` HDMI ab. Außerdem leiten alle Non-Dev-Images die Kernel-Konsole nach `ttynull`, sodass keine Kernel-Meldungen auf einem Bildschirm erscheinen."
 
 #: docs/build_profiles.md
 msgid "**Other kernel differences:**"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 12:32+0000\n"
+"POT-Creation-Date: 2026-12-28 13:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -767,7 +767,7 @@ msgid "Kernel Configuration"
 msgstr ""
 
 #: docs/build_profiles.md
-msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack (and, on La Frite, display output) to reduce attack surface and image size."
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
 msgstr ""
 
 #: docs/build_profiles.md
@@ -845,7 +845,7 @@ msgstr ""
 
 #. cell
 #: docs/build_profiles.md
-msgid "Disabled on La Frite only; still enabled on Pi"
+msgid "Disabled on La Frite; built in on Pi (see below)"
 msgstr ""
 
 #. cell
@@ -870,17 +870,26 @@ msgstr ""
 
 #. cell
 #: docs/build_profiles.md
-msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
-msgstr ""
-
-#. cell
-#: docs/build_profiles.md
 msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
 msgstr ""
 
 #. cell
 #: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr ""
+
+#. cell
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr ""
+
+#. cell
+#: docs/build_profiles.md
 msgid "DMA buffer sharing for HDMI"
+msgstr ""
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
 msgstr ""
 
 #: docs/build_profiles.md
