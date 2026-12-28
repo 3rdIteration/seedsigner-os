@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:14+0000\n"
+"POT-Creation-Date: 2026-12-28 13:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans_CN\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "用途"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "验证可重现性"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "构建配置"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS 支持多种硬件平台，每种平台都有适用于不同用途的变体。本文档说明配置的命名约定、各类配置之间的区别，以及它们在每个构建层级的实现方式。"
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "配置命名约定"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "配置名称遵循以下格式：`{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "组成部分"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "取值"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "说明"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "目标硬件平台"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "有 / 无"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "包含 NFC 读卡器 + JavaCard 智能卡工具"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "带有网络、SSH 和调试工具的开发构建"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**当前配置：**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "配置文件"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "硬件"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "状态"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "生产"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "开发"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`、`pi02w`、`pi2`、`pi4`（以及各自的 `-dev` 版本）"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "同上"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "两者"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "不用于发行镜像"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "dev 与 non-dev 的区别"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "开发构建（`-dev`）包含网络、SSH 访问和调试工具。生产构建（non-dev）是气隙隔离的最小化构建，会产生确定性、可重现的输出镜像。"
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Buildroot 软件包（defconfig）"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "功能"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "SSH 服务器（`dropbear`）"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "包含"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "移除"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "包管理器（`git`、`pip`、`setuptools`、`wheel`）"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "HTTP 客户端（`curl`、`wget`、`libcurl`、`nghttp2`）"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "WiFi 工具（`wpa_supplicant`、`iw`、`wireless-tools`、`wireless-regdb`）"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "DHCP 客户端"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "启用（`eth0 wlan0`）"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "文本编辑器（`nano`、`mc`）"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "CA 证书"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Busybox 小程序"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip`（iproute2 套件）"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc`（DHCP 客户端）"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "禁用（使用完整的 `wget` 软件包）"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "内核配置"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "这是 dev 与 non-dev 构建之间最显著的区别。non-dev 内核移除网络栈并限制显示输出，以减小攻击面和镜像体积。"
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**网络（在 non-dev 中禁用）：**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "选项"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "IPv4 协议栈"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "IPv6 协议栈"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "网络设备框架"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "原始数据包套接字"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "PHY 设备库"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "WiFi 驱动（`CFG80211`、`MAC80211`、`BRCMFMAC`）"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "启用（Pi）"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "无线网络"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "以太网控制器（`BCMGENET`）"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Pi 板载以太网"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "USB 网络驱动（约 30 个选项）"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "USB 以太网适配器"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**显示/HDMI：**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "在 La Frite 上禁用；在 Pi 上内建（见下文）"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "帧缓冲上的文本控制台"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "启用（Pi dev）"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "辅助显示设备"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "在 `pi0-smartcard` 上禁用；在其他 Pi 智能卡配置上启用"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "Pi 的 HDMI 帧缓冲驱动所需的 DMA"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS`（+ SYSTEM、CMA）"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "用于 HDMI 的 DMA 缓冲区共享"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite 移除了图形驱动。Pi 内核保留了这些驱动，但如果没有 `CONFIG_DMA_BCM2708`，HDMI 帧缓冲驱动就无法启动，`pi0-smartcard` 正是以此方式关闭 HDMI。所有 non-dev 镜像还会将内核控制台输出到 `ttynull`，因此屏幕上不会出现内核消息。"
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**其他内核差异：**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "原因"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` 或 `m`，取决于开发板"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "运行时访问内核配置（由于模块已关闭，`m` 也会内建）"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Voluntary"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "完全抢占（Full preempt）"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "为生产环境提供确定性调度"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "initramfs 压缩"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4（La Frite 上为 GZIP）"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "缩短生产环境的启动时间"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**注意：** 在智能卡配置的两种模式下，`CONFIG_NET=y` 和 `CONFIG_UNIX=y` 都保持启用。SeedSigner OS 的 initramfs 需要基本的内核网络基础设施来进行内部操作，但由于 `INET`、`IPV6` 和 `NETDEVICES` 已禁用，用户空间没有可用的网络栈或设备访问。"
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**实现方式：**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Pi 配置**：使用完整的 `kernel.config` 文件。dev 配置在其他方面完全相同的基础配置末尾添加网络/显示选项。"
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**La Frite 配置**：使用 `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y`（arm64 上游 defconfig）加内核片段。non-dev 片段明确禁用架构默认配置所启用的网络和显示选项，只保留 initramfs 启动所需的内建驱动（串口控制台、MMC、SPI、硬件 RNG、USB 主机和 USB 摄像头）。"
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "镜像创建方法"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "方面"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "工具"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "手动编写的确定性脚本"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "可重现性"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "否（例如随机磁盘 ID）"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "是（确定性输出）"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "FAT32 文件系统"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "标准 `mkfs.vfat`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant`（无随机 UUID，固定时间戳）"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "分区标签 ID"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "随机"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "固定（`ba5eba11`）"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "文件时间戳"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "通过 `SOURCE_DATE_EPOCH` 固定（2023-01-01 12:15:05 UTC）"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "统一为 `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "引导加载程序哈希"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "下载时不验证（dev）/ 通过 `wget -nc` 缓存"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "经 SHA-256 验证（`download_and_verify()`）"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "non-dev 镜像的设计目标是：由同一提交进行的**各次构建逐字节相同**。这使以下几点成为可能："
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "最终用户可以验证的发行镜像校验和"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "检测供应链篡改"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "通过 diff 对构建变更进行可靠的 A/B 测试"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "各平台完整的确定性机制（包括 Luckfox Pico Rockchip SDK 的固定项）及其验证方法，记录在 [reproducibility.md](reproducibility.md) 中。"
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "rootfs 覆盖层结构"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "目录"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "内容"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "仅 La Frite：mdev.conf、reader.conf.d（硬件配置）"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "由 post-build.sh 复制"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "不存在"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "仅 dev：MicroSD 源码覆盖启动脚本、网络和 SSH 设置"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "dev 配置的 `post-build.sh` 会将共享的 `rootfs-overlay-dev/` 目录中的文件复制到目标 rootfs。该覆盖层包含一个启动脚本，允许用 MicroSD 卡上 `seedsigner/src/` 目录中的源码覆盖应用源码，便于在不重新构建的情况下进行迭代开发。non-dev 构建不包含此功能。"
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "智能卡与非智能卡的区别"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "智能卡配置增加了 NFC 读取和 JavaCard 智能卡配置写入功能。"
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "非智能卡"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**NFC 栈**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "不包含"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID（USB 智能卡）**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Python 加密库**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "最小化（`pycryptodomex`、`gnupg2`）"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**智能卡 Python**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "启动分区上的 `diy-tools.squashfs`（Java JDK、Ant、Satochip 源码）"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses`（在 `lafrite-smartcard` 上为 `pinentry-tty`）"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**无头模式**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "否 — 使用 SeedSigner LCD 界面"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "智能卡栈使设备能够通过 NFC 或 USB CCID 读卡器使用智能卡，并与标准 PC/SC 读卡器和 GnuPG 兼容。DIY 工具 squashfs 包含在家自行制作和编程 Satochip JavaCard 所需的一切。有关 squashfs 在运行时如何进行哈希验证和自动挂载，以及如何阅读 `/tmp/diy-mount.log`，请参阅 [DIY 工具：验证与挂载日志](diy_tools.md)。"
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "non-dev 构建以完全可重现为目标：无论构建机器或时间如何，同一提交都会产生逐字节相同的 `.img` 文件。"
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**关键机制：**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "defconfig 中的 `BR2_REPRODUCIBLE=y` — 从 Buildroot 软件包中去除时间戳"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "编译 Python 字节码时使用 `SOURCE_DATE_EPOCH=1` 和 `PYTHONHASHSEED=0`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — 消除 FAT32 中的随机 UUID 和构建时时间戳"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "所有配置使用固定的分区标签 ID（`ba5eba11`）"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "启动分区上的所有文件时间戳统一为 `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "外部下载均与 SHA-256 校验和比对验证（引导加载程序、预构建的 DIY 工具 squashfs、0.8.6 microSD 镜像）"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "在构建后处理中移除非确定性文件（cryptography 的 RECORD、包含主机路径的 python pyc 文件）"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**dev 构建不可重现** — 它们使用会嵌入构建时元数据的 `genimage`，并包含可能具有非确定性构建产物的软件包。由于 dev 镜像仅用于本地开发和测试，这是可以接受的。"
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "构建 SeedSigner SD 卡镜像"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "将 SeedSigner OS 与 SeedSigner 应用代码组合成一个镜像文件，可烧录到 SD 卡并在您的 SeedSigner 中运行。<br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 快速入门：SeedSigner 可重现构建！ 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "安装依赖项"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker（任选其一）："
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "桌面用户：[Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "或 Linux 命令行：[Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "Windows PowerShell 用户可能还需要[安装 `git`](https://git-scm.com/download/win)"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "克隆 SeedSigner OS 仓库"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "在终端窗口中执行："
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "配置并开始构建"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "配置环境变量"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "强制 Docker 在面向 amd64 的容器上构建，这样即使您的实际 CPU 不同，也能得到完全相同的结果："
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "从下方的[开发板配置](#board-configs)列表中选择您的开发板类型。"
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "如果不确定，大多数人应指定 `pi0`。"
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "设置目标 SeedSigner 代码的发行版标签（参见：https://github.com/3rdIteration/seedsigner/releases ）："
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "在本仓库中检出同名标签（每个发行版在两个仓库中使用相同的标签名）"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "从 seedsigner-os 仓库初始化并更新子模块（buildroot）"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "开始构建！"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Windows 前提条件（PowerShell）"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "这些设置必须在**克隆仓库之前**完成。如果已经克隆，请在设置后重新克隆。"
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "在 Windows 中启用**开发人员模式**（设置 → 系统 → 开发者选项 → 开发人员模式），以便 Git 能够创建符号链接。"
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "配置 Git 以保留 LF 换行符和符号链接："
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "可选：初始化子模块后，验证 GCC 哈希文件是否为符号链接："
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "构建可能需要 25 分钟到 2.5 小时以上，具体取决于您的 CPU，并需要 20-30 GB 磁盘空间。"
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "构建结果"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "构建完成后，您会看到："
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "上面的第二行会显示所构建镜像文件的 SHA256 哈希。对于所选的 `RELEASE_TAG` + `BOARD_TYPE` 组合，该哈希应与[发布在 3rdIteration/seedsigner 仓库中](https://github.com/3rdIteration/seedsigner/releases)的发行镜像哈希一致。（在文件名中，标签里的每个 `+` 会变成 `_`，标签后面还会再跟一个 `_`。）如果哈希一致，说明您已成功确认可重现构建！"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Windows（PowerShell）说明：** 即使启用了 LF 换行符和符号链接，某些 Windows 构建产生的镜像哈希仍可能与已发布的发行版不同。对于可重现构建，仍然推荐使用 WSL2。"
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "如果哈希不一致"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "不要通过重新构建来排查，请直接比较两个镜像："
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py) 会准确报告启动分区上哪个文件不同；对于 La Frite 镜像，还会报告根文件系统中哪个文件不同（对于程序二进制文件，则报告哪个内嵌字符串不同）。它只需要 Python 3（无需 mtools，无需回环挂载），当镜像逐字节相同时以 `0` 退出。有关如何解读输出，请参阅 [agents.md](agents.md#verifying-reproducibility)。"
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "完成的镜像文件位于 `images` 子目录中。"
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "该镜像可以烧录到 SD 卡，并在您的 SeedSigner 中运行。"
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "临时性网络故障"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "构建过程会在三个地方访问网络：Buildroot 下载软件包源码、SeedSigner 应用的 `git clone`，以及 `pip`。到目前为止，构建失败最常见的原因就是其中之一暂时不稳定，而不是源码树有问题。一个典型的例子是 Buildroot 的备用镜像站返回 Cloudflare `522`："
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` 会自行处理这些情况，因此构建通常能挺过故障，而不会中止："
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**下载遇到 HTTP 错误时会重试。** Buildroot 默认的 `wget -nd -t 3` *不会*重试 HTTP 错误响应；`-t` 只涵盖连接层面的故障，因此 `5xx` 会使下载在第一次响应时就失败。本构建会传入自己的 `BR2_WGET`，其中带有 `--retry-on-http-error` 和 `--waitretry`。"
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**构建本身也会重试，但仅当故障看起来是临时性的。** Buildroot 根据每个软件包的 `.stamp_*` 文件继续执行，因此重试会从失败的软件包开始。真正的编译错误*不会*重试，而是立即失败，不会反复运行几个小时。"
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**应用克隆和 pip 安装也会重试**，每次尝试前都会清除不完整的检出。"
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "可通过环境变量调整（所示为默认值）："
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "变量"
+
+#: docs/building.md
+msgid "Default"
+msgstr "默认值"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "每个依赖网络的步骤的尝试次数"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "两次尝试之间的秒数"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "Buildroot 的下载命令"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "如需快速失败而不重试，请设置 `NETWORK_MAX_ATTEMPTS=1`。这些变量由 `docker-compose.yml` 转发到容器中，因此在本地和 CI 中的行为相同。"
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "Luckfox 构建是一条独立的流水线（Rockchip 厂商 SDK，自带 Buildroot），不运行 `opt/build.sh`，因此不会继承上述重试机制。它在 `opt/luckfox/configs/luckfox_pico_defconfig` 中包含了相同的下载加固措施，每次 Luckfox 构建都会将该文件复制到 SDK 的 Buildroot 中："
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` 采用同样的 `--retry-on-http-error` 处理。"
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` 为空。它以前与 `BR2_PRIMARY_SITE` 指向同一主机，因此 5 个候选 URI 中有 4 个指向同一个镜像站；每次故障都会造成重复工作，而现在每个 URI 都会重试，重复工作会更多。"
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "请注意，`BR2_WGET`（构建时使用的*主机*下载命令）与 `BR2_PACKAGE_WGET`（*设备上*的 wget，non-dev 会将其移除）无关。"
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "当故障看起来是临时性的，SDK 构建步骤也会重试（`opt/luckfox/retry-network.sh`；使用同样的两个 `NETWORK_*` 变量，但默认值为 `5` 次尝试和 `120` 秒）。Luckfox SDK 和应用的 `git clone` 目前还不会重试，请参阅 `opt/luckfox/prepare-sdk-checkout.sh` 和 `prepare-app-checkout.sh`。"
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "开发板配置"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "开发板"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "镜像名称"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "构建脚本选项"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "构建所有目标"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "（以上全部）"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "有关 dev 与 non-dev 构建的区别、智能卡与非智能卡配置，以及各平台内核配置方式的详细信息，请参阅 [build_profiles.md](build_profiles.md)。"
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "各支持开发板的硬件熵"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "随机性进入 SeedSigner 应用的方式因平台而异，仅看开发板配置并不容易看出这些差异。本页记录当前状态、每块开发板如此配置的原因，以及如何在运行中的设备上进行验证。"
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "熵如何进入应用"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "应用从不直接读取硬件 RNG。每条路径（助记词生成、相机熵、PIN salt）都经过 `os.urandom()`，即内核 CSPRNG（`getrandom(2)`）。**这是正确的，不应更改：** 密钥材料理应取自内核 CSPRNG。"
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "本页回答的是另一个问题：*硬件 RNG 是否真的进入了内核熵池？* 无论是否有硬件熵源为其供给，CSPRNG 都会产生统计上完美的输出，因此无法通过查看 `/dev/urandom` 来确认这一点。"
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "有两种机制可将字节从 `/dev/hwrng` 送入内核熵池，每块开发板**至少需要其中一种**："
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`，内核中的填充线程。** 仅当已注册的驱动报告非零的 `quality` 时，`drivers/char/hw_random/core.c` 才会启动它。之后它按每比特 `quality/1024` 比特计入熵。大多数驱动根本不设置 quality，在这种情况下，该线程**永远不会运行**。"
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd`，来自 `rng-tools` 软件包。** 这是一个用户空间守护进程，它读取 `/dev/hwrng`，对其运行 FIPS 140-2 连续测试，并通过 `RNDADDENTROPY` 注入结果并计入熵。安装为 `/etc/init.d/S21rngd`。"
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "各开发板的当前状态"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "RNG 驱动"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "驱动的 `quality`"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "`khwrngd` 是否运行？"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "硬件熵是否进入熵池"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "是"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "通过两者"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — 智能卡构建"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "否"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "通过 `rngd`"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — 普通构建"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "是 *（已添加 — 见下文）*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite（仅智能卡）"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "未设置，因此采用内核核心默认值 1024（内核 6.6）"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "RV1103/RV1106 上的 TRNG 是 **TRNG v1，一个独立的 IP 块**（`rng@ff448000`，拥有自己的 `HCLK_TRNG_NS` 时钟），*并非*在 crypto v1/v2 硬件上位于 crypto 块内部的那个 RNG。因此，启用 `&crypto` **不会**为您提供 `/dev/hwrng`；两者相互独立。"
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi` 中的 `&rng` 出厂状态为 `status = \"disabled\"`，它之所以被启用，仅仅是因为每个 Luckfox 开发板的 `.dts` 所引入的上游 `rv1106-evb.dtsi` 将其打开。由于这是不受控制的上游依赖，`opt/luckfox/os-build.sh` 会自行将 `&rng` 固定为 `okay`（`apply_rng_dts_patch` → `enable_dts_node`），如果无法验证就让构建失败，而不是靠运气继承该设置。升级 SDK 再也不会静默地移除熵源。（`&crypto` 节点有意保持不动，参见下文的硬件加密说明。）"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c` 设置了 `quality = 999`，因此 `khwrngd` 会运行，并按每字节约 7.8 比特计入熵。`rng-tools` 也已安装，提供第二条独立测试的路径。"
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "注意：虽然选择了 `BR2_PACKAGE_URANDOM_SCRIPTS=y`，但 Luckfox 的 rootfs 是带有 tmpfs 覆盖层的只读 squashfs，因此保存的种子在断电重启后**不会**保留。每次启动都从空的熵池开始，并依赖 TRNG。再加上没有 RTC，TRNG 在此平台上是不可或缺的，而不是锦上添花。"
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng`（Pi 0/02W/2）和 `iproc-rng200`（Pi 4）**没有设置 `.quality`**，而 hwrng 核心的 `default_quality` 为 0。因此 `khwrngd` 永远不会启动，从用户空间读取 `/dev/hwrng` 也不会计入任何熵。在 Pi 上，`rngd` 是将硬件熵送入熵池的*唯一*机制。"
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**智能卡构建一直都有 `BR2_PACKAGE_RNG_TOOLS=y`**。普通构建则没有，这意味着 `/dev/hwrng` 虽然存在，却没有任何程序读取它，硬件 RNG 贡献的比特数为零。现已将 `BR2_PACKAGE_RNG_TOOLS=y` 添加到八个普通开发板的 defconfig 中（`pi0`、`pi02w`、`pi2`、`pi4` 及其 `-dev` 变体），使每个 Pi 镜像的行为一致。"
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "两点相关说明："
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` 中的 `CONFIG_HW_RANDOM` 曾被注释掉，而其他所有 Pi 开发板都明确设置了它。由于 `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` 使该文件成为完整的 `.config`，且 `CONFIG_MODULES` 已关闭，`olddefconfig` 将 Kconfig 的 `default m` 提升为 `y`，驱动因此仍然被构建了。结果正确，但纯属偶然。现在已明确设置。"
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "所有 Pi 和 La Frite 开发板都完全从 RAM 中的 initramfs 运行，因此在任何平台上都不会有熵种子跨重启保留。取而代之，`rngd` 会在启动时重新填充熵池。"
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "在设备上验证"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "请使用 **dev** 镜像，因为 non-dev 的 UART 没有 shell。"
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "如果第 4 步在 Pi 镜像上失败，说明硬件 RNG 没有任何贡献，这正是添加 `rng-tools` 所要防止的回归问题。"
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**已在 SeedSigner Luckfox Pico Mini NAND 构建（RV1103，dev，2026-09）上通过实机确认：** `rng_current` 读取为 `rockchip`，内核中的 `[hwrng]` 填充线程**正在运行**（pid 41），`/dev/hwrng` 每次读取都返回新的字节，启动日志显示 `random: crng init done`、“Seeding 256 bits and crediting”和 `Starting rngd`。因此 TRNG 路径完全正常工作，通过 kthread 和 `rngd` 两条途径均如此。这正是本分支所要实现的熵保证，并且在真实硬件上成立。"
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**硬件*加密*引擎有意未启用**（上面的第 5 步不返回任何内容，该步骤仅供参考）。SeedSigner 使用软件加密，从不使用该引擎。早期的一个构建强制启用了总选项 `CONFIG_CRYPTO_DEV_ROCKCHIP=y` 并固定了 `&crypto`，但这从未产生可用的驱动：在 RV1106 上，算法代码受 `CONFIG_CRYPTO_DEV_ROCKCHIP_V3` 控制，因此没有编译任何内容。这已在刷写后的开发板上确认（`/proc/crypto` 中没有 `rk` 条目，`/sys/bus/platform/drivers/` 中没有 crypto 驱动，`ff440000.crypto` 未绑定）。该构建的断言只对 *defconfig 文本*执行了 grep，因此无论如何都会输出“enabled”。这个无效的启用项和 `&crypto` DTS 固定已被**移除**；现在构建只启用 TRNG（`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`），这才是真正起作用的部分。如需重新添加硬件加密，则需要 `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y`，并在构建后针对真实的 `.config`/`/proc/crypto` 进行检查。"
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "已知限制：应用的 RNG 健康监测器"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "应用仓库中的 `HardwareRngMonitorThread`（`src/seedsigner/hardware/rng_monitor.py`）对 `os.urandom()` 进行采样，并运行统计健康检查：香农熵、样本卡死检测和短周期检测。"
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "由于 `os.urandom()` 是 CSPRNG 的输出，**即使硬件 RNG 自启动以来就已失效，这些检查也不可能失败。** 该监测器可以有效防范 `getrandom()` 损坏，但与其名称相反，它完全不能说明 TRNG 的状况。要检测卡死或故障的硬件 RNG，必须直接读取 `/dev/hwrng`，而 `rngd` 的 FIPS 测试已经在每块开发板上这样做了。"
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "将来若要更改为从应用中对 `/dev/hwrng` 采样，必须考虑上述平台差异：在 Pi 上，即使处于没有任何来源为内核熵池供给的故障模式，该设备节点也存在并且可读，因此仅仅能打开它并不足以作为健康检查。"
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "另请参阅"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP、安全启动和 RV1106 crypto 块"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG 开发者指南（Developer Guide）V1.2.1，§2.2（HWRNG）和 §2.2.4（验证）"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "参考资料"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "概述"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "参考"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "前提条件"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "位置"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "说明"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "注意："
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "问题"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "风险"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ 能"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "密钥"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "大小"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "智能卡"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — 中心页面：背景、为发行版签名（全部四种方法）、烧写熔丝与恢复、未来工作、调查结果。其 [§8 链接与资源](secure-boot.md#8-links-and-resources)列出了所有相关文档、工具和外部参考资料。"
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "所需条件"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "工作原理"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "结果"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "作用"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "验证已分发的 SeedSigner Luckfox 镜像"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "两个相互独立的问题，由两项不同的检查来回答。两项都要做。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "检查"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**真实性** — 它是否由我信任的密钥签名？"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "已发布的公钥"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**可重现性** — 它是否与已发布的源码对应？"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + 比较"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "从固定提交重新构建"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "这两项检查都不需要签名密钥、厂商工具、Rockchip SDK 或构建树。三个验证器全部是仅使用标准库的纯 Python 程序，可在任何地方运行，包括设备本身："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader 和 idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**默认构建使用已公开的密钥签名。** CI 默认为 `signing: on`，并使用提交到仓库中的*公开* dev key，因此标准产物能通过验证，但**不受保护** — 任何人都可以制作出能通过验证的镜像。请检查它是由*哪个*密钥签名的（见下文），而不仅仅是验证是否成功。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. 真实性"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "NAND 和 eMMC 捆绑包的 rootfs 旁边没有 `rootfs.img.minisig` / `rootfs.img.size`，而且在 NAND 上，签名涵盖的是逻辑 UBI 卷，而不是文件。对于这些情况，请使用 `luckfox_release.py check`（见下文）。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "签名有效时退出状态为 `0`，无效时为 `2`，因此可以在脚本中组合使用。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "要查看镜像绑定到*哪个*密钥（完全不需要公钥）："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "它会输出内嵌模数的 SHA-256。请将其与您预期的密钥进行比较。两个已公开的 dev key（**不提供任何保护**）为："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "FIT/loader RSA 模数（即 `rkloader.py inspect` 输出的值：256 字节大端序模数的 SHA-256）"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "rootfs minisign `dev.pubkey`（文件哈希）"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "rootfs minisign 密钥 ID"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` 可一次性完成所有这些检查：每个签名、使用了哪些密钥（会标出 dev key）、rootfs 能否用 boot.img 携带的密钥通过验证，以及 MicroSD 自动刷写脚本是否会完整写入每个镜像。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "设备在启动时也会告诉您：当任一密钥是已公开的 dev key 时，验证器画面显示**黄色**而不是绿色；在未烧断熔丝的开发板上显示橙色的 *SECURE BOOT not enabled*（如果发行版在未烧断熔丝的开发板上强制执行 rootfs 检查，则显示橙色的 *PASSED … SECURE BOOT not enabled*）。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "每个签名实际涵盖的内容"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "了解这些内容，可避免过度解读检查结果："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — 签名仅涵盖 0x600 字节的头部。SPL 和携带公钥的 SPL DTB 是通过该头部内的两个 sha256 条目*间接*涵盖的（`hdr+0x090` 和 `hdr+0x0e8`，对应的扇区范围由 `hdr+0x078` / `hdr+0x0d0` 给出，相对于头部）。`verify` 会检查这两个条目，而且必须如此：因为这些哈希位于已签名的头部*内部*，带有过时哈希的镜像虽然签名完全有效，仍会在启动时被 SPL 拒绝。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — 涵盖 FIT 元数据：整个设备树*结构*，以及 `hashed-nodes` 中所列节点的属性。外部 payload（内核、DTB、ramdisk、resource）通过各自的 `sha256` 哈希节点绑定进来，而这些哈希节点是被涵盖的。要检查 payload 本身："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — 恰好涵盖前 `ROOTFS_SIGNED_SIZE` 个字节（该值位于 `boot.img` 的验证器内；在 MicroSD 文件夹中为 `rootfs.img.size`），在 NAND 上是逻辑 UBI 卷的前若干字节，使用 BLAKE2b-512 计算哈希。分区在此之后的部分是填充，填充有意不被涵盖。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**不受任何签名涵盖：** `userdata.img`、`env.img`。`userdata.img`（以及旁边可能存在的 `.minisig`）由构建产生，但启动时没有任何程序验证它。`oem` 不再是一个分区：其内容已并入已签名的 rootfs，因此由 rootfs 签名涵盖。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. 可重现性"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "只有当两者使用相同的密钥签名时，已签名的镜像才会与重新构建的镜像逐字节一致：当前构建由 digest 派生 RSA-PSS salt，并将 FIT `timestamp` 清零。较旧的发行版以及用厂商工具签名的镜像还带有随机 salt 和实际时钟的 `timestamp`。所有这些都位于签名区域*之外*，因此可以在比较时清零。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` 恰好将这些字节以及内嵌的公钥清零："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "对从固定提交重新构建的镜像执行同样的操作，并比较哈希。规范化形式经验证的行为如下："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**在各次独立签名之间保持稳定** — salt 不同、时间戳不同，规范化后的字节相同。四个产物均如此。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "`download.bin`、`idblock.img` 和 `boot.img` **与密钥无关**：改用完全不同的 RSA 密钥的镜像，规范化后得到相同的字节。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**`uboot.img` 并非与密钥无关**，这是由其结构决定的：它在未压缩的 `fdt` payload 中嵌入了 U-Boot 用来验证 `boot.img` 的公钥，而该 payload 的哈希是被涵盖的。使用*相同的公钥*（已公开，因此任何人都可以做到）重新构建，就会一致。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "对于 rootfs，请直接比较镜像，它不包含任何依赖密钥的字节（NAND 上没有 `rootfs.img.size`：请比较 `sha256sum rootfs.img`）："
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "要重新构建，请按照 [reproducibility.md](../reproducibility.md) 操作，并使用镜像内 `/etc/seedsigner-os-release` 中记录的 `seedsigner-os` 提交和应用 ref。构建时使用 `SEEDSIGNER_FIT_SIGNATURE=1`。将已签名的发行版与*未签名*的重新构建进行比较是行不通的，因为签名构建会将内核命令行写入 DTB（参见 `apply_signed_nand_bootargs`）。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "局限"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "这里验证的是文件，而不是运行中的设备。它无法告诉您开发板的熔丝是否真的已烧断，或烧入的是哪个密钥 — Linux 无法回读 OTP 哈希（可行的方法请参阅 [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting)）。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img` 是其他镜像的重新打包；请验证各个组成部分，而不是捆绑包。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "这些验证器已针对本仓库产生的每个已签名产物进行了验证，并在适用时针对 RFC 8032 / 厂商二进制文件进行了验证。它们**尚未**被用来决定发行版能否发布。"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — 所验证的签名格式。"
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "可重现构建"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "SeedSigner OS 的 non-dev（生产）镜像是**确定性且可重现的**：在相同的构建容器中构建相同的仓库提交，无论在哪台机器上都会产生逐字节相同的输出产物。本页说明这一保证的涵盖范围、各硬件平台如何实现它，以及出现回归问题时如何验证。"
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "dev 配置（`*-dev`）明确*不*可重现，因为它们使用会嵌入构建时元数据的 `genimage`，所以本页内容均不适用于 dev 配置。"
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "该保证涵盖（和不涵盖）的内容"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**涵盖：**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "相同的仓库提交 + 相同的 Docker 镜像 → 逐字节相同的镜像和捆绑包，跨机器、跨主机操作系统（WSL2/Ubuntu/macOS/Linux 主机、CI 运行器）均如此。"
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "每个外部资源都通过 URL 下载，并在使用前与硬编码的 SHA-256 校验和比对验证。"
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**不涵盖（预期的差异，并非错误）：**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "不同的仓库提交或不同的应用 ref（`--seedsigner-ref` / `seedsigner_branch`）— 镜像中嵌入了应用的提交。"
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Dockerfile/构建容器发生变化 — 可重现性仅在同一镜像版本内成立；每次更改 Dockerfile 后，请通过两次构建重新验证。"
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "通用原则"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**固定时间。** 在整个构建过程中导出 `SOURCE_DATE_EPOCH`（默认为 `0`），所有记录时间戳的工具都使用它；内核构建还会额外设置 `KBUILD_BUILD_TIMESTAMP=@$EPOCH`。"
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**镜像中不得包含主机状态。** 时间戳、随机数据、主机名、uname、构建路径、`$USER`、CPU 数量或区域设置都不得泄漏到镜像中。如果第三方工具嵌入了构建元数据，请用补丁将其去除，或让构建明确报错失败（参见 La Frite 部分的 OpenCV 示例）。"
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**为每个下载固定哈希**（`download_and_verify()` / `sha256sum -c`）。如果上游更改了哈希，请更新该常量，切勿跳过验证。"
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**对非确定性工具使用单线程压缩。** 旧版 squashfs-tools 的并行 xz 和片段打包会将未初始化的内存泄漏到压缩流中；请强制使用 `-processors 1 -no-fragments`。"
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**明确报错失败，绝不静默跳过。** 每个 sed/awk 补丁之后都会用 grep 检查预期的标记是否已写入；如果没有，构建就会失败。"
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Raspberry Pi 配置（pi0 / pi02w / pi2 / pi4 智能卡）"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "基于 `opt/buildroot` 子模块的 Buildroot；non-dev 镜像在每个配置的 `post-image-seedsigner.sh` 中手动组装："
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "机制"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "详情"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Buildroot 可重现性"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "每个 non-dev defconfig 中都有 `BR2_REPRODUCIBLE=y`；`SOURCE_DATE_EPOCH=0` 由 `opt/build.sh` 导出"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Python 字节码"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "在构建后处理中使用 `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0` 编译；少数标准库 `.pyc` 文件以及 `cryptography` 的 dist-info 中的 `RECORD` 会被删除，因为它们以非确定性方式嵌入构建路径/时间"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "磁盘布局"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk`，使用固定的 label-id `ba5eba11`；FAT32 通过 `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` 创建（无随机卷 ID，无时间戳）"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "在 `mcopy` 之前，用 `touch` 将每个启动文件的时间设为固定的 `disk_timestamp=\"2023/01/01T12:15:05\"`；由于 mcopy 的目录递归不是确定性的，目录使用排序后的 shell 通配符复制"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "外部资源"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "预构建的 `diy-tools` squashfs（哈希固定在 `opt/rootfs-overlay/etc/diy-tools.sha256` 中）和四个预构建的 0.8.6 microSD 镜像均以 SHA-256 固定，并通过 `download_and_verify()` 下载；rpi-firmware 由 Buildroot 下载"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "输出元数据"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "最终镜像和调试用 rootfs tarball（如有）使用固定的 mtime（`2025-07-01`）；tarball 使用 `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "与 Pi 配置使用相同的 Buildroot 基础，另有两点平台特有的说明："
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**rootfs 是 initramfs**（`BR2_TARGET_ROOTFS_INITRAMFS=y`，cpio-gzip 链接进内核 `Image`）。没有单独的 rootfs 文件系统，这也是 [`tools/imgdiff.py`](../tools/imgdiff.py) 无需重新构建或调试 tarball 就能访问每个 rootfs 文件的原因。"
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**OpenCV 主机 uname 泄漏（已于 2026-08-22 修复）。** OpenCV 会将一个构建信息块（`Host: Linux <uname -r> x86_64`）编译进 `libopencv_core.so`，而 Docker 不隔离主机内核，因此 WSL2 笔记本电脑和 Azure 运行器会产生不同的镜像。[`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) 中的修复会去除该行，如果上游 OpenCV 移动了它，则会**让构建明确报错失败**，而不是静默地再次出现问题。添加会嵌入构建元数据的软件包时，请检查是否存在同类泄漏：主机 uname、主机名、构建路径、时间戳、`$USER`、CPU 数量、区域设置。"
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico 系列（Mini / Pro Max / Pico Pi）"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "Rockchip SDK 会以 Buildroot 从未出现过的方式泄漏主机状态，因此固定措施放在共享的 `opt/luckfox/*.sh` 脚本中，三条构建路径（CI（`build-luckfox.yml`）、本地 Docker（`os-build.sh`）和旧版 `build-local.sh`）都以相同方式运行这些脚本。**请修改脚本，切勿只修改某一个调用方。**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**前提条件：** CI 和本地必须使用相同的 Docker 镜像（`opt/luckfox/Dockerfile`）。只有来自相同仓库提交*并且*使用相同镜像的构建才保证可重现；更改 Dockerfile 会使之前的哈希失效，直到通过两次构建重新验证。"
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**这是有意为之，并非泄漏：** `/etc/seedsigner-build-time` 是写入镜像的真实日期，由于 RV1106 没有 RTC，启动时的时钟会以它作为默认值。它取自**固定的应用提交**的提交者日期（`git log -1 --format=%ct`，与 `opt/build.sh` 用于 Pi 的表达式相同），绝不取自构建时的实际时钟，因此相同的 OS 提交和相同的 `--seedsigner-ref` 仍会产生相同的字节。绝不能将其改为 `SOURCE_DATE_EPOCH`（其值为 `0`）：那样发布的设备时钟会显示 1970 年，使生成的每个 GPG 密钥都带有错误的创建日期。`opt/luckfox/install-build-time.sh` 强制年份不低于 2020，因此这样的修改会使构建失败。"
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "固定项"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "泄漏"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "固定方式"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "每个调用 `date`/`time(NULL)` 的工具中的主机时间"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "在整个构建过程中导出 `SOURCE_DATE_EPOCH=0`（默认）+ `KBUILD_BUILD_TIMESTAMP=@$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "`os-build.sh` 的 env 块"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR：SDK 镜像工具将未初始化的主机内存写入 uboot.img/boot.img 的 FIT `/memreserve/`"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "每个 SDK 阶段都在 `setarch $(uname -m) -R` 下运行（关闭 ASLR → 泄漏的指针保持不变；将这些条目清零会改变镜像语义，因此改为让泄漏*保持不变*）"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "os-build.sh 中的 `sdk_build()`"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "sdkinfo “Build Time” = 构建日期"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "对 SDK 的 project/build.sh 使用 sed，将其固定为 `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest 在 configure 时嵌入 `user @ host on $(date)`"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "配套的 sed（SDK 已经为修复 armv7a 而对这个预生成的 `configure` 使用 sed）固定时间戳；主机名由前面的 `--hostname seedsigner-build` 固定"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize 将随机的 `image_seq` 写入每个 UBI erase-counter 头（及其 CRC）"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "在 mkfs_ubi.sh 通过 echo 输出的 fakeroot 调用中注入 `-Q $EPOCH`"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git 会记录源文件 mtime 和超级块 `mkfs_time`；多线程 xz 和片段打包是非确定性的（未初始化的尾部字节会进入 xz 流）"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "封装脚本在打包前将所有源文件的 mtime 统一为 `$EPOCH`，打包后覆盖超级块时间；在 mkfs_squashfs.sh 和 mkfs_ubi.sh 内嵌的调用中都强制使用 `-processors 1 -no-fragments`（会先探测时间标志是否可用，未来的 squashfs ≥4.4 将使用 `-all-time/-mkfs-time`）"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4、ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs 将随机 UUID 写入超级块节点，并将来自 stat() 的 atime/ctime/mtime 写入每个 inode 节点（ctime 无法用 touch 修改）"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` 逐节点遍历每个卷（验证 magic+len+type+CRC），将 uuid 清零，将时间设为 `$EPOCH`，并为每个改动过的节点重新计算 mtd_crc32；在 mkfs_ubi.sh 中紧接 mkfs.ubifs 之后注入"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs 按 `readdir()` 顺序为 inode 编号** — 这取决于主机文件系统（ext4、overlayfs 或 tmpfs），因此相同的目录树会得到不同的 inode 编号 → 不同的键、节点布局、sqnum 和 LPT 条目"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "使用 `sort-dirents.patch` 确定性地重新构建 SDK 的 mtd-utils 2.0.1 mkfs.ubifs（`add_directory()` 收集 dirent 并按名称 qsort 排序）；构建到 `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs`，并通过 `MKUBIFS_TOOL=` 覆盖强制 mkfs_ubi.sh 使用它（PATH 查找会选中 SDK 预构建的静态副本）"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "LDR/RKFW 时钟戳：预构建的 boot_merger/rkImageMaker 将本地时间写入 download.bin/update.img 的头部和尾部校验和（CRC-32 多项式 `0x04C10DB7` / MD5 十六进制）"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg` 将 releaseTime 固定为 `$EPOCH` 并重新计算尾部（仅在 magic 匹配时）；先统一 download.bin，再重新运行 mk-update-pack.sh（update.img 原样嵌入了 download.bin 的副本），然后固定 update.img"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh，在 `build.sh firmware` 之后"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "来源信息：git origin URL 因克隆而异（末尾斜杠、`.git`），并泄漏到 `/etc/seedsigner-os-release` 中"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO 规范化为精确的 `https://github.com/<owner>/<repo>`；BRANCH/COMMIT/DATE 表达式与 CI 记录的一致"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "捆绑包 tarball：条目顺序、mtime、uid/gid、gzip 头时间戳"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`，输出文件用 touch 设为 `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` 未固定版本，而 `pyftsubset` 的 GPOS 输出在不同版本间并不稳定（4.63.0 与 4.64.0 相比：JP +532、KR +538、SC +550 字节，而 glyf/cmap/GSUB/hmtx 逐字节相同）— 变化的 `head` checkSumAdjustment 随后会连锁影响 rootfs.img、update.img 和 SD 镜像"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "两处调用都固定为 `fonttools==4.64.0`；通过绝对路径调用 venv 中的 `pyftsubset`，并先将其 `fontTools.version` 与固定版本核对，因此 `PATH` 上的主机副本绝不可能以其他版本静默地进行子集化"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**重用的应用检出带有上一次构建的输出。** 本地构建将 `seedsigner` 保存在持久的 `seedsigner-repos` Docker 卷中；只要 HEAD 与请求的 ref 一致，prepare-app-checkout.sh 就会重用它，这能证明*提交*正确，却完全不能说明工作树的状态。构建会改动该工作树（编译 .mo、精简翻译子模块中的字体），而对已经子集化的字体再次子集化是一个**不动点**（pyftsubset 无法恢复被裁剪的 GPOS），因此最先精简字体的那个 fonttools 版本的结果会一直固化在之后的每次本地构建中。CI 从未遇到此问题：每个作业都会重新克隆"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "现在，每条重用路径在将工作树交给构建之前都会运行 `restore_pristine()`（`reset --hard` + `clean -fdx`，先处理子模块，因为父项目的 clean 会有意跳过包含 `.git` 的目录）"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**FIT 签名节点（仅限签名构建）：** U-Boot 2017.09 的 mkimage 会将实际时钟时间写入 `timestamp` 属性（它*不*遵循 `SOURCE_DATE_EPOCH`；已通过时间戳为构建时段时间的已发布 CI 镜像验证），并随机选取 RSA-PSS salt；rk_sign_tool（loader 层）是预构建的二进制文件，我们无法打补丁"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "SDK 签名后，四个启动链镜像全部用我们自己的工具重新签名：PSS salt 由 digest 派生（`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`），FIT `timestamp` 清零。两者都在签名区域之外，因此设备上的验证不受影响（RFC 8017 从块中恢复 salt；使用随机 salt 的签名仍能通过验证）"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh，由 os-build.sh / build-local.sh 调用（仅在 `SEEDSIGNER_FIT_SIGNATURE=1` 时）"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**签名 FIT 中未初始化的堆（仅限签名构建）：** mkimage 的 libfdt 会将主机堆内存泄漏到两处：FDT 对齐填充（它扩展结构块以追加签名节点时，会复制到新的 `malloc()` 中；曾在 uboot.img 的 `hashed-nodes` 之后观察到 3 个随机字节），以及 memreserve 区域（uboot.img 和 boot.img 偏移 0x28 处的一个 u64 指针残留，每次构建都不同；两次构建之间恰好相同的字节并不固定，因此一对镜像可能看起来没有问题，而下一对却不一致）。两者都不在任何签名区域之内"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()` 在签名前将 FDT 的每个填充/NOP 字节*以及*整个 memreserve 区域（头部→结构块）清零。按规范填充内容未定义，且没有任何 FIT 启动路径会读取 memreserve；hashed-node 的填充在创建时就已为零，因此签名的 digest 不变。`canonicalise` 也会应用此处理，用于重新构建后的 diff"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py（`sign_buf`、`cmd_canonicalise`）"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**initramfs 符号链接的 mtime（仅限签名构建）：** rootfs 验证器 ramdisk 中的 busybox 小程序链接在构建时用 `ln -s` 创建；不带选项的 `touch` 会跟随链接，因此每个链接都在 cpio 头中保留了实际时钟的 mtime，使 boot.img 的 ramdisk 每次构建都不一致"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h`（作用于链接本身）在 `cpio --reproducible` 打包之前，将包括链接在内的每个条目固定为 `$SOURCE_DATE_EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "os-build.sh / build-local.sh 中 `embed_rootfs_verifier()` 的 cpio 步骤"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**flashhead 内部签名（仅限签名构建）：** download.bin 末尾的 196 KiB 是经 RC4 混淆的厂商“flashhead”loader。加密算法为 RC4，使用硬编码在 rk_sign_tool 中的 16 字节密钥，每个 512 字节的块都重新初始化；其明文是一个 idblock 格式的镜像，rk_sign_tool 每次构建都用随机 salt 对其内部头签名，因此有 256 字节的*密文*（tail+0x600..0x700）每次构建都不同"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "SDK 签名后，`rkloader.py sign_buf` 会解密该区域（位置由外部头的第二个组件条目得出，并非硬编码），用由 digest 派生的 salt 对内部头重新签名（PSS 验证可从块中恢复任意 salt，因此设备上的检查不受影响），然后重新加密并刷新 LDR 尾部；`verify` 对其进行检查，`setkey` 更换其内嵌模数副本的密钥，`canonicalise` 将其清零。受影响的是捆绑包中的 download.bin/update.img（USB 刷写包）；SD 卡镜像从不包含 download.bin（`sd_update.txt` 列出的是 env/idblock/uboot/boot/userdata/rootfs），因此已发布的 `.img` 不受影响"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py（`resign_flashhead`），通过 deterministic-sign.sh 调用"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "确定性的 mkfs.ubifs 工具链（固定项 8）"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "这是 Luckfox 最后一个、也是最隐蔽的泄漏：原版 `mkfs.ubifs` 按 `readdir()` 返回目录条目的顺序分配 inode 编号，而该顺序取决于*主机文件系统*（ext4、overlayfs 或 tmpfs），而非目录树的内容。因此，在不同机器上对相同的 `/oem` 目录树进行两次构建会得到不同的 inode 编号，随之 INO/DATA/DENT 键、物理节点布局、sqnum 和 LPT 条目也都不同，尽管每个文件的内容逐字节相同。事后的规范化处理（固定项 7）无法解决此问题，因为不同的是*布局本身*；必须在 mkfs.ubifs 内部使遍历顺序具有确定性。"
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "修复方法（`opt/luckfox/mkfs-ubifs-determinism/`，由 `patch-fs-determinism.sh` §6 应用）："
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "应用 `sort-dirents.patch`，从源码重新构建 SDK 的 mtd-utils 2.0.1 `mkfs.ubifs`：`add_directory()` 先收集所有 dirent，再按 strcmp 排序后的名称顺序处理，因此遍历以及其后的一切结果都只由目录树的内容决定。"
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK 以 git 跟踪的 tarball 形式提供 mtd-utils，而 SDK 自身的工具构建要在此步骤运行*之后*才会解压它；在全新的检出中，脚本会改为将 tarball 解压到临时目录（绝不会修改检出）。"
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "lzo/uuid 头文件随脚本一起提供，并以 SHA-256 固定（构建镜像只带有运行时 `.so` 文件，没有开发头文件）；链接方式为动态链接到镜像自身的 `liblzo2.so.2` / `libuuid.so.1` / zlib，因此该工具的运行环境与生成镜像的环境完全相同。"
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "生成的文件位于 `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs`，并通过 `MKUBIFS_TOOL=` 覆盖强制 `mkfs_ubi.sh` 使用它；否则基于 PATH 的查找会选中 SDK 预构建的静态副本。"
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "来源信息（固定项 10）"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "镜像会在 `/etc/seedsigner-os-release` 中记录自己的来源。git origin URL 因克隆而异（末尾斜杠、`.git` 后缀），因此两个本地构建脚本都会将 REPO 规范化为精确的 `https://github.com/<owner>/<repo>`，并使用与 CI 记录相同的 BRANCH/COMMIT/DATE 表达式；否则，远程地址带有末尾斜杠的克隆将永远无法与 CI 一致。"
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite：比较差异，不要重新构建"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "当同一提交的两次构建不一致时，请运行 [`tools/imgdiff.py`](../tools/imgdiff.py)（`python3 tools/imgdiff.py local.img ci.img`）。它能把“哈希不同”缩小到具体的文件，对于 ELF 二进制文件还能缩小到具体的内嵌字符串。仅使用标准库；可在 Windows 上运行。有关如何阅读其输出，请参阅 [docs/agents.md](agents.md#verifying-reproducibility)，尤其要注意差异会**连锁传播**：*内容*发生变化的最内层文件是根本原因，其后的一切差异都只是偏移量的移动。"
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox：比较 sha256 清单"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "Luckfox 镜像是 NAND 布局（env/idblock/uboot/boot/userdata/rootfs），而不是 SD 镜像，因此 imgdiff.py 的 MBR/FAT/squashfs 阶段不适用。请改为将 CI 产物 `seedsigner_luckfox_images_sha256` 与本地构建的 `sha256sums.txt` 进行比较：每个产物和最终捆绑包都必须逐字节一致。"
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "两次构建的操作方法（任何平台）"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "在同一容器中从同一提交构建两次（或 CI + 本地）。"
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "比较哈希；如果不同，请**在重新构建之前先比较差异**，因为重新构建会同时改变两边，并毁掉证据。"
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "哪些情况会破坏可重现性（维护检查清单）"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "更改"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "必需的后续操作"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "升级 `SDK_COMMIT`（Luckfox）"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` 可能无法应用；patch-fs-determinism.sh 中的 sed/awk 目标可能已移动 — 目标缺失时会明确报错失败，但目标*发生变化*时可能会静默地不起作用"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "重新运行构建，确认每一行“pinned”都已输出，然后进行两次构建并比较 sha256sums.txt"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "编辑随附的头文件（`mkfs-ubifs-determinism/lzo/*.h`、`uuid.h`）"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "SHA-256 固定值会拒绝它们（构建失败）— 这是有意为之；但如果 SDK 的 mtd-utils 更改了其 include，则必须同时更新副本*和*哈希"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "两者都更新，并进行两次构建"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "更改 `opt/luckfox/Dockerfile`"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "使之前的所有哈希失效；还必须保留 `liblzo2-2` 和明确的 `COPY mkfs-ubifs-determinism/` 行（如果缺失，`assert_shared_build_files()` 会立即失败）"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "重新构建镜像，进行两次构建，并重新确定基准哈希"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "在任何 non-dev 脚本中添加下载"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "未固定的下载会立即破坏可重现性"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "使用 `download_and_verify()`（或等效的 sha256 检查）；固定哈希"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "添加会嵌入构建元数据的软件包"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "主机 uname/主机名/路径/时间戳泄漏到镜像中（与 OpenCV 同类的错误）"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "将其去除，或让构建明确报错失败；在两台不同的主机上测试"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "更改应用 ref（`--seedsigner-ref`）"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "符合预期：镜像中嵌入了应用提交，因此哈希*应当*不同"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "并非回归问题"
 

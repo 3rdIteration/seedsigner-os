@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:14+0000\n"
+"POT-Creation-Date: 2026-12-28 13:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "용도"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "재현성 검증하기"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "빌드 프로필"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS는 여러 하드웨어 플랫폼을 지원하며, 플랫폼마다 용도에 따른 변형이 있습니다. 이 문서에서는 프로필 이름 규칙, 프로필 종류별 차이, 각 빌드 수준에서의 구현 방식을 설명합니다."
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "프로필 이름 규칙"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "프로필 이름은 다음 형식을 따릅니다: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "구성 요소"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "값"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "설명"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "대상 하드웨어 플랫폼"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "있음 / 없음"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "NFC 리더기 + JavaCard 스마트카드 도구 포함"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "네트워크, SSH, 디버그 도구가 포함된 개발용 빌드"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**현재 프로필:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "프로필"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "하드웨어"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "상태"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "프로덕션"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "개발"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4`(및 각각의 `-dev` 버전)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "위와 같음"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "둘 다"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "릴리스 이미지에 사용하지 않음"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "dev와 non-dev의 차이"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "개발용 빌드(`-dev`)에는 네트워크, SSH 접속, 디버깅 도구가 포함됩니다. 프로덕션 빌드(non-dev)는 에어갭된 최소 구성이며, 결정론적이고 재현 가능한 출력 이미지를 만듭니다."
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Buildroot 패키지(defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "기능"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "SSH 서버(`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "포함"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "제거"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "패키지 관리자(`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "HTTP 클라이언트(`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "WiFi 도구(`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "DHCP 클라이언트"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "활성화(`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "텍스트 편집기(`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "CA 인증서"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Busybox 애플릿"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip`(iproute2 도구 모음)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc`(DHCP 클라이언트)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "비활성화(전체 `wget` 패키지를 사용)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "커널 구성"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "dev 빌드와 non-dev 빌드의 가장 큰 차이입니다. non-dev 커널은 공격 표면과 이미지 크기를 줄이기 위해 네트워크 스택을 제거하고 디스플레이 출력을 제한합니다."
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**네트워크(non-dev에서 비활성화):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "옵션"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "IPv4 프로토콜 스택"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "IPv6 프로토콜 스택"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "네트워크 장치 프레임워크"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "Raw 패킷 소켓"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "PHY 장치 라이브러리"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "WiFi 드라이버(`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "활성화(Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "무선 네트워크"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "이더넷 컨트롤러(`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Pi 온보드 이더넷"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "USB 네트워크 드라이버(옵션 약 30개)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "USB 이더넷 어댑터"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**디스플레이/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "La Frite에서 비활성화, Pi에서 내장(아래 참고)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "프레임버퍼의 텍스트 콘솔"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "활성화(Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "보조 디스플레이 장치"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "`pi0-smartcard` 프로필에서 비활성화, 나머지 Pi 스마트카드 프로필에서 활성화"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "Pi의 HDMI 프레임버퍼 드라이버에 필요한 DMA"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS`(+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "HDMI용 DMA 버퍼 공유"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite에서는 그래픽 드라이버를 제거합니다. Pi 커널에는 남아 있지만, `CONFIG_DMA_BCM2708` 옵션이 없으면 HDMI 프레임버퍼 드라이버가 시작될 수 없습니다. `pi0-smartcard` 프로필은 이 방식으로 HDMI를 끕니다. 또한 모든 non-dev 이미지는 커널 콘솔을 `ttynull` 장치로 보내므로 커널 메시지가 화면에 나타나지 않습니다."
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**기타 커널 차이:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "이유"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "보드에 따라 `y` 또는 `m`"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "실행 중 커널 구성 접근(모듈이 꺼져 있으므로 `m` 값도 내장됨)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Voluntary"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "완전 선점(Full preempt)"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "프로덕션을 위한 결정론적 스케줄링"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "initramfs 압축"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4(La Frite에서는 GZIP)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "프로덕션에서 더 빠른 부팅 시간"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**참고:** 스마트카드 프로필에서는 두 모드 모두 `CONFIG_NET=y` 및 `CONFIG_UNIX=y` 설정이 켜진 상태로 유지됩니다. SeedSigner OS initramfs는 내부 동작을 위해 기본적인 커널 네트워크 기반을 필요로 하지만, `INET`, `IPV6`, `NETDEVICES` 옵션이 비활성화되어 있으므로 사용자 공간에서 쓸 수 있는 네트워크 스택이나 장치 접근은 없습니다."
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**구현 방식:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Pi 프로필**: 전체 `kernel.config` 파일을 사용합니다. dev 구성은 그 외에는 동일한 기본 구성의 맨 아래에 네트워크/디스플레이 옵션을 추가합니다."
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**La Frite 프로필**: `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` 설정(arm64 업스트림 defconfig)과 커널 프래그먼트를 사용합니다. non-dev 프래그먼트는 아키텍처 기본값이 켜는 네트워크 및 디스플레이 옵션을 명시적으로 비활성화하고, initramfs 부팅에 필요한 내장 드라이버(시리얼 콘솔, MMC, SPI, 하드웨어 RNG, USB 호스트, USB 카메라)만 유지합니다."
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "이미지 생성 방법"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "구분"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "도구"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "수동 결정론적 스크립트"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "재현성"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "없음(예: 무작위 디스크 ID)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "있음(결정론적 출력)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "FAT32 파일 시스템"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "표준 `mkfs.vfat`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant`(무작위 UUID 없음, 고정 타임스탬프)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "파티션 레이블 ID"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "무작위"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "고정(`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "파일 타임스탬프"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "`SOURCE_DATE_EPOCH` 변수로 고정(2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "`2023/01/01T12:15:05` 값으로 정규화"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "부트로더 해시"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "검증 없이 다운로드(dev) / `wget -nc` 명령으로 캐시"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "SHA-256 검증(`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "non-dev 이미지는 같은 커밋에서 만들면 **빌드마다 바이트 단위로 동일**하도록 설계되었습니다. 이를 통해 다음이 가능합니다."
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "최종 사용자가 검증할 수 있는 릴리스 이미지 체크섬"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "공급망 변조 탐지"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "diff를 이용한 빌드 변경의 신뢰성 있는 A/B 테스트"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "플랫폼별 결정론 메커니즘 전체(Luckfox Pico Rockchip SDK의 고정 항목 포함)와 검증 방법은 [reproducibility.md](reproducibility.md)에 정리되어 있습니다."
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "rootfs 오버레이 구조"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "디렉터리"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "내용"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "La Frite 전용: mdev.conf, reader.conf.d(하드웨어 구성)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "post-build.sh가 복사"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "없음"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "dev 전용: MicroSD 소스 재정의 시작 스크립트, 네트워크 및 SSH 설정"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "dev 프로필의 `post-build.sh` 스크립트는 공유 `rootfs-overlay-dev/` 디렉터리의 파일을 대상 rootfs에 복사합니다. 이 오버레이에는 MicroSD 카드의 `seedsigner/src/` 디렉터리에 있는 소스로 애플리케이션 소스를 재정의할 수 있는 시작 스크립트가 들어 있어, 다시 빌드하지 않고 반복 개발하기에 유용합니다. non-dev 빌드에는 이 기능이 포함되지 않습니다."
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "스마트카드와 비스마트카드의 차이"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "스마트카드 프로필은 NFC 읽기와 JavaCard 스마트카드 프로비저닝 기능을 추가합니다."
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "비스마트카드"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**NFC 스택**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "포함되지 않음"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID(USB 스마트카드)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Python 암호화**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "최소 구성(`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**스마트카드 Python**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "부트 파티션의 `diy-tools.squashfs`(Java JDK, Ant, Satochip 소스)"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses`(`lafrite-smartcard` 프로필에서는 `pinentry-tty`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**헤드리스 모드**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "아니요 — SeedSigner LCD UI 사용"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "스마트카드 스택을 사용하면 기기가 표준 PC/SC 리더기 및 GnuPG와 호환되는 NFC 또는 USB CCID 리더기를 통해 스마트카드를 사용할 수 있습니다. DIY 도구 squashfs에는 집에서 직접 Satochip JavaCard를 제작하고 프로그래밍하는 데 필요한 모든 것이 들어 있습니다. 실행 시 squashfs의 해시를 검증하고 자동으로 마운트하는 방식과 `/tmp/diy-mount.log` 파일을 읽는 방법은 [DIY 도구: 검증 및 마운트 로그](diy_tools.md)를 참고하세요."
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "non-dev 빌드는 완전한 재현성을 목표로 합니다. 같은 커밋이면 빌드 머신이나 시각과 관계없이 바이트 단위로 동일한 `.img` 파일이 만들어집니다."
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**핵심 메커니즘:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "defconfig의 `BR2_REPRODUCIBLE=y` — Buildroot 패키지에서 타임스탬프를 제거"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "Python 바이트코드 컴파일을 위한 `SOURCE_DATE_EPOCH=1` 및 `PYTHONHASHSEED=0`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — FAT32에서 무작위 UUID와 빌드 시점 타임스탬프를 제거"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "모든 프로필에서 고정된 파티션 레이블 ID(`ba5eba11`)"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "부트 파티션의 모든 파일 타임스탬프를 `2023/01/01T12:15:05` 값으로 정규화"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "외부 다운로드를 SHA-256 체크섬과 대조해 검증(부트로더, 미리 빌드된 DIY 도구 squashfs, 0.8.6 microSD 이미지)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "비결정론적 파일을 빌드 후 단계에서 제거(cryptography의 RECORD, 호스트 경로가 들어 있는 python pyc 파일)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**dev 빌드는 재현 가능하지 않습니다** — 빌드 시점 메타데이터를 넣는 `genimage` 도구를 사용하고, 비결정론적 빌드 산출물이 있을 수 있는 패키지를 포함하기 때문입니다. dev 이미지는 로컬 개발과 테스트에만 사용하므로 문제가 되지 않습니다."
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "SeedSigner SD 카드 이미지 빌드하기"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "SeedSigner OS와 SeedSigner 애플리케이션 코드를 하나로 묶어, SD 카드에 기록해 SeedSigner에서 실행할 수 있는 이미지 파일을 만듭니다. <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 빠른 시작: SeedSigner 재현 가능한 빌드! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "의존성 설치"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker(하나를 선택):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "데스크톱 사용자: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "또는 Linux 명령줄: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "Windows PowerShell 사용자는 [`git` 설치](https://git-scm.com/download/win)도 필요할 수 있습니다"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "SeedSigner OS 저장소 복제"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "터미널 창에서 다음을 실행합니다."
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "설정 후 빌드 시작"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "환경 변수 설정"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "실제 CPU가 다르더라도 동일한 결과를 얻을 수 있도록, Docker가 amd64용 컨테이너에서 빌드하도록 강제합니다."
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "아래 [보드 구성](#board-configs) 목록에서 보드 종류를 선택합니다."
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "잘 모르겠다면 대부분의 사용자는 `pi0` 값을 지정하면 됩니다."
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "대상 SeedSigner 코드의 릴리스 태그를 설정합니다(참고: https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "이 저장소에서 같은 이름의 태그를 체크아웃합니다(릴리스마다 두 저장소에서 같은 태그 이름을 사용합니다)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "seedsigner-os 저장소에서 서브모듈(buildroot)을 초기화하고 업데이트합니다"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "빌드를 시작합니다!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Windows 사전 요구 사항(PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "이 설정은 저장소를 **복제하기 전에** 해야 합니다. 이미 복제했다면 설정한 후 다시 복제하세요."
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "Git이 심볼릭 링크를 만들 수 있도록 Windows에서 **개발자 모드**를 켭니다(설정 → 시스템 → 개발자용 → 개발자 모드)."
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "LF 줄바꿈과 심볼릭 링크를 유지하도록 Git을 설정합니다."
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "선택 사항: 서브모듈을 초기화한 후 GCC 해시 파일이 심볼릭 링크인지 확인합니다."
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "빌드에는 CPU에 따라 25분에서 2.5시간 이상 걸릴 수 있으며, 20-30 GB의 디스크 공간이 필요합니다."
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "빌드 결과"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "빌드가 완료되면 다음과 같이 표시됩니다."
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "위의 두 번째 줄에는 빌드된 이미지 파일의 SHA256 해시가 표시됩니다. 이 해시는 선택한 `RELEASE_TAG` + `BOARD_TYPE` 조합에 대해 [3rdIteration/seedsigner 저장소에 게시된](https://github.com/3rdIteration/seedsigner/releases) 릴리스 이미지의 해시와 일치해야 합니다. (파일 이름에서는 태그의 각 `+` 문자가 `_` 문자로 바뀌고, 태그 뒤에 `_` 문자가 하나 더 붙습니다.) 해시가 일치하면 재현 가능한 빌드를 성공적으로 확인한 것입니다!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Windows(PowerShell) 참고:** LF 줄바꿈과 심볼릭 링크를 켜더라도 일부 Windows 빌드에서는 게시된 릴리스와 다른 이미지 해시가 나올 수 있습니다. 재현 가능한 빌드에는 여전히 WSL2를 권장합니다."
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "해시가 일치하지 않는 경우"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "원인을 조사하려고 다시 빌드하지 마세요. 두 이미지를 직접 비교하세요."
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py) 도구는 부트 파티션에서 어느 파일이 다른지 정확히 알려 주며, La Frite 이미지에서는 루트 파일 시스템 안의 어느 파일이 다른지(프로그램 바이너리라면 어느 내장 문자열이 다른지)도 알려 줍니다. Python 3만 있으면 되고(mtools나 루프백 마운트 불필요), 이미지가 바이트 단위로 동일하면 `0` 코드로 종료합니다. 출력을 해석하는 방법은 [agents.md](agents.md#verifying-reproducibility)를 참고하세요."
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "완성된 이미지 파일은 `images` 하위 디렉터리에 있습니다."
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "이 이미지를 SD 카드에 기록해 SeedSigner에서 실행할 수 있습니다."
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "일시적인 네트워크 장애"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "빌드는 세 곳에서 네트워크에 접속합니다. Buildroot의 패키지 소스 다운로드, SeedSigner 앱의 `git clone`, 그리고 `pip`입니다. 빌드가 실패하는 가장 흔한 원인은 단연 이 중 하나가 잠시 불안정한 것이며, 소스 트리에 문제가 있어서가 아닙니다. 대표적인 예는 Buildroot의 백업 미러가 Cloudflare `522` 오류를 반환하는 경우입니다."
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` 스크립트가 이런 장애를 직접 처리하므로, 빌드는 대개 중단되지 않고 장애를 넘깁니다."
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**HTTP 오류가 나면 다운로드를 다시 시도합니다.** Buildroot의 기본값인 `wget -nd -t 3` 명령은 HTTP 오류 응답을 다시 시도하지 *않습니다*. `-t` 옵션은 연결 수준의 장애에만 적용되므로, `5xx` 응답이 오면 첫 응답에서 다운로드가 실패합니다. 이 빌드는 `--retry-on-http-error` 및 `--waitretry` 옵션을 넣은 자체 `BR2_WGET` 값을 전달합니다."
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**빌드 자체도 다시 시도하지만, 장애가 일시적으로 보일 때만 그렇게 합니다.** Buildroot는 패키지별 `.stamp_*` 파일을 바탕으로 이어서 진행하므로, 재시도하면 실패한 패키지부터 다시 시작합니다. 실제 컴파일 오류는 다시 시도하지 *않으며*, 몇 시간 동안 반복하지 않고 즉시 실패합니다."
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**앱 복제와 pip 설치도 다시 시도하며**, 매번 시도하기 전에 불완전한 체크아웃을 지웁니다."
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "환경 변수로 조정할 수 있습니다(기본값 표시)."
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "변수"
+
+#: docs/building.md
+msgid "Default"
+msgstr "기본값"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "네트워크에 의존하는 각 단계의 시도 횟수"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "시도 간격(초)"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "Buildroot의 다운로드 명령"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "다시 시도하지 않고 빨리 실패하게 하려면 `NETWORK_MAX_ATTEMPTS=1` 값을 설정하세요. 이 변수들은 `docker-compose.yml` 파일을 통해 컨테이너로 전달되므로 로컬과 CI에서 똑같이 작동합니다."
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "Luckfox 빌드는 별도의 파이프라인(자체 Buildroot가 포함된 Rockchip 공급업체 SDK)이고 `opt/build.sh` 스크립트를 실행하지 않으므로 위의 재시도 기능을 물려받지 않습니다. 대신 같은 다운로드 강화 설정이 `opt/luckfox/configs/luckfox_pico_defconfig` 파일에 들어 있으며, 모든 Luckfox 빌드가 이 파일을 SDK의 Buildroot에 복사합니다."
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` 변수에도 같은 `--retry-on-http-error` 처리를 적용합니다."
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` 값은 비어 있습니다. 이전에는 `BR2_PRIMARY_SITE` 값과 같은 호스트를 지정했기 때문에 후보 URI 5개 중 4개가 하나의 미러를 가리켰습니다. 장애가 날 때마다 작업이 중복되었고, 이제 각 URI를 다시 시도하므로 중복은 더 늘어나게 됩니다."
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "참고로 `BR2_WGET` 변수(빌드 중에 사용하는 *호스트*의 다운로드 명령)는 `BR2_PACKAGE_WGET` 항목(*기기*에 들어가는 wget으로, non-dev에서는 제거됨)과 관련이 없습니다."
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "SDK 빌드 단계도 장애가 일시적으로 보이면 다시 시도합니다(`opt/luckfox/retry-network.sh`. 같은 두 `NETWORK_*` 변수를 사용하지만 기본값은 시도 `5`회, 간격 `120`초입니다). Luckfox SDK와 앱의 `git clone` 작업은 아직 다시 시도하지 않습니다. `opt/luckfox/prepare-sdk-checkout.sh` 및 `prepare-app-checkout.sh` 스크립트를 참고하세요."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "보드 구성"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "보드"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "이미지 이름"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "빌드 스크립트 옵션"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "모든 대상 빌드"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(위의 전부)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "dev 빌드와 non-dev 빌드의 차이, 스마트카드 및 비스마트카드 프로필, 플랫폼별 커널 구성 방식에 관한 자세한 내용은 [build_profiles.md](build_profiles.md)를 참고하세요."
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "지원 보드별 하드웨어 엔트로피"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "무작위성이 SeedSigner 앱에 도달하는 방식은 플랫폼마다 다르며, 그 차이는 보드 구성만 봐서는 분명하지 않습니다. 이 페이지에서는 현재 상태, 각 보드를 그렇게 구성한 이유, 실행 중인 기기에서 검증하는 방법을 기록합니다."
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "엔트로피가 앱에 도달하는 방식"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "앱은 하드웨어 RNG를 직접 읽지 않습니다. 시드 생성, 카메라 엔트로피, PIN salt 등 모든 경로가 `os.urandom()` 함수, 즉 커널 CSPRNG(`getrandom(2)`)를 거칩니다. **이는 올바른 방식이며 바꿔서는 안 됩니다.** 키 재료는 커널 CSPRNG에서 얻는 것이 맞습니다."
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "이 페이지가 답하는 질문은 다른 것입니다. *하드웨어 RNG가 실제로 그 커널 풀에 도달하는가?* CSPRNG는 하드웨어 소스가 엔트로피를 공급하든 하지 않든 통계적으로 완벽한 출력을 내므로, `/dev/urandom` 장치를 살펴보는 것으로는 이를 확인할 수 없습니다."
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "`/dev/hwrng` 장치의 바이트를 커널 풀로 옮기는 메커니즘은 두 가지이며, 보드에는 그중 **적어도 하나**가 필요합니다."
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`, 커널 내부의 공급 스레드.** `drivers/char/hw_random/core.c` 코드는 등록된 드라이버가 0이 아닌 `quality` 값을 보고할 때만 이 스레드를 시작합니다. 그러면 스레드는 비트당 `quality/1024` 비트의 엔트로피를 인정합니다. 대부분의 드라이버는 quality를 전혀 설정하지 않으며, 그런 경우 이 스레드는 **절대 실행되지 않습니다**."
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd`, `rng-tools` 패키지에 포함된 데몬.** `/dev/hwrng` 장치를 읽어 FIPS 140-2 연속 테스트를 실행하고, 그 결과를 `RNDADDENTROPY` 호출로 엔트로피를 인정하며 주입하는 사용자 공간 데몬입니다. `/etc/init.d/S21rngd` 파일로 설치됩니다."
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "보드별 현재 상태"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "RNG 드라이버"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "드라이버 `quality`"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "`khwrngd` 실행 여부"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "하드웨어 엔트로피의 풀 도달 여부"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "예"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "둘 다를 통해 도달"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — 스마트카드 빌드"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "아니요"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "`rngd` 데몬을 통해 도달"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — 일반 빌드"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "예 *(추가됨 — 아래 참고)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite(스마트카드 전용)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "설정되지 않아 코어 기본값 1024가 적용됨(커널 6.6)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "RV1103/RV1106의 TRNG는 **TRNG v1이며 별도의 IP 블록**입니다(`rng@ff448000`, 전용 `HCLK_TRNG_NS` 클록). crypto v1/v2 하드웨어에서 crypto 블록 안에 있던 RNG가 *아닙니다*. 따라서 `&crypto` 노드를 켜도 `/dev/hwrng` 장치가 생기지 **않습니다**. 둘은 서로 독립적입니다."
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi` 파일에서 `&rng` 노드는 `status = \"disabled\"` 상태로 제공되며, 이것이 켜지는 이유는 오로지 모든 Luckfox 보드의 `.dts` 파일이 가져오는 업스트림 `rv1106-evb.dtsi` 파일이 켜기 때문입니다. 이는 통제할 수 없는 업스트림 의존성이므로, `opt/luckfox/os-build.sh` 스크립트는 운 좋게 설정을 물려받는 데 기대지 않고 `&rng` 노드를 직접 `okay` 상태로 고정하며(`apply_rng_dts_patch` → `enable_dts_node`), 이를 검증할 수 없으면 빌드를 실패시킵니다. 이제 SDK를 업데이트해도 엔트로피 소스가 조용히 사라질 수 없습니다. (`&crypto` 노드는 의도적으로 그대로 두었습니다. 아래의 하드웨어 암호화 설명을 참고하세요.)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c` 드라이버는 `quality = 999` 값을 설정하므로 `khwrngd` 스레드가 실행되어 바이트당 약 7.8비트를 인정합니다. `rng-tools` 패키지도 설치되어 있어, 독립적으로 테스트되는 두 번째 경로를 제공합니다."
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "참고: `BR2_PACKAGE_URANDOM_SCRIPTS=y` 설정이 선택되어 있지만, Luckfox rootfs는 tmpfs 오버레이를 얹은 읽기 전용 squashfs이므로 저장된 시드 값은 전원을 껐다 켜면 유지되지 **않습니다**. 부팅할 때마다 빈 풀에서 시작하며 TRNG에 의존합니다. RTC도 없으므로, 이 플랫폼에서 TRNG는 있으면 좋은 것이 아니라 반드시 필요한 요소입니다."
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng`(Pi 0/02W/2) 드라이버와 `iproc-rng200`(Pi 4) 드라이버는 **`.quality` 값을 설정하지 않으며**, hwrng 코어의 `default_quality` 값은 0입니다. 따라서 `khwrngd` 스레드는 절대 시작되지 않고, 사용자 공간에서 `/dev/hwrng` 장치를 읽어도 엔트로피가 전혀 인정되지 않습니다. Pi에서 하드웨어 엔트로피를 풀로 옮기는 메커니즘은 `rngd` 데몬이 *유일*합니다."
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**스마트카드 빌드에는 처음부터 `BR2_PACKAGE_RNG_TOOLS=y` 설정이 있었습니다**. 일반 빌드에는 없었기 때문에 `/dev/hwrng` 장치가 있어도 이를 읽는 것이 없었고, 하드웨어 RNG가 기여한 비트는 0이었습니다. 모든 Pi 이미지가 같은 방식으로 동작하도록 일반 보드 defconfig 8개(`pi0`, `pi02w`, `pi2`, `pi4` 및 각각의 `-dev` 버전)에 `BR2_PACKAGE_RNG_TOOLS=y` 설정을 추가했습니다."
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "관련된 참고 사항 두 가지:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` 파일에는 `CONFIG_HW_RANDOM` 항목이 주석 처리되어 있었지만, 다른 모든 Pi 보드에서는 명시적으로 설정되어 있었습니다. `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` 설정 때문에 이 파일이 `.config` 전체가 되고 `CONFIG_MODULES` 옵션이 꺼져 있으므로, `olddefconfig` 명령이 Kconfig의 `default m` 값을 `y` 값으로 승격시켜 드라이버는 어쨌든 빌드되었습니다. 결과는 올바르지만 우연이었습니다. 이제는 명시적으로 설정되어 있습니다."
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "모든 Pi 및 La Frite 보드는 전적으로 RAM의 initramfs에서 실행되므로, 어느 플랫폼에서도 엔트로피 시드 값이 재부팅 후까지 이어지지 않습니다. 대신 `rngd` 데몬이 부팅 시 풀을 다시 채웁니다."
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "기기에서 검증하기"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "**dev** 이미지를 사용하세요. non-dev의 UART에는 셸이 없습니다."
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "Pi 이미지에서 4단계가 실패하면 하드웨어 RNG가 아무것도 기여하지 않는 것입니다. `rng-tools` 패키지를 추가해 막으려는 것이 바로 이 문제입니다."
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**SeedSigner Luckfox Pico Mini NAND 빌드(RV1103, dev, 2026-09)에서 실기 확인 완료:** `rng_current` 값은 `rockchip`(으)로 읽히고, 커널 내부의 `[hwrng]` 공급 스레드가 **실행 중**이며(pid 41), `/dev/hwrng` 장치는 읽을 때마다 새로운 바이트를 반환하고, 부팅 로그에는 `random: crng init done`, \"Seeding 256 bits and crediting\", `Starting rngd` 메시지가 나타납니다. 따라서 TRNG 경로는 kthread와 `rngd` 데몬 양쪽 모두를 통해 완전히 작동합니다. 이것이 이 브랜치의 목적이었던 엔트로피 보장이며, 실제 하드웨어에서 성립합니다."
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**하드웨어 *암호화* 엔진은 의도적으로 활성화하지 않았습니다**(위의 5단계는 아무것도 반환하지 않으며, 참고용입니다). SeedSigner는 소프트웨어 암호화를 사용하며 이 엔진을 전혀 건드리지 않습니다. 이전 빌드에서는 포괄 옵션인 `CONFIG_CRYPTO_DEV_ROCKCHIP=y` 설정을 강제하고 `&crypto` 노드를 고정했지만, 작동하는 드라이버가 만들어진 적은 한 번도 없었습니다. RV1106에서는 알고리즘 코드가 `CONFIG_CRYPTO_DEV_ROCKCHIP_V3` 옵션에 묶여 있어 아무것도 컴파일되지 않았습니다. 이는 플래시한 보드에서 확인했습니다(`/proc/crypto` 파일에 `rk` 항목이 없고, `/sys/bus/platform/drivers/` 디렉터리에 crypto 드라이버가 없으며, `ff440000.crypto` 장치는 바인딩되지 않음). 빌드의 확인 절차는 *defconfig 텍스트*만 grep했기 때문에 실제와 관계없이 \"enabled\"를 출력했습니다. 이 쓸모없는 활성화와 `&crypto` DTS 고정은 **제거되었습니다**. 이제 빌드는 실제로 작동하는 TRNG(`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`)만 활성화합니다. 하드웨어 암호화를 다시 추가하려면 `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` 설정과 실제 `.config`/`/proc/crypto` 파일에 대한 빌드 후 확인이 필요합니다."
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "알려진 한계: 앱의 RNG 상태 모니터"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "앱 저장소의 `HardwareRngMonitorThread`(`src/seedsigner/hardware/rng_monitor.py`)는 `os.urandom()` 출력을 샘플링해 통계적 상태 검사(섀넌 엔트로피, 고착된 샘플 및 짧은 주기 탐지)를 실행합니다."
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "`os.urandom()` 출력은 CSPRNG 출력이므로, **하드웨어 RNG가 부팅 이후 계속 죽어 있더라도 이 검사는 실패할 수 없습니다.** 이 모니터는 고장 난 `getrandom()` 호출을 막는 유용한 안전장치이지만, 이름과 달리 TRNG에 대해서는 아무것도 알려 주지 않습니다. 고착되거나 고장 난 하드웨어 RNG를 탐지하려면 `/dev/hwrng` 장치를 직접 읽어야 하며, 이는 `rngd` 데몬의 FIPS 테스트가 이미 모든 보드에서 하고 있는 일입니다."
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "앞으로 앱에서 `/dev/hwrng` 장치를 샘플링하도록 변경한다면 위의 플랫폼별 차이를 반드시 고려해야 합니다. Pi에서는 커널 풀에 아무것도 공급되지 않는 장애 상태에서도 장치 노드가 존재하고 읽을 수 있으므로, 단순히 열어 보는 것만으로는 충분한 상태 검사가 되지 않습니다."
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "함께 보기"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, 보안 부팅, RV1106 crypto 블록"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG 개발자 가이드(Developer Guide) V1.2.1, §2.2(HWRNG) 및 §2.2.4(검증)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "참고 자료"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "개요"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "참고 문서"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "준비 사항"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "위치"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "참고"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "참고:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "질문"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "위험"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ 예"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "키"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "크기"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "스마트카드"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — 중심 문서: 배경, 릴리스 서명(네 가지 방법 모두), 퓨즈 굽기와 복구, 향후 작업, 조사 결과. [§8 링크 및 자료](secure-boot.md#8-links-and-resources)에 관련 문서, 도구, 외부 참고 자료가 모두 나열되어 있습니다."
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "필요한 것"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "작동 방식"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "결과"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "기능"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "배포된 SeedSigner Luckfox 이미지 검증하기"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "서로 독립적인 두 가지 질문에 서로 다른 두 가지 확인으로 답합니다. 둘 다 하세요."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "확인"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**진위** — 내가 신뢰하는 키로 서명되었는가?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "게시된 공개 키"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**재현성** — 게시된 소스와 일치하는가?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + 비교"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "고정된 커밋에서 다시 빌드한 결과"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "두 확인 모두 서명 키, 공급업체 도구, Rockchip SDK, 빌드 트리가 필요하지 않습니다. 검증기 세 개는 모두 표준 라이브러리만 쓰는 순수 Python이며, 기기 자체를 포함해 어디서나 실행됩니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader와 idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**기본 빌드는 공개된 키로 서명됩니다.** CI의 기본값은 `signing: on` 설정이며 저장소에 커밋된 *공개* dev key를 사용합니다. 따라서 기본 산출물은 검증을 통과하지만 **보호되지는 않습니다**. 누구나 검증을 통과하는 이미지를 만들 수 있습니다. 단순히 검증이 성공했는지만 보지 말고 *어느* 키로 서명되었는지 확인하세요(아래)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. 진위"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "NAND 및 eMMC 번들에는 rootfs 옆에 `rootfs.img.minisig` / `rootfs.img.size` 파일이 없으며, NAND에서는 서명이 파일이 아니라 논리 UBI 볼륨을 대상으로 합니다. 이 경우에는 `luckfox_release.py check` 명령을 사용하세요(아래)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "종료 상태는 서명이 올바르면 `0`, 잘못되었으면 `2`이므로 스크립트에서 조합해 쓸 수 있습니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "공개 키가 전혀 없어도 이미지가 *어느* 키에 묶여 있는지 보려면:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "내장된 모듈러스의 SHA-256이 출력됩니다. 이를 예상하는 키와 비교하세요. 공개된 두 dev key(**아무런 보호도 제공하지 않습니다**)는 다음과 같습니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "FIT/loader RSA 모듈러스(`rkloader.py inspect` 명령이 출력하는 값: 256바이트 빅엔디언 모듈러스의 SHA-256)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "rootfs minisign `dev.pubkey`(파일 해시)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "rootfs minisign 키 ID"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` 명령은 이 모든 것을 한 번에 수행합니다. 모든 서명, 어떤 키가 사용되었는지(dev key면 표시), boot.img에 든 키로 rootfs가 검증되는지, MicroSD 자동 플래시 스크립트가 각 이미지를 전부 기록하는지를 확인합니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "기기도 부팅 시 알려 줍니다. 어느 한 키라도 공개된 dev key이면 검증기 화면이 초록색 대신 **노란색**으로 표시되고, 퓨즈를 굽지 않은 보드에서는 주황색 *SECURE BOOT not enabled*가 표시됩니다(또는 릴리스가 퓨즈를 굽지 않은 보드에서도 rootfs 검사를 강제하는 경우, 주황색 *PASSED … SECURE BOOT not enabled*가 표시됩니다)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "각 서명이 실제로 다루는 범위"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "확인 결과를 지나치게 넓게 해석하지 않도록 알아 두면 좋습니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — 서명은 0x600바이트 헤더만 다룹니다. SPL과 공개 키가 든 SPL DTB는 그 헤더 안의 sha256 항목 두 개(`hdr+0x090` 및 `hdr+0x0e8`, 섹터 범위는 `hdr+0x078` / `hdr+0x0d0` 위치에 지정되며 헤더 기준 상대 위치)를 통해 *간접적으로* 보호됩니다. `verify` 명령은 둘 다 확인하며, 반드시 그래야 합니다. 이 해시들은 서명된 헤더 *안에* 있으므로, 해시가 낡은 이미지는 완벽하게 유효한 서명을 가지고 있어도 부팅 시 SPL이 거부하기 때문입니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — FIT 메타데이터, 즉 디바이스 트리의 *구조* 전체와 `hashed-nodes` 속성에 명시된 노드들의 속성을 다룹니다. 외부 payload(커널, DTB, ramdisk, resource)는 서명 범위에 포함되는 각각의 `sha256` 해시 노드를 통해 묶입니다. payload 자체를 확인하려면:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — 정확히 처음 `ROOTFS_SIGNED_SIZE` 바이트(`boot.img`의 검증기 안에 있는 값. MicroSD 폴더에서는 `rootfs.img.size`)를 다루며, NAND에서는 논리 UBI 볼륨의 처음 바이트들입니다. BLAKE2b-512로 해시합니다. 파티션에서 그 이후는 패딩으로 채워지며, 패딩은 의도적으로 서명 범위에 포함하지 않습니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**어떤 서명으로도 보호되지 않는 것:** `userdata.img`, `env.img`. `userdata.img` 파일(및 그 옆에 있을 수 있는 `.minisig` 파일)은 빌드에서 만들어지지만 부팅 시 이를 검증하는 것은 없습니다. `oem` 파티션은 이제 존재하지 않습니다. 그 내용이 서명된 rootfs에 합쳐졌으므로 rootfs 서명의 대상이 됩니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. 재현성"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "서명된 이미지는 다시 빌드한 이미지와 둘 다 같은 키로 서명된 경우에만 바이트 단위로 일치합니다. 현재 빌드는 RSA-PSS salt를 digest에서 파생하고 FIT `timestamp` 속성을 0으로 채웁니다. 이전 릴리스와 공급업체 도구로 서명한 이미지에는 무작위 salt와 실제 시각이 담긴 `timestamp` 속성도 들어 있습니다. 이들은 모두 서명 영역 *밖에* 있으므로 비교를 위해 0으로 채울 수 있습니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` 명령은 정확히 그 바이트들과 내장된 공개 키를 0으로 채웁니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "고정된 커밋에서 다시 빌드한 결과에도 똑같이 하고 해시를 비교하세요. 정규화된 형식에 대해 검증된 동작은 다음과 같습니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**독립적으로 여러 번 서명해도 일정함** — salt와 타임스탬프가 달라도 정규화된 바이트는 동일합니다. 산출물 네 개 모두에 해당합니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "`download.bin`, `idblock.img`, `boot.img` 파일은 **키와 무관함** — 완전히 다른 RSA 키로 교체한 이미지도 정규화하면 같은 바이트가 됩니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**`uboot.img` 파일은 키와 무관하지 않음** — 구조상 그렇습니다. U-Boot가 `boot.img` 파일을 검증할 때 쓰는 공개 키를 압축되지 않은 `fdt` payload 안에 담고 있고, 그 payload의 해시가 서명 범위에 포함되기 때문입니다. *같은 공개 키*(공개되어 있으므로 누구나 가능)로 다시 빌드하면 일치합니다."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "rootfs는 이미지를 직접 비교하세요. 키에 따라 달라지는 바이트가 없습니다(NAND에는 `rootfs.img.size` 파일이 없으므로 `sha256sum rootfs.img` 결과를 비교하세요)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "다시 빌드하려면 이미지 안의 `/etc/seedsigner-os-release` 파일에 기록된 `seedsigner-os` 커밋과 앱 ref를 사용해 [reproducibility.md](../reproducibility.md)를 따르세요. `SEEDSIGNER_FIT_SIGNATURE=1` 설정으로 빌드하세요. 서명된 릴리스를 *서명되지 않은* 재빌드와 비교하는 것은 통하지 않습니다. 서명된 빌드는 커널 명령줄을 DTB에 구워 넣기 때문입니다(`apply_signed_nand_bootargs` 참고)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "한계"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "이 방법은 파일을 검증하는 것이지, 실행 중인 기기를 검증하는 것이 아닙니다. 보드의 퓨즈가 실제로 구워졌는지, 어떤 키로 구워졌는지는 알 수 없습니다. Linux에서는 OTP 해시를 다시 읽을 수 없기 때문입니다(가능한 방법은 [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting)를 참고하세요)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img` 파일은 다른 이미지들을 다시 묶은 것입니다. 번들이 아니라 구성 요소를 검증하세요."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "이 검증기들은 이 저장소에서 만든 모든 서명된 산출물에 대해, 그리고 해당하는 경우 RFC 8032 / 공급업체 바이너리에 대해 검증되었습니다. 릴리스 승인 여부를 결정하는 데는 아직 사용된 적이 **없습니다**."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — 검증 대상 서명 형식."
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "재현 가능한 빌드"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "SeedSigner OS non-dev(프로덕션) 이미지는 **결정론적이며 재현 가능**합니다. 같은 저장소 커밋을 같은 빌드 컨테이너에서 빌드하면 어떤 머신에서든 바이트 단위로 동일한 산출물이 만들어집니다. 이 페이지에서는 그 보장이 다루는 범위, 각 하드웨어 플랫폼에서 이를 달성하는 방법, 그리고 문제가 재발했을 때 검증하는 방법을 설명합니다."
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "dev 프로필(`*-dev`)은 명시적으로 재현 가능하지 *않습니다*. 빌드 시점 메타데이터를 넣는 `genimage` 도구를 사용하기 때문입니다. 따라서 이 페이지의 내용은 dev 프로필에 전혀 적용되지 않습니다."
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "보장이 다루는 것(과 다루지 않는 것)"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**보장 대상:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "같은 저장소 커밋 + 같은 Docker 이미지 → 머신과 호스트 OS(WSL2/Ubuntu/macOS/Linux 호스트, CI 러너)가 달라도 바이트 단위로 동일한 이미지와 번들."
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "모든 외부 자산은 URL로 다운로드하며, 사용하기 전에 하드코딩된 SHA-256 체크섬과 대조해 검증합니다."
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**보장 대상 아님(예상된 차이이며 버그가 아님):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "저장소 커밋이나 앱 ref(`--seedsigner-ref` / `seedsigner_branch`)가 다른 경우 — 이미지에는 앱의 커밋이 포함됩니다."
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Dockerfile/빌드 컨테이너가 바뀐 경우 — 재현성은 하나의 이미지 버전 안에서만 보장됩니다. Dockerfile을 변경할 때마다 이중 빌드로 다시 검증하세요."
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "공통 원칙"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**시간을 고정한다.** `SOURCE_DATE_EPOCH` 변수(기본값 `0`)를 빌드 전체에 export하고, 타임스탬프를 기록하는 모든 도구가 이를 사용합니다. 커널 빌드에는 `KBUILD_BUILD_TIMESTAMP=@$EPOCH` 값도 추가로 전달합니다."
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**이미지에 호스트 상태를 넣지 않는다.** 타임스탬프, 무작위 데이터, 호스트 이름, uname, 빌드 경로, `$USER`, CPU 개수, 로캘이 이미지로 새어 들어가서는 안 됩니다. 서드파티 도구가 빌드 메타데이터를 넣는다면 패치로 제거하거나 빌드가 분명하게 실패하도록 만드세요(La Frite 항목의 OpenCV 예 참고)."
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**모든 다운로드를 해시로 고정한다**(`download_and_verify()` / `sha256sum -c`). 업스트림에서 해시가 바뀌면 상수를 업데이트하세요. 검증을 절대 건너뛰지 마세요."
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**도구가 비결정론적이면 단일 스레드로 압축한다.** 오래된 squashfs-tools의 병렬 xz와 프래그먼트 패킹은 초기화되지 않은 메모리를 압축 스트림으로 유출합니다. `-processors 1 -no-fragments` 옵션을 강제하세요."
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**분명하게 실패하고, 조용히 아무 일도 하지 않은 채 넘어가지 않는다.** 모든 sed/awk 패치 뒤에는 예상한 표식이 들어갔는지 grep으로 확인합니다. 들어가지 않았다면 빌드가 실패합니다."
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Raspberry Pi 프로필(pi0 / pi02w / pi2 / pi4 스마트카드)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "`opt/buildroot` 서브모듈의 Buildroot를 사용합니다. non-dev 이미지는 각 프로필의 `post-image-seedsigner.sh` 스크립트에서 수동으로 조립합니다."
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "메커니즘"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "세부 사항"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Buildroot 재현성"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "모든 non-dev defconfig에 `BR2_REPRODUCIBLE=y` 설정. `SOURCE_DATE_EPOCH=0` 값은 `opt/build.sh` 스크립트가 export"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Python 바이트코드"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "빌드 후 단계에서 `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0` 환경으로 컴파일. 표준 라이브러리의 `.pyc` 파일 몇 개와 `cryptography` dist-info의 `RECORD` 파일은 빌드 경로/시각을 비결정론적으로 포함하므로 삭제"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "디스크 레이아웃"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk`, 고정된 label-id `ba5eba11` 사용. FAT32는 `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` 명령으로 생성(무작위 볼륨 ID 없음, 타임스탬프 없음)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "모든 부트 파일은 `mcopy` 전에 `touch` 명령으로 고정된 `disk_timestamp=\"2023/01/01T12:15:05\"` 값으로 맞춤. mcopy의 디렉터리 재귀는 결정론적이지 않으므로 디렉터리는 정렬된 셸 글로브로 복사"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "외부 자산"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "미리 빌드된 `diy-tools` squashfs(해시는 `opt/rootfs-overlay/etc/diy-tools.sha256` 파일에 고정)와 미리 빌드된 0.8.6 microSD 이미지 4개는 SHA-256으로 고정하고 `download_and_verify()` 함수로 다운로드. rpi-firmware는 Buildroot가 다운로드"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "출력 메타데이터"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "최종 이미지와 디버그용 rootfs tarball(있는 경우)에 고정된 mtime(`2025-07-01`)을 설정. tarball에는 `tar --sort=name --owner=root:0 --group=root:0 --mtime=…` 사용"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "Pi 프로필과 같은 Buildroot 기반이며, 플랫폼별 참고 사항이 두 가지 있습니다."
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**rootfs는 initramfs입니다**(`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip이 커널 `Image` 안에 링크됨). 별도의 rootfs 파일 시스템이 없으며, [`tools/imgdiff.py`](../tools/imgdiff.py) 도구가 다시 빌드하거나 디버그 tarball을 쓰지 않고도 rootfs의 모든 파일을 살펴볼 수 있는 이유도 이것입니다."
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**OpenCV의 호스트 uname 유출(2026-08-22 수정).** OpenCV는 빌드 정보 블록(`Host: Linux <uname -r> x86_64`)을 `libopencv_core.so` 파일에 컴파일해 넣는데, Docker는 호스트 커널을 격리하지 않습니다. 그래서 WSL2 노트북과 Azure 러너가 서로 다른 이미지를 만들었습니다. [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) 파일의 수정은 해당 줄을 제거하고, 업스트림 OpenCV가 그 줄을 옮기면 조용히 문제가 재발하는 대신 **빌드를 분명하게 실패시킵니다**. 빌드 메타데이터를 넣는 패키지를 추가할 때는 같은 종류의 유출이 있는지 확인하세요. 확인할 항목은 호스트 uname, 호스트 이름, 빌드 경로, 타임스탬프, `$USER`, CPU 개수, 로캘입니다."
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico 제품군(Mini / Pro Max / Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "Rockchip SDK는 Buildroot에서는 결코 일어나지 않는 방식으로 호스트 상태를 유출합니다. 그래서 고정 처리는 공유 `opt/luckfox/*.sh` 스크립트에 두며, 세 가지 빌드 경로인 CI(`build-luckfox.yml`), 로컬 Docker(`os-build.sh`), 기존 `build-local.sh` 스크립트가 모두 이를 똑같이 실행합니다. **스크립트를 변경하고, 호출하는 쪽 하나만 변경하지 마세요.**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**전제 조건:** CI와 로컬은 같은 Docker 이미지(`opt/luckfox/Dockerfile`)를 사용해야 합니다. 재현성은 같은 저장소 커밋*이면서* 같은 이미지에서 만든 빌드에만 보장됩니다. Dockerfile을 변경하면 이중 빌드로 다시 검증할 때까지 이전 해시는 무효가 됩니다."
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**의도된 것이며 유출이 아님:** `/etc/seedsigner-build-time` 파일은 이미지에 구워 넣는 실제 날짜입니다. RV1106에는 RTC가 없으므로 부팅 시 시계를 이 기본값으로 설정합니다. 이 날짜는 **고정된 앱 커밋**의 커미터 날짜(`git log -1 --format=%ct`, `opt/build.sh` 스크립트가 Pi에 사용하는 것과 같은 표현식)에서 가져오며, 빌드의 실제 시각에서는 절대 가져오지 않습니다. 따라서 같은 OS 커밋과 같은 `--seedsigner-ref` 값이면 여전히 같은 바이트가 만들어집니다. 이를 `SOURCE_DATE_EPOCH` 변수(값은 `0`)로 바꾸는 일은 절대 없어야 합니다. 그렇게 하면 시계가 1970년을 가리키는 기기를 출시하게 되어, 생성되는 모든 GPG 키에 잘못된 생성 날짜가 찍힙니다. `opt/luckfox/install-build-time.sh` 스크립트는 연도 하한을 2020년으로 강제하므로, 그렇게 수정하면 빌드가 실패합니다."
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "고정 항목"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "유출"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "고정 방법"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "`date`/`time(NULL)` 호출을 사용하는 모든 도구에 들어가는 호스트 시각"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "`SOURCE_DATE_EPOCH=0`(기본값) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` 값을 빌드 전체에 export"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "`os-build.sh` env 블록"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: SDK 이미지 도구가 초기화되지 않은 호스트 메모리를 uboot.img/boot.img의 FIT `/memreserve/` 영역에 기록"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "모든 SDK 단계를 `setarch $(uname -m) -R` 아래에서 실행(ASLR 끔 → 유출되는 포인터가 일정해짐. 항목을 0으로 채우면 이미지의 의미가 바뀌므로, 대신 유출을 *일정하게* 만듦)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "os-build.sh의 `sdk_build()`"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "sdkinfo \"Build Time\" = 빌드 날짜"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "SDK의 project/build.sh에 대한 sed로 `$EPOCH` 값에 고정"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest가 configure 시점에 `user @ host on $(date)` 문자열을 넣음"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "짝이 되는 sed(SDK는 armv7a 수정을 위해 미리 생성된 이 `configure` 파일을 이미 sed로 고치고 있음)로 타임스탬프를 고정. 호스트 이름은 앞서 지정한 `--hostname seedsigner-build` 옵션으로 고정"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize가 모든 UBI erase-counter 헤더(및 그 CRC)에 무작위 `image_seq` 값을 구워 넣음"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "mkfs_ubi.sh가 echo로 출력하는 fakeroot 호출에 `-Q $EPOCH` 옵션을 주입"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git이 원본의 mtime과 슈퍼블록의 `mkfs_time` 값을 기록. 다중 스레드 xz와 프래그먼트 패킹은 비결정론적임(초기화되지 않은 끝부분 바이트가 xz 스트림에 들어감)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "래퍼가 패킹 전에 모든 원본 mtime을 `$EPOCH` 값으로 정규화하고, 패킹 후에 슈퍼블록 시각을 덮어씀. mkfs_squashfs.sh와 mkfs_ubi.sh에 내장된 호출 모두에 `-processors 1 -no-fragments` 옵션을 강제(시각 플래그는 지원 여부를 먼저 확인하며, 향후 squashfs ≥4.4에서는 `-all-time/-mkfs-time` 사용)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs가 슈퍼블록 노드에 무작위 UUID를, 모든 inode 노드에 stat()에서 얻은 atime/ctime/mtime을 구워 넣음(ctime은 touch로 바꿀 수 없음)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` 명령이 각 볼륨을 노드별로 순회하며(magic+len+type+CRC 검증) uuid를 0으로 채우고, 시각을 `$EPOCH` 값으로 설정하고, 변경한 노드마다 mtd_crc32를 다시 계산. mkfs_ubi.sh에서 mkfs.ubifs 바로 뒤에 주입"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs는 `readdir()` 순서로 inode 번호를 매김** — 호스트 파일 시스템에 따라 다르므로(ext4, overlayfs, tmpfs) 동일한 트리도 inode 번호가 달라짐 → 키, 노드 배치, sqnum, LPT 항목도 달라짐"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "SDK의 mtd-utils 2.0.1 mkfs.ubifs를 `sort-dirents.patch` 패치로 결정론적으로 다시 빌드(`add_directory()` 함수가 dirent를 모아 이름순으로 qsort). `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` 경로에 빌드하고 `MKUBIFS_TOOL=` 재정의로 mkfs_ubi.sh에 강제(PATH 조회를 쓰면 SDK의 미리 빌드된 정적 사본이 선택됨)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "LDR/RKFW 시각 스탬프: 미리 빌드된 boot_merger/rkImageMaker가 download.bin/update.img 헤더와 트레일러 체크섬(CRC-32 다항식 `0x04C10DB7` / MD5 16진수)에 로컬 시각을 새김"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg` 명령이 releaseTime을 `$EPOCH` 값으로 고정하고 트레일러를 다시 계산(magic이 맞을 때만). 먼저 download.bin을 정규화하고, mk-update-pack.sh를 다시 실행한 다음(update.img에는 download.bin이 그대로 들어감), update.img를 고정"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh에서 `build.sh firmware` 이후"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "출처: git origin URL이 복제본마다 다르며(끝의 슬래시, `.git`) `/etc/seedsigner-os-release` 파일로 유출됨"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO를 정확히 `https://github.com/<owner>/<repo>` 형식으로 정규화. BRANCH/COMMIT/DATE 표현식은 CI가 기록하는 것과 일치"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "번들 tarball: 항목 순서, mtime, uid/gid, gzip 헤더 타임스탬프"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`. 출력 파일은 touch로 `$EPOCH` 값에 맞춤"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` 명령의 버전이 고정되지 않았고, `pyftsubset` 도구의 GPOS 출력은 릴리스 간에 일정하지 않음(4.63.0 대 4.64.0: JP +532, KR +538, SC +550바이트, glyf/cmap/GSUB/hmtx는 바이트 단위로 동일) — 바뀐 `head` checkSumAdjustment가 rootfs.img, update.img, SD 이미지까지 연쇄적으로 영향을 줌"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "두 호출 위치 모두에서 `fonttools==4.64.0` 버전으로 고정. venv의 `pyftsubset` 도구를 절대 경로로 호출하고 먼저 `fontTools.version` 값을 고정된 버전과 대조하므로, `PATH` 경로에 있는 호스트 사본이 다른 버전으로 조용히 서브셋을 만드는 일은 있을 수 없음"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**재사용하는 앱 체크아웃에 지난 빌드의 출력이 남아 있었음.** 로컬 빌드는 `seedsigner` 디렉터리를 영구적인 `seedsigner-repos` Docker 볼륨에 보관함. prepare-app-checkout.sh는 HEAD가 요청한 ref와 일치하기만 하면 이를 재사용했는데, 이는 *커밋*이 올바르다는 것만 증명할 뿐 작업 트리에 대해서는 아무것도 알려 주지 않음. 빌드는 그 트리를 변경하며(.mo 컴파일, 번역 서브모듈의 글꼴 축소), 이미 서브셋으로 만든 글꼴을 다시 서브셋으로 만들어도 결과는 **고정점**임(pyftsubset은 잘려 나간 GPOS를 다시 확장할 수 없음). 그래서 글꼴을 처음 축소한 fonttools 버전의 결과가 이후의 모든 로컬 빌드에 그대로 굳어 남았음. CI에서는 작업마다 새로 복제하므로 이 문제가 나타나지 않음"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "이제 모든 재사용 경로가 트리를 빌드에 넘기기 전에 `restore_pristine()` 함수를 실행(`reset --hard` + `clean -fdx`, 서브모듈 먼저. 상위 프로젝트의 clean은 `.git` 항목이 있는 디렉터리를 의도적으로 건너뛰기 때문)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**FIT 서명 노드(서명된 빌드만):** U-Boot 2017.09의 mkimage는 `timestamp` 속성에 실제 시각을 새기고(`SOURCE_DATE_EPOCH` 변수를 따르지 *않음*. 타임스탬프가 빌드 시간대의 시각이었던 출시된 CI 이미지로 확인함), RSA-PSS salt를 무작위로 뽑음. rk_sign_tool(loader 계층)은 미리 빌드된 바이너리라서 패치할 수 없음"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "SDK가 서명한 후 부트 체인 이미지 4개를 모두 자체 도구로 다시 서명함. PSS salt는 digest에서 파생하고(`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` 속성은 0으로 채움. 둘 다 서명 영역 밖에 있으므로 기기에서의 검증에는 영향이 없음(RFC 8017은 블록에서 salt를 복원하며, 무작위 salt 서명도 여전히 검증됨)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh, os-build.sh / build-local.sh에서 호출(`SEEDSIGNER_FIT_SIGNATURE=1`인 경우만)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**서명된 FIT의 초기화되지 않은 힙(서명된 빌드만):** mkimage의 libfdt가 호스트 힙 메모리를 두 곳으로 유출함. 하나는 FDT 정렬 패딩(서명 노드를 추가하려고 구조 블록을 늘릴 때 새 `malloc()` 영역으로 복사함. uboot.img의 `hashed-nodes` 뒤에서 무작위 3바이트가 관찰됨)이고, 다른 하나는 memreserve 영역(uboot.img와 boot.img 모두 오프셋 0x28에 있는 u64 포인터 잔여물로, 빌드마다 다름. 두 빌드 사이에 우연히 일치하는 바이트가 매번 다르므로, 한 이미지 쌍은 깨끗해 보여도 다음 쌍은 어긋날 수 있음)임. 둘 다 서명 영역 안에 있지 않음"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()` 함수가 서명하기 전에 FDT의 모든 패딩/NOP 바이트*와* memreserve 영역 전체(헤더→구조 블록)를 0으로 채움. 패딩은 사양상 정의되지 않았고 memreserve를 읽는 FIT 부팅 경로는 없음. 해시 대상 노드의 패딩은 생성 시점에 이미 0이므로 서명되는 digest는 바뀌지 않음. 재빌드 diff를 위해 `canonicalise` 명령에서도 적용"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py(`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**initramfs 심볼릭 링크의 mtime(서명된 빌드만):** rootfs 검증기 ramdisk의 busybox 애플릿 링크는 빌드 시점에 `ln -s` 명령으로 생성됨. 옵션 없는 `touch` 명령은 링크를 따라가므로, 각 링크의 실제 시각 mtime이 cpio 헤더에 그대로 남아 빌드할 때마다 boot.img의 ramdisk가 어긋났음"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h` 명령(링크 자체에 적용)이 `cpio --reproducible` 명령으로 묶기 전에 링크를 포함한 모든 항목을 `$SOURCE_DATE_EPOCH` 값으로 고정"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "os-build.sh / build-local.sh의 `embed_rootfs_verifier()` cpio 단계"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**flashhead 내부 서명(서명된 빌드만):** download.bin의 끝부분 196 KiB는 RC4로 난독화된 공급업체의 \"flashhead\" loader임. 암호는 rk_sign_tool에 하드코딩된 16바이트 키를 쓰는 RC4이며, 512바이트 청크마다 다시 초기화됨. 평문은 idblock 형식의 이미지이고, rk_sign_tool이 빌드마다 무작위 salt로 그 내부 헤더에 서명하므로 *암호문* 256바이트(tail+0x600..0x700)가 빌드마다 달랐음"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "SDK가 서명한 후 `rkloader.py sign_buf` 함수가 이 영역을 복호화하고(외부 헤더의 두 번째 구성 요소 항목에서 도출하며 하드코딩하지 않음), digest에서 파생한 salt로 내부 헤더에 다시 서명한 다음(PSS 검증은 블록에서 어떤 salt든 복원하므로 기기에서의 확인에는 영향이 없음), 다시 암호화하고 LDR 트레일러를 갱신함. `verify` 명령은 이를 확인하고, `setkey` 명령은 내장된 모듈러스 사본의 키를 교체하며, `canonicalise` 명령은 이를 0으로 채움. 영향을 받는 것은 번들의 download.bin/update.img(USB 플래시 패키지)임. SD 카드 이미지에는 download.bin이 절대 들어가지 않으므로(`sd_update.txt` 목록은 env/idblock/uboot/boot/userdata/rootfs) 출시된 `.img` 파일은 영향을 받지 않았음"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py(`resign_flashhead`), deterministic-sign.sh를 통해 실행"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "결정론적 mkfs.ubifs 도구 체인(고정 항목 8)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "Luckfox에서 마지막으로 남은 가장 미묘한 유출입니다. 기본 `mkfs.ubifs` 도구는 `readdir()` 함수가 디렉터리 항목을 반환하는 순서대로 inode 번호를 할당하는데, 이 순서는 트리의 내용이 아니라 *호스트 파일 시스템*(ext4, overlayfs, tmpfs)에 따라 달라집니다. 그래서 동일한 `/oem` 트리를 서로 다른 머신에서 두 번 빌드하면, 모든 파일의 내용이 바이트 단위로 동일한데도 inode 번호가 달라졌고, 그에 따라 INO/DATA/DENT 키, 물리적 노드 배치, sqnum, LPT 항목도 달라졌습니다. *배치 자체*가 다르기 때문에 후처리 정규화(고정 항목 7)로는 고칠 수 없으며, mkfs.ubifs 내부에서 순회 순서를 결정론적으로 만들어야 합니다."
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "해결 방법(`opt/luckfox/mkfs-ubifs-determinism/`, `patch-fs-determinism.sh` §6에서 적용):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "SDK의 mtd-utils 2.0.1 `mkfs.ubifs` 도구를 `sort-dirents.patch` 패치와 함께 소스에서 다시 빌드합니다. `add_directory()` 함수가 먼저 모든 dirent를 모은 다음 strcmp로 정렬한 이름 순서로 처리하므로, 순회와 그 이후의 모든 결과는 오로지 트리의 내용에 따라서만 정해집니다."
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK는 mtd-utils를 git으로 추적하는 tarball로 제공하며, SDK 자체의 도구 빌드는 이 단계가 실행된 *후에* 그 tarball을 풉니다. 갓 체크아웃한 상태에서는 스크립트가 대신 임시 디렉터리에 tarball을 풉니다(체크아웃은 절대 수정하지 않습니다)."
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "lzo/uuid 헤더는 SHA-256으로 고정해 스크립트 옆에 함께 넣어 두었습니다(빌드 이미지에는 런타임 `.so` 파일만 있고 개발용 헤더는 없습니다). 링크는 이미지 자체의 `liblzo2.so.2` / `libuuid.so.1` / zlib에 대한 동적 링크이므로, 도구는 이미지를 만드는 환경과 정확히 같은 환경에서 실행됩니다."
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "결과물은 `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` 경로에 놓이고, `MKUBIFS_TOOL=` 재정의를 통해 `mkfs_ubi.sh` 스크립트에 강제됩니다. 그렇게 하지 않으면 PATH 기반 조회가 SDK의 미리 빌드된 정적 사본을 선택하게 됩니다."
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "출처(고정 항목 10)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "이미지는 자신의 출처를 `/etc/seedsigner-os-release` 파일에 기록합니다. git origin URL은 복제본마다 다르므로(끝의 슬래시, `.git` 접미사), 두 로컬 빌드 스크립트 모두 REPO를 정확히 `https://github.com/<owner>/<repo>` 형식으로 정규화하고 CI가 기록하는 것과 같은 BRANCH/COMMIT/DATE 표현식을 사용합니다. 그렇게 하지 않으면 원격 URL 끝에 슬래시가 있는 복제본은 CI와 절대 일치하지 않습니다."
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: 다시 빌드하지 말고 diff로 비교하세요"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "같은 커밋의 두 빌드가 일치하지 않으면 [`tools/imgdiff.py`](../tools/imgdiff.py) 도구를 실행하세요(`python3 tools/imgdiff.py local.img ci.img`). \"해시가 다르다\"는 사실에서 개별 파일까지, ELF 바이너리라면 개별 내장 문자열까지 범위를 좁혀 줍니다. 표준 라이브러리만 사용하며 Windows에서도 실행됩니다. 출력을 읽는 방법은 [docs/agents.md](agents.md#verifying-reproducibility)를 참고하세요. 특히 차이는 **연쇄적으로 퍼집니다**. *내용*이 바뀐 가장 안쪽 파일이 근본 원인이고, 그 뒤의 차이는 모두 오프셋이 밀린 것입니다."
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: sha256 매니페스트를 비교하세요"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "Luckfox 이미지는 SD 이미지가 아니라 NAND 레이아웃(env/idblock/uboot/boot/userdata/rootfs)이므로 imgdiff.py의 MBR/FAT/squashfs 단계는 적용되지 않습니다. 대신 CI 산출물 `seedsigner_luckfox_images_sha256` 파일을 로컬 빌드의 `sha256sums.txt` 파일과 비교하세요. 모든 산출물과 최종 번들이 바이트 단위로 일치해야 합니다."
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "이중 빌드 방법(모든 플랫폼)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "같은 커밋을 같은 컨테이너에서 두 번 빌드합니다(또는 CI + 로컬)."
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "해시를 비교합니다. 다르면 **다시 빌드하기 전에 diff로 비교하세요**. 다시 빌드하면 양쪽이 동시에 바뀌어 증거가 사라집니다."
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "재현성을 깨뜨리는 것(유지 관리 점검 목록)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "변경"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "필요한 후속 조치"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "`SDK_COMMIT` 업데이트(Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` 패치가 적용되지 않을 수 있음. patch-fs-determinism.sh의 sed/awk 대상이 옮겨졌을 수 있음 — 대상이 없으면 분명하게 실패하지만, 대상이 *바뀐* 경우에는 조용히 아무 일도 하지 않을 수 있음"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "빌드를 다시 실행해 모든 \"pinned\" 줄이 출력되었는지 확인한 다음, 이중 빌드하고 sha256sums.txt를 비교"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "함께 넣어 둔 헤더 수정(`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "SHA-256 고정값이 이를 거부함(빌드 실패) — 의도된 동작임. 다만 SDK의 mtd-utils가 include를 변경하면 사본*과* 해시를 함께 업데이트해야 함"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "둘 다 업데이트하고 이중 빌드"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "`opt/luckfox/Dockerfile` 변경"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "이전 해시가 모두 무효가 됨. 또한 `liblzo2-2` 패키지와 명시적인 `COPY mkfs-ubifs-determinism/` 줄을 유지해야 함(없으면 `assert_shared_build_files()` 함수가 빠르게 실패함)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "이미지를 다시 빌드하고, 이중 빌드한 후, 기준 해시를 새로 정함"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "non-dev 스크립트에 다운로드 추가"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "고정하지 않은 다운로드는 즉시 재현성을 깨뜨림"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "`download_and_verify()` 함수(또는 동등한 sha256 확인)를 사용하고 해시를 고정"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "빌드 메타데이터를 넣는 패키지 추가"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "호스트의 uname/호스트 이름/경로/타임스탬프가 이미지로 유출됨(OpenCV와 같은 종류의 버그)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "제거하거나 빌드가 분명하게 실패하도록 만들고, 서로 다른 두 호스트에서 테스트"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "앱 ref 변경(`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "예상된 동작: 이미지에 앱 커밋이 포함되므로 해시가 *달라야* 함"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "문제가 재발한 것이 아님"
 
