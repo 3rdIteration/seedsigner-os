@@ -1110,8 +1110,7 @@ same key changes only the signature bytes; `canonicalise` zeroes every key-depen
 U-Boot's `fdt_find_regions`). The remaining non-determinism the vendor tools introduce is removed
 in-build by `deterministic-sign.sh`:
 
-- **PSS salts:** the vendor tools draw random salts; ours derive them as `shake_256("seedsigner-pss-v1\0"
-  || mhash)`, which RFC 8017 verification accepts unchanged.
+- **PSS salts:** the vendor tools draw random salts; ours derive them as `shake_256("seedsigner-pss-v1\0" || mhash)`, which RFC 8017 verification accepts unchanged.
 - **The FIT `timestamp`:** mkimage 2017.09 writes a **live wall-clock `timestamp`** into
   `/configurations/conf/signature` (it does not honour `SOURCE_DATE_EPOCH`; two values ~19 minutes apart
   were observed within a single build). It sits *outside* the signed region — `hashed-nodes` does not
@@ -1218,8 +1217,8 @@ partition verify the same way (without `-H`, minisign mallocs the entire message
 already OOMs the 64 MiB Mini's initramfs).
 
 **What verifies, and where.** After `build.sh firmware`, `os-build.sh`'s `embed_rootfs_verifier()`
-assembles a small initramfs — busybox + minisign + an ST7789 status display (`ss-lcd`) + the public key
-+ the signature + `/init` — as a deterministic cpio.gz (sorted entries, pinned mtime,
+assembles a small initramfs — busybox + minisign + an ST7789 status display (`ss-lcd`) + the public key +
+the signature + `/init` — as a deterministic cpio.gz (sorted entries, pinned mtime,
 `cpio --reproducible`, `gzip -n`; all four binaries SHA-256-pinned in-repo) and repacks it into
 `boot.img`'s FIT **ramdisk slot** (`fit-unpack.sh` → add node + conf entry + `"ramdisk"` in sign-images
 → `mkimage -E`). `sign_boot_image()` then re-signs the whole FIT, so the verifier is covered by the
@@ -1338,7 +1337,7 @@ the details are, so nobody mistakes a design note elsewhere in this document for
 | OP-TEE (on-die secret, `boot.img` rollback) | **Not shipped.** The blob is in the SDK; nothing packs or enables it | [§6.3](#63-op-tee) |
 | Full kernel command-line lockdown | **The M1 exploit is fixed** (2026-09-23): the unsigned env can no longer inject `mtdparts`/`blkdevparts`; `root=` and the layout are baked into the signed DTB. `CONFIG_CMDLINE_FORCE=y` is optional extra hardening | [§6.4](#64-full-kernel-command-line-lockdown) |
 | Locking the U-Boot console | **Empirically closed on the fused board tested** (CTRL+C reached no prompt), though `CONFIG_CONSOLE_DISABLE_CLI=y` is not deliberately set | [§6.5](#65-locking-the-u-boot-console) |
-| Hardening removable media (`sd_update.txt`) | **Code-exec risk closed on fused boards** — U-Boot refuses an unsigned script (`forbit no-signed script`); the auto-run itself is unchanged (unsigned boards still use it for Provision MicroSD) | [§6.6](#66-hardening-removable-media) |
+| Hardening removable media (`sd_update.txt`) | **Code-exec risk closed on fused boards** — U-Boot refuses an unsigned script (`forbit no-signed script`); the auto-run itself is unchanged (unfused boards still use it for Provision MicroSD) | [§6.6](#66-hardening-removable-media) |
 | Hardware-held signing keys (HSM/PKCS#11) | **Untested.** The air-gapped SeedSigner signer is the supported custody path | [§6.7](#67-hardware-held-signing-keys) |
 | Recording the OTP hash when arming | **Not done.** Only the burn-time UART log and the NAND idblock record it | [§6.8](#68-recording-the-otp-hash-at-arm-time) |
 | Rootfs signatures independent of `boot.img` (key slots + quorum) | **Not implemented.** One key and one expected signature are baked into the signed `boot.img`, so every rootfs change means rebuilding and reflashing `boot.img` | [§6.9](#69-decoupling-the-rootfs-from-bootimg-key-slots-and-a-signing-quorum) |
