@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:15+0000\n"
+"POT-Creation-Date: 2026-12-28 13:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: th\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "วัตถุประสงค์"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "การตรวจสอบการทำซ้ำได้"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "โปรไฟล์การ build"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS รองรับฮาร์ดแวร์หลายแพลตฟอร์ม แต่ละแพลตฟอร์มมีรูปแบบย่อยสำหรับการใช้งานที่ต่างกัน เอกสารนี้อธิบายหลักการตั้งชื่อโปรไฟล์ ความแตกต่างระหว่างโปรไฟล์แต่ละชนิด และวิธีนำไปใช้ในการ build แต่ละระดับ"
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "หลักการตั้งชื่อโปรไฟล์"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "โปรไฟล์ใช้รูปแบบนี้: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "ส่วนประกอบ"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "ค่า"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "คำอธิบาย"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "แพลตฟอร์มฮาร์ดแวร์เป้าหมาย"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "มี / ไม่มี"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "รวมเครื่องอ่าน NFC + เครื่องมือสมาร์ตการ์ด JavaCard"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "build สำหรับการพัฒนาที่มีเครือข่าย, SSH และเครื่องมือดีบัก"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**โปรไฟล์ปัจจุบัน:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "โปรไฟล์"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "ฮาร์ดแวร์"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "สถานะ"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "ใช้งานจริง"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "การพัฒนา"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4` (และแต่ละรายการที่มี `-dev`)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "เหมือนข้างต้น"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "ทั้งสองแบบ"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "ไม่ใช้สำหรับอิมเมจรีลีส"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "ความแตกต่างระหว่าง Dev กับ Non-Dev"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "build สำหรับการพัฒนา (`-dev`) มีเครือข่าย, การเข้าถึงผ่าน SSH และเครื่องมือดีบัก ส่วน build สำหรับใช้งานจริง (non-dev) เป็นแบบ air-gap มีเฉพาะสิ่งจำเป็น และสร้างอิมเมจผลลัพธ์ที่แน่นอนและทำซ้ำได้"
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "แพ็กเกจ Buildroot (defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "คุณสมบัติ"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "เซิร์ฟเวอร์ SSH (`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "รวมอยู่"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "นำออก"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "ตัวจัดการแพ็กเกจ (`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "ไคลเอนต์ HTTP (`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "เครื่องมือ WiFi (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "ไคลเอนต์ DHCP"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "เปิดใช้งาน (`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "โปรแกรมแก้ไขข้อความ (`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "ใบรับรอง CA"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "แอปเพล็ตของ Busybox"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip` (ชุด iproute2)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc` (ไคลเอนต์ DHCP)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "ปิดใช้งาน (ใช้แพ็กเกจ `wget` ตัวเต็ม)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "การตั้งค่าเคอร์เนล"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "ความแตกต่างที่สำคัญที่สุดระหว่าง build แบบ dev กับ non-dev เคอร์เนล non-dev ตัดสแตกเครือข่ายออกและจำกัดการแสดงผลออกจอ เพื่อลดพื้นที่การโจมตีและขนาดอิมเมจ"
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**เครือข่าย (ปิดใช้งานใน non-dev):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "ตัวเลือก"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "สแตกโปรโตคอล IPv4"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "สแตกโปรโตคอล IPv6"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "เฟรมเวิร์กอุปกรณ์เครือข่าย"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "raw packet socket"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "ไลบรารีอุปกรณ์ PHY"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "ไดรเวอร์ WiFi (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "เปิดใช้งาน (Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "เครือข่ายไร้สาย"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "ตัวควบคุม Ethernet (`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Ethernet บนบอร์ดของ Pi"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "ไดรเวอร์เครือข่าย USB (ประมาณ 30 ตัวเลือก)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "อะแดปเตอร์ Ethernet แบบ USB"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**จอแสดงผล/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "ปิดใช้งานบน La Frite; รวมไว้ในเคอร์เนลบน Pi (ดูด้านล่าง)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "คอนโซลข้อความบน framebuffer"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "เปิดใช้งาน (Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "อุปกรณ์แสดงผลเสริม"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "ปิดใช้งานบน `pi0-smartcard`; เปิดใช้งานบนโปรไฟล์ smartcard อื่น ๆ ของ Pi"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "DMA ที่ไดรเวอร์ framebuffer HDMI ของ Pi ต้องใช้"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "การใช้บัฟเฟอร์ DMA ร่วมกันสำหรับ HDMI"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite นำไดรเวอร์กราฟิกออก ส่วนเคอร์เนลของ Pi ยังคงมีไว้ แต่หากไม่มี `CONFIG_DMA_BCM2708` ไดรเวอร์ framebuffer HDMI จะเริ่มทำงานไม่ได้ ซึ่งเป็นวิธีที่ `pi0-smartcard` ปิด HDMI นอกจากนี้ อิมเมจ non-dev ทั้งหมดยังส่งคอนโซลของเคอร์เนลไปที่ `ttynull` จึงไม่มีข้อความจากเคอร์เนลปรากฏบนหน้าจอ"
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**ความแตกต่างอื่น ๆ ของเคอร์เนล:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "เหตุผล"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` หรือ `m` ขึ้นอยู่กับบอร์ด"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "การเข้าถึงการตั้งค่าเคอร์เนลขณะทำงาน (`m` ก็ถูกรวมไว้ในเคอร์เนลเช่นกัน เพราะปิดการใช้โมดูล)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Voluntary"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "Full preempt"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "การจัดตารางงานที่ให้ผลแน่นอนสำหรับการใช้งานจริง"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "การบีบอัด initramfs"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4 (GZIP บน La Frite)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "บูตเร็วขึ้นในการใช้งานจริง"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**หมายเหตุ:** `CONFIG_NET=y` และ `CONFIG_UNIX=y` ยังคงเปิดใช้งานในทั้งสองโหมดของโปรไฟล์ smartcard initramfs ของ SeedSigner OS ต้องใช้โครงสร้างพื้นฐานด้านเครือข่ายของเคอร์เนลสำหรับการทำงานภายใน แต่เมื่อปิด `INET`, `IPV6` และ `NETDEVICES` แล้ว user-space จะไม่มีสแตกเครือข่ายหรือการเข้าถึงอุปกรณ์เครือข่ายให้ใช้"
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**แนวทางการนำไปใช้:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**โปรไฟล์ Pi**: ไฟล์ `kernel.config` แบบเต็ม การตั้งค่า dev เพิ่มตัวเลือกเครือข่าย/จอแสดงผลไว้ท้ายการตั้งค่าพื้นฐานที่ส่วนอื่นเหมือนกันทั้งหมด"
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**โปรไฟล์ Lafrite**: ใช้ `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (defconfig arm64 ของต้นทาง) ร่วมกับ kernel fragment โดย fragment แบบ non-dev ปิดตัวเลือกเครือข่ายและจอแสดงผลที่ค่าเริ่มต้นของสถาปัตยกรรมเปิดไว้อย่างชัดแจ้ง และเก็บเฉพาะไดรเวอร์ในตัวที่จำเป็นต่อการบูตจาก initramfs (คอนโซลอนุกรม, MMC, SPI, RNG ฮาร์ดแวร์, โฮสต์ USB และกล้อง USB)"
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "วิธีสร้างอิมเมจ"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "หัวข้อ"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "เครื่องมือ"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "สคริปต์แบบกำหนดเองที่ให้ผลแน่นอน"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "ความสามารถในการทำซ้ำ"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "ไม่ (เช่น ID ดิสก์แบบสุ่ม)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "ใช่ (ผลลัพธ์แน่นอน)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "ระบบไฟล์ FAT32"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "`mkfs.vfat` มาตรฐาน"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant` (ไม่มี UUID แบบสุ่ม, timestamp คงที่)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "label ID ของพาร์ทิชัน"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "สุ่ม"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "คงที่ (`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "timestamp ของไฟล์"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "ตรึงด้วย `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "ปรับให้เป็น `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "แฮชของ bootloader"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "ดาวน์โหลดโดยไม่ตรวจสอบ (dev) / แคชผ่าน `wget -nc`"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "ตรวจสอบด้วย SHA-256 (`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "อิมเมจ non-dev ออกแบบมาให้**เหมือนกันทุกไบต์ในทุกครั้งที่ build** จาก commit เดียวกัน ซึ่งทำให้มีสิ่งต่อไปนี้ได้:"
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "checksum ของอิมเมจรีลีสที่ผู้ใช้ปลายทางตรวจสอบได้"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "การตรวจจับการดัดแปลงในห่วงโซ่อุปทาน"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "การทดสอบ A/B ที่เชื่อถือได้สำหรับการเปลี่ยนแปลงของ build โดยใช้ diff"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "กลไกฉบับเต็มที่ทำให้ได้ผลแน่นอนของแต่ละแพลตฟอร์ม (รวมถึงการตรึงค่าใน SDK Rockchip ของ Luckfox Pico) และวิธีตรวจสอบ มีอธิบายไว้ใน [reproducibility.md](reproducibility.md)"
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "โครงสร้างของ rootfs overlay"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "ไดเรกทอรี"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "เนื้อหา"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "เฉพาะ La Frite: mdev.conf, reader.conf.d (การตั้งค่าฮาร์ดแวร์)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "คัดลอกโดย post-build.sh"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "ไม่มี"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "เฉพาะ dev: สคริปต์เริ่มต้นสำหรับใช้ซอร์สจาก MicroSD แทน, การตั้งค่าเครือข่ายและ SSH"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "`post-build.sh` ของโปรไฟล์ dev คัดลอกไฟล์จากไดเรกทอรีที่ใช้ร่วมกัน `rootfs-overlay-dev/` ลงใน rootfs เป้าหมาย overlay นี้มีสคริปต์เริ่มต้นที่ทำให้ใช้ซอร์สของแอปพลิเคชันจากไดเรกทอรี `seedsigner/src/` บนการ์ด MicroSD แทนของเดิมได้ — มีประโยชน์สำหรับการพัฒนาแบบวนซ้ำโดยไม่ต้อง build ใหม่ build แบบ non-dev ไม่มีความสามารถนี้"
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "ความแตกต่างระหว่าง Smartcard กับ Non-Smartcard"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "โปรไฟล์ smartcard เพิ่มความสามารถในการอ่าน NFC และเตรียมสมาร์ตการ์ด JavaCard ให้พร้อมใช้"
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "Non-Smartcard"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**สแตก NFC**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "ไม่รวมอยู่"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID (สมาร์ตการ์ด USB)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**ไลบรารีเข้ารหัสของ Python**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "ขั้นต่ำ (`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**Python สำหรับสมาร์ตการ์ด**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "`diy-tools.squashfs` (Java JDK, Ant, ซอร์สของ Satochip) บนพาร์ทิชัน boot"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses` (`pinentry-tty` บน `lafrite-smartcard`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**โหมด headless**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "ไม่ — ใช้ UI บนจอ LCD ของ SeedSigner"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "สแตกสมาร์ตการ์ดทำให้อุปกรณ์ใช้สมาร์ตการ์ดผ่านเครื่องอ่าน NFC หรือ USB CCID ได้ โดยเข้ากันได้กับเครื่องอ่าน PC/SC มาตรฐานและ GnuPG ไฟล์ squashfs ของเครื่องมือ DIY มีทุกอย่างที่จำเป็นสำหรับการสร้างและโปรแกรม JavaCard แบบ Satochip ด้วยตนเองที่บ้าน ดู [เครื่องมือ DIY: การตรวจสอบและบันทึกการเมานต์](diy_tools.md) สำหรับวิธีที่ squashfs ถูกตรวจสอบด้วยแฮชและเมานต์อัตโนมัติขณะทำงาน และวิธีอ่าน `/tmp/diy-mount.log`"
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "build แบบ non-dev มุ่งให้ทำซ้ำได้อย่างสมบูรณ์: commit เดียวกันให้ไฟล์ `.img` ที่เหมือนกันทุกไบต์ ไม่ว่าจะ build ด้วยเครื่องใดหรือเวลาใด"
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**กลไกหลัก:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "`BR2_REPRODUCIBLE=y` ใน defconfig — ตัด timestamp ออกจากแพ็กเกจของ Buildroot"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "`SOURCE_DATE_EPOCH=1` และ `PYTHONHASHSEED=0` สำหรับการคอมไพล์ bytecode ของ python"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — ขจัด UUID แบบสุ่มและ timestamp ของเวลา build ออกจาก FAT32"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "label ID ของพาร์ทิชันคงที่ (`ba5eba11`) ในทุกโปรไฟล์"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "timestamp ของไฟล์ทั้งหมดบนพาร์ทิชัน boot ถูกปรับให้เป็น `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "สิ่งที่ดาวน์โหลดจากภายนอกถูกตรวจสอบกับ checksum SHA-256 (bootloader, squashfs เครื่องมือ DIY ที่สร้างไว้ล่วงหน้า, อิมเมจ microSD รุ่น 0.8.6)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "ไฟล์ที่ให้ผลไม่แน่นอนถูกนำออกใน post-build (RECORD ของ cryptography, ไฟล์ pyc ของ python ที่มีพาธของโฮสต์)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**build แบบ dev ทำซ้ำไม่ได้** — เพราะใช้ `genimage` ซึ่งฝังเมทาดาทาของเวลา build และรวมแพ็กเกจที่อาจมีผลลัพธ์การ build ไม่แน่นอน เรื่องนี้ยอมรับได้เนื่องจากอิมเมจ dev ใช้สำหรับการพัฒนาและทดสอบในเครื่องเท่านั้น"
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "การสร้างอิมเมจการ์ด SD ของ SeedSigner"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "ประกอบ SeedSigner OS เข้ากับโค้ดแอปพลิเคชัน SeedSigner เป็นไฟล์อิมเมจที่แฟลชลงการ์ด SD แล้วนำไปรันใน SeedSigner ของคุณได้ <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 เริ่มต้นอย่างรวดเร็ว: build SeedSigner ที่ทำซ้ำได้! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "ติดตั้งสิ่งที่ต้องใช้"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker (เลือกหนึ่งอย่าง):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "ผู้ใช้เดสก์ท็อป: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "หรือบรรทัดคำสั่ง Linux: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "ผู้ใช้ Windows PowerShell อาจต้อง[ติดตั้ง `git`](https://git-scm.com/download/win) ด้วย"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "โคลน repo ของ SeedSigner OS"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "ในหน้าต่างเทอร์มินัล:"
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "ตั้งค่าและเริ่ม build"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "ตั้งค่าตัวแปรสภาพแวดล้อม"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "บังคับให้ Docker build บนคอนเทนเนอร์ที่ออกแบบมาให้รันบน amd64 เพื่อให้ได้ผลลัพธ์เหมือนกันทุกประการ แม้ CPU จริงของคุณจะเป็นแบบอื่น:"
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "เลือกชนิดบอร์ดของคุณจากรายการ [การตั้งค่าบอร์ด](#board-configs) ด้านล่าง"
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "หากไม่แน่ใจ คนส่วนใหญ่ควรระบุ `pi0`"
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "กำหนดแท็กรีลีสเป้าหมายของโค้ด SeedSigner (ดู: https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "checkout แท็กชื่อเดียวกันใน repo นี้ (แต่ละรีลีสใช้ชื่อแท็กเดียวกันในทั้งสอง repo)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "เริ่มต้นและอัปเดต submodule (buildroot) จาก repo seedsigner-os"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "เริ่ม build ได้เลย!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "สิ่งที่ต้องมีก่อนสำหรับ Windows (PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "ต้องตั้งค่าเหล่านี้**ก่อนโคลน** repo หากโคลนไปแล้ว ให้โคลนใหม่หลังจากตั้งค่าเหล่านี้"
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "เปิด **Developer Mode** ใน Windows (Settings → System → For Developers → Developer Mode) เพื่อให้ Git สร้าง symlink ได้"
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "ตั้งค่า Git ให้คงการขึ้นบรรทัดแบบ LF และ symlink ไว้:"
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "ไม่บังคับ: หลังจากเริ่มต้น submodule แล้ว ตรวจสอบว่าไฟล์แฮชของ GCC เป็น symlink:"
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "การ build อาจใช้เวลา 25 นาทีถึง 2.5 ชั่วโมงขึ้นไป ขึ้นอยู่กับ CPU ของคุณ และต้องใช้พื้นที่ดิสก์ 20-30 GB"
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "ผลลัพธ์ของการ build"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "เมื่อ build เสร็จ คุณจะเห็น:"
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "บรรทัดที่สองด้านบนแสดงแฮช SHA256 ของไฟล์อิมเมจที่สร้างขึ้น แฮชนี้ควรตรงกับแฮชของอิมเมจรีลีสที่[เผยแพร่ใน repo 3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner/releases) สำหรับชุด `RELEASE_TAG` + `BOARD_TYPE` ที่เลือก (ในชื่อไฟล์ `+` แต่ละตัวในแท็กจะกลายเป็น `_` และมี `_` อีกหนึ่งตัวต่อท้ายแท็ก) หากแฮชตรงกัน แสดงว่าคุณยืนยัน build ที่ทำซ้ำได้สำเร็จแล้ว!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**หมายเหตุสำหรับ Windows (PowerShell):** แม้จะเปิดใช้การขึ้นบรรทัดแบบ LF และ symlink แล้ว การ build บน Windows บางครั้งก็ยังอาจให้แฮชอิมเมจต่างจากรีลีสที่เผยแพร่ WSL2 ยังคงเป็นวิธีที่แนะนำสำหรับ build ที่ทำซ้ำได้"
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "หากแฮชไม่ตรงกัน"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "อย่า build ใหม่เพื่อหาสาเหตุ — ให้เปรียบเทียบอิมเมจทั้งสองโดยตรง:"
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py) รายงานอย่างชัดเจนว่าไฟล์ใดในพาร์ทิชัน boot ที่ต่างกัน และสำหรับอิมเมจ La Frite จะบอกว่าไฟล์ใดภายในระบบไฟล์รากที่ต่างกัน (และสำหรับไบนารีของโปรแกรมจะบอกว่าสตริงใดที่ฝังอยู่ต่างกัน) เครื่องมือนี้ต้องใช้เพียง Python 3 (ไม่ต้องมี mtools ไม่ต้องเมานต์แบบ loopback) และจบการทำงานด้วย `0` เมื่ออิมเมจเหมือนกันทุกไบต์ ดูวิธีตีความผลลัพธ์ใน [agents.md](agents.md#verifying-reproducibility)"
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "ไฟล์อิมเมจที่เสร็จแล้วจะอยู่ในไดเรกทอรีย่อย `images`"
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "อิมเมจนั้นเขียนลงการ์ด SD แล้วนำไปรันใน SeedSigner ของคุณได้"
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "เครือข่ายขัดข้องชั่วคราว"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "การ build ติดต่อเครือข่ายในสามจุด — Buildroot ดาวน์โหลดซอร์สของแพ็กเกจ, `git clone` ของแอป SeedSigner และ `pip` — และสาเหตุที่พบบ่อยที่สุดของ build ที่ล้มเหลวคือจุดใดจุดหนึ่งเหล่านี้มีปัญหาชั่วขณะ ไม่ใช่มีอะไรผิดปกติในซอร์สทรี ตัวอย่างทั่วไปคือมิเรอร์สำรองของ Buildroot ตอบกลับด้วย `522` ของ Cloudflare:"
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` จัดการเรื่องเหล่านี้เอง โดยปกติ build จึงผ่านปัญหาไปได้แทนที่จะหยุดกลางคัน:"
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**การดาวน์โหลดจะลองใหม่เมื่อเกิดข้อผิดพลาด HTTP** ค่าเริ่มต้น `wget -nd -t 3` ของ Buildroot *ไม่*ลองใหม่เมื่อได้รับการตอบกลับเป็นข้อผิดพลาด HTTP — `-t` ครอบคลุมเฉพาะความล้มเหลวระดับการเชื่อมต่อ ดังนั้น `5xx` จึงทำให้การดาวน์โหลดล้มเหลวตั้งแต่การตอบกลับครั้งแรก การ build นี้ส่ง `BR2_WGET` ของตนเองที่มี `--retry-on-http-error` และ `--waitretry`"
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**ตัว build เองก็ลองใหม่ด้วย แต่เฉพาะเมื่อความล้มเหลวดูเหมือนเป็นปัญหาชั่วคราว** Buildroot ทำงานต่อจากไฟล์ `.stamp_*` ของแต่ละแพ็กเกจ การลองใหม่จึงเริ่มต่อที่แพ็กเกจที่ล้มเหลว ข้อผิดพลาดในการคอมไพล์ที่แท้จริงจะ*ไม่*ถูกลองใหม่ — แต่จะล้มเหลวทันทีแทนที่จะทำซ้ำอยู่หลายชั่วโมง"
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**การโคลนแอปและการติดตั้งด้วย pip จะถูกลองใหม่** โดยล้าง checkout ที่ค้างอยู่บางส่วนก่อนการลองแต่ละครั้ง"
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "ปรับได้ผ่านตัวแปรสภาพแวดล้อม (แสดงค่าเริ่มต้น):"
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "ตัวแปร"
+
+#: docs/building.md
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "จำนวนครั้งที่ลองสำหรับแต่ละขั้นตอนที่ต้องใช้เครือข่าย"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "จำนวนวินาทีระหว่างการลองแต่ละครั้ง"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "คำสั่งดาวน์โหลดของ Buildroot"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "หากต้องการให้ล้มเหลวทันทีแทนการลองใหม่ ให้ตั้ง `NETWORK_MAX_ATTEMPTS=1` ค่าเหล่านี้ถูกส่งต่อเข้าคอนเทนเนอร์โดย `docker-compose.yml` จึงทำงานเหมือนกันทั้งในเครื่องและใน CI"
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "การ build ของ Luckfox เป็นไปป์ไลน์แยกต่างหาก (SDK ของผู้ผลิต Rockchip ซึ่งมี Buildroot ของตัวเอง) และไม่ได้รัน `opt/build.sh` จึงไม่ได้รับการลองใหม่ข้างต้นมาด้วย แต่มีการเสริมความทนทานของการดาวน์โหลดแบบเดียวกันอยู่ใน `opt/luckfox/configs/luckfox_pico_defconfig` แทน ซึ่งทุก build ของ Luckfox จะคัดลอกเข้าไปใน Buildroot ของ SDK:"
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` ได้รับการปรับด้วย `--retry-on-http-error` แบบเดียวกัน"
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` ว่างเปล่า เดิมค่านี้ระบุโฮสต์เดียวกับ `BR2_PRIMARY_SITE` ทำให้ URI ที่เป็นตัวเลือก 4 ใน 5 รายการชี้ไปยังมิเรอร์เดียว — เป็นงานซ้ำซ้อนทุกครั้งที่ระบบล่ม และยิ่งมากขึ้นเมื่อตอนนี้แต่ละ URI ถูกลองใหม่"
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "โปรดทราบว่า `BR2_WGET` (คำสั่งดาวน์โหลดของ*โฮสต์* ที่ใช้ระหว่างการ build) ไม่เกี่ยวข้องกับ `BR2_PACKAGE_WGET` (wget *บนอุปกรณ์* ซึ่ง non-dev ตัดออก)"
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "ขั้นตอน build ของ SDK ก็ถูกลองใหม่เช่นกันเมื่อความล้มเหลวดูเหมือนเป็นปัญหาชั่วคราว (`opt/luckfox/retry-network.sh`; ใช้ตัวแปร `NETWORK_*` สองตัวเดียวกัน แต่ค่าเริ่มต้นคือลอง `5` ครั้งและเว้น `120` วินาที) ส่วน `git clone` ของ SDK Luckfox และของแอปยังไม่มีการลองใหม่ — ดู `opt/luckfox/prepare-sdk-checkout.sh` และ `prepare-app-checkout.sh`"
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "การตั้งค่าบอร์ด"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "บอร์ด"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "ชื่ออิมเมจ"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "ตัวเลือกของสคริปต์ build"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "build ทุกเป้าหมาย"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(ทั้งหมดข้างต้น)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "ดูรายละเอียดความแตกต่างระหว่าง build แบบ dev กับ non-dev, โปรไฟล์ smartcard กับ non-smartcard และแนวทางการตั้งค่าเคอร์เนลของแต่ละแพลตฟอร์มได้ใน [build_profiles.md](build_profiles.md)"
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "เอนโทรปีจากฮาร์ดแวร์ในบอร์ดที่รองรับ"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "วิธีที่ความสุ่มไปถึงแอป SeedSigner แตกต่างกันในแต่ละแพลตฟอร์ม และความแตกต่างเหล่านี้มองไม่ออกจากการตั้งค่าบอร์ดเพียงอย่างเดียว หน้านี้บันทึกสถานะปัจจุบัน เหตุผลที่แต่ละบอร์ดตั้งค่าไว้เช่นนั้น และวิธีตรวจสอบบนอุปกรณ์ที่กำลังทำงาน"
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "เอนโทรปีไปถึงแอปได้อย่างไร"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "แอปไม่เคยอ่าน RNG ฮาร์ดแวร์โดยตรง ทุกเส้นทาง — การสร้าง Seed, เอนโทรปีจากกล้อง, salt ของ PIN — ผ่าน `os.urandom()` ซึ่งก็คือ CSPRNG ของเคอร์เนล (`getrandom(2)`) **สิ่งนี้ถูกต้องและไม่ควรเปลี่ยน:** CSPRNG ของเคอร์เนลเป็นแหล่งที่ถูกต้องสำหรับดึงข้อมูลมาสร้างกุญแจ"
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "คำถามที่หน้านี้ตอบเป็นอีกคำถามหนึ่ง: *RNG ฮาร์ดแวร์ไปถึงพูลของเคอร์เนลนั้นจริงหรือไม่* CSPRNG ให้ผลลัพธ์ที่สมบูรณ์แบบในทางสถิติไม่ว่าจะมีแหล่งฮาร์ดแวร์ป้อนให้หรือไม่ จึงพิสูจน์เรื่องนี้ด้วยการดูที่ `/dev/urandom` ไม่ได้"
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "มีสองกลไกที่ย้ายไบต์จาก `/dev/hwrng` เข้าสู่พูลของเคอร์เนล และบอร์ดต้องมี**อย่างน้อยหนึ่ง**กลไก:"
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd` เธรดเติมข้อมูลในเคอร์เนล** `drivers/char/hw_random/core.c` จะเริ่มเธรดนี้เฉพาะเมื่อไดรเวอร์ที่ลงทะเบียนรายงาน `quality` ที่ไม่เป็นศูนย์ จากนั้นจะให้เครดิตเอนโทรปีที่ `quality/1024` บิตต่อบิต ไดรเวอร์ส่วนใหญ่ไม่ได้ตั้งค่า quality เลย ซึ่งในกรณีนั้นเธรดนี้จะ**ไม่ทำงานเลย**"
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd` จากแพ็กเกจ `rng-tools`** daemon ใน userspace ที่อ่าน `/dev/hwrng`, รันการทดสอบต่อเนื่องตาม FIPS 140-2 กับข้อมูลนั้น และป้อนผลลัพธ์พร้อมเครดิตเอนโทรปีผ่าน `RNDADDENTROPY` ติดตั้งเป็น `/etc/init.d/S21rngd`"
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "สถานะปัจจุบันของแต่ละบอร์ด"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "ไดรเวอร์ RNG"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "`quality` ของไดรเวอร์"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "`khwrngd` ทำงานหรือไม่"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "เอนโทรปีจากฮาร์ดแวร์ไปถึงพูล"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "ใช่"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "ผ่านทั้งสองทาง"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — build แบบ smartcard"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "ไม่"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "ผ่าน `rngd`"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — build แบบธรรมดา"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "ใช่ *(เพิ่มเข้ามา — ดูด้านล่าง)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite (เฉพาะ smartcard)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "ไม่ได้ตั้งค่า จึงใช้ค่าเริ่มต้นของ core คือ 1024 (เคอร์เนล 6.6)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "TRNG บน RV1103/RV1106 คือ **TRNG v1 ซึ่งเป็นบล็อก IP แยกต่างหาก** (`rng@ff448000` มีสัญญาณนาฬิกา `HCLK_TRNG_NS` ของตัวเอง) — *ไม่ใช่* RNG ที่เคยอยู่ภายในบล็อก crypto บนฮาร์ดแวร์ crypto v1/v2 ดังนั้นการเปิดใช้ `&crypto` จึง**ไม่ได้**ทำให้มี `/dev/hwrng`; ทั้งสองเป็นอิสระต่อกัน"
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi` ให้ `&rng` มาพร้อม `status = \"disabled\"` และที่ถูกเปิดใช้งานก็เพียงเพราะ `rv1106-evb.dtsi` ของต้นทาง — ซึ่ง `.dts` ของบอร์ด Luckfox ทุกตัวดึงเข้ามา — เปิดไว้ เนื่องจากเป็นการพึ่งพาต้นทางที่เราควบคุมไม่ได้ `opt/luckfox/os-build.sh` จึงตรึง `&rng` เป็น `okay` เอง (`apply_rng_dts_patch` → `enable_dts_node`) และทำให้ build ล้มเหลวหากตรวจสอบไม่ได้ แทนที่จะรับค่านั้นมาโดยบังเอิญ การขยับ SDK จึงทำให้แหล่งเอนโทรปีหายไปเงียบ ๆ ไม่ได้อีก (node `&crypto` ถูกปล่อยไว้ตามเดิมโดยตั้งใจ — ดูหมายเหตุเรื่อง crypto ฮาร์ดแวร์ด้านล่าง)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c` ตั้ง `quality = 999` ดังนั้น `khwrngd` จึงทำงานและให้เครดิตประมาณ 7.8 บิตต่อไบต์ และยังติดตั้ง `rng-tools` ด้วย ทำให้มีเส้นทางที่สองซึ่งมีการทดสอบเป็นอิสระ"
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "หมายเหตุ: เลือก `BR2_PACKAGE_URANDOM_SCRIPTS=y` ไว้ แต่ rootfs ของ Luckfox เป็น squashfs แบบอ่านอย่างเดียวที่มี tmpfs overlay ดังนั้น seed ของพูลที่บันทึกไว้จึง**ไม่**คงอยู่หลังปิดเปิดเครื่อง การบูตทุกครั้งเริ่มจากพูลเปล่าและต้องพึ่ง TRNG เมื่อรวมกับการที่ไม่มี RTC จึงทำให้ TRNG เป็นส่วนที่ขาดไม่ได้บนแพลตฟอร์มนี้ ไม่ใช่แค่สิ่งที่มีไว้ก็ดี"
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng` (Pi 0/02W/2) และ `iproc-rng200` (Pi 4) **ไม่ได้ตั้ง `.quality`** และ `default_quality` ของ hwrng core เป็น 0 ดังนั้น `khwrngd` จึงไม่เคยเริ่มทำงาน และการอ่าน `/dev/hwrng` จาก userspace ก็ไม่ให้เครดิตใด ๆ บน Pi นั้น `rngd` เป็นกลไก*เดียว*ที่ย้ายเอนโทรปีจากฮาร์ดแวร์เข้าสู่พูล"
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**build แบบ smartcard มี `BR2_PACKAGE_RNG_TOOLS=y` มาโดยตลอด** ส่วน build แบบธรรมดาไม่มี ซึ่งหมายความว่ามี `/dev/hwrng` อยู่แต่ไม่เคยมีอะไรอ่าน และ RNG ฮาร์ดแวร์ให้เอนโทรปีเป็นศูนย์บิต จึงได้เพิ่ม `BR2_PACKAGE_RNG_TOOLS=y` ลงใน defconfig ของบอร์ดแบบธรรมดาทั้งแปดไฟล์ (`pi0`, `pi02w`, `pi2`, `pi4` และรุ่น `-dev` ของแต่ละตัว) เพื่อให้อิมเมจ Pi ทุกตัวทำงานเหมือนกัน"
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "หมายเหตุที่เกี่ยวข้องสองข้อ:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` มี `CONFIG_HW_RANDOM` ที่ถูกคอมเมนต์ไว้ ในขณะที่บอร์ด Pi อื่นทุกตัวตั้งค่าไว้อย่างชัดแจ้ง เนื่องจาก `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` ทำให้ไฟล์นั้นเป็น `.config` ทั้งหมด และ `CONFIG_MODULES` ปิดอยู่ `olddefconfig` จึงเลื่อน `default m` ของ Kconfig เป็น `y` และไดรเวอร์ก็ถูก build อยู่ดี — ถูกต้อง แต่โดยบังเอิญ ตอนนี้ตั้งค่าไว้อย่างชัดแจ้งแล้ว"
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "บอร์ด Pi และ La Frite ทุกตัวทำงานจาก initramfs ใน RAM ทั้งหมด จึงไม่มี seed เอนโทรปีใดคงอยู่ข้ามการรีบูตบนแพลตฟอร์มใดเลย `rngd` จะเติมพูลใหม่ตอนบูตแทน"
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "การตรวจสอบบนอุปกรณ์"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "ใช้อิมเมจ **dev** — UART ของ non-dev ไม่มีเชลล์"
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "หากขั้นตอนที่ 4 ล้มเหลวบนอิมเมจ Pi แสดงว่า RNG ฮาร์ดแวร์ไม่ได้ให้เอนโทรปีใด ๆ เลย — นั่นคือการถดถอยที่การเพิ่ม `rng-tools` ป้องกันไว้พอดี"
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**ยืนยันบนโต๊ะทดสอบด้วย build ของ SeedSigner สำหรับ Luckfox Pico Mini NAND (RV1103, dev, 2026-09):** `rng_current` อ่านได้ `rockchip`, เธรดเติมข้อมูล `[hwrng]` ในเคอร์เนล**กำลังทำงาน** (pid 41), `/dev/hwrng` ให้ไบต์ใหม่ทุกครั้งที่อ่าน, บันทึกการบูตแสดง `random: crng init done`, \"Seeding 256 bits and crediting\" และ `Starting rngd` — เส้นทาง TRNG จึงทำงานได้สมบูรณ์ ทั้งผ่าน kthread และ `rngd` นี่คือการรับประกันเอนโทรปีที่เป็นจุดประสงค์ของ branch นี้ และใช้ได้จริงบนฮาร์ดแวร์จริง"
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**เอนจิน *crypto* ฮาร์ดแวร์จงใจไม่ถูกเปิดใช้งาน** (ขั้นตอนที่ 5 ด้านบนไม่แสดงอะไร — มีไว้เพื่อเป็นข้อมูลเท่านั้น) SeedSigner ใช้ crypto แบบซอฟต์แวร์และไม่เคยแตะเอนจินนี้เลย build ก่อนหน้านี้บังคับตัวเลือกครอบ `CONFIG_CRYPTO_DEV_ROCKCHIP=y` และตรึง `&crypto` แต่ไม่เคยได้ไดรเวอร์ที่ใช้งานได้: บน RV1106 โค้ดอัลกอริทึมต้องเปิด `CONFIG_CRYPTO_DEV_ROCKCHIP_V3` ก่อน จึงไม่มีอะไรถูกคอมไพล์ — ยืนยันแล้วบนบอร์ดที่แฟลช (`/proc/crypto` ไม่มีรายการ `rk`, `/sys/bus/platform/drivers/` ไม่มีไดรเวอร์ crypto, `ff440000.crypto` ไม่ได้ผูกกับไดรเวอร์) การตรวจยืนยันของ build เพียง grep *ข้อความใน defconfig* จึงพิมพ์ \"enabled\" ไม่ว่าอย่างไรก็ตาม การเปิดใช้ที่ไม่มีผลนั้นและการตรึง DTS ของ `&crypto` ถูก**นำออกแล้ว** — ตอนนี้ build เปิดใช้เฉพาะ TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`) ซึ่งเป็นสิ่งที่ใช้งานได้จริง หากจะเพิ่ม crypto ฮาร์ดแวร์กลับมา ต้องมี `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` และการตรวจหลัง build กับ `.config`/`/proc/crypto` ของจริง"
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "ข้อจำกัดที่ทราบ: ตัวเฝ้าดูสุขภาพ RNG ของแอป"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "`HardwareRngMonitorThread` ใน repo ของแอป (`src/seedsigner/hardware/rng_monitor.py`) สุ่มตัวอย่างจาก `os.urandom()` และรันการตรวจสุขภาพทางสถิติกับข้อมูลนั้น — เอนโทรปีของแชนนอน, การตรวจจับตัวอย่างที่ค้างค่าเดิมและรอบสั้น"
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "เนื่องจาก `os.urandom()` เป็นผลลัพธ์ของ CSPRNG **การตรวจเหล่านั้นจึงล้มเหลวไม่ได้ แม้ RNG ฮาร์ดแวร์จะตายไปตั้งแต่บูต** ตัวเฝ้าดูนี้มีประโยชน์ในการป้องกัน `getrandom()` ที่เสีย แต่แม้จะมีชื่อเช่นนั้น ก็ไม่ได้บอกอะไรเกี่ยวกับ TRNG เลย การตรวจจับ RNG ฮาร์ดแวร์ที่ค้างหรือเสียต้องอ่าน `/dev/hwrng` โดยตรง ซึ่งเป็นสิ่งที่การทดสอบ FIPS ของ `rngd` ทำอยู่แล้วบนทุกบอร์ด"
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "การเปลี่ยนแปลงใด ๆ ในอนาคตที่จะสุ่มตัวอย่าง `/dev/hwrng` จากแอปต้องคำนึงถึงความแตกต่างของแพลตฟอร์มข้างต้น: บน Pi นั้น device node มีอยู่และอ่านได้ แม้ในกรณีเสียที่ไม่มีอะไรป้อนพูลของเคอร์เนล การเพียงแค่เปิดมันได้จึงไม่ใช่การตรวจสุขภาพที่เพียงพอ"
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "ดูเพิ่มเติม"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot และบล็อก crypto ของ RV1106"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) และ §2.2.4 (การตรวจสอบ)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "ข้อมูลอ้างอิง"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "ภาพรวม"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "เอกสารอ้างอิง"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "สิ่งที่ต้องมีก่อน"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "ตำแหน่ง"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "หมายเหตุ"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "หมายเหตุ:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "คำถาม"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "ความเสี่ยง"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ ใช่"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "กุญแจ"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "ขนาด"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "สมาร์ตการ์ด"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — หน้าศูนย์กลาง: ความเป็นมา, การเซ็นรีลีส (ทั้งสี่วิธี), การเผาฟิวส์และการกู้คืน, งานในอนาคต, ข้อค้นพบ หัวข้อ [§8 ลิงก์และแหล่งข้อมูล](secure-boot.md#8-links-and-resources) ในหน้านั้นรวบรวมเอกสาร เครื่องมือ และแหล่งอ้างอิงภายนอกที่เกี่ยวข้องทั้งหมด"
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "สิ่งที่ต้องใช้"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "วิธีการทำงาน"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "ผลลัพธ์"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "ทำอะไร"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "การตรวจสอบอิมเมจ SeedSigner Luckfox ที่เผยแพร่"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "คำถามสองข้อที่เป็นอิสระต่อกัน ตอบด้วยการตรวจสอบสองแบบที่ต่างกัน ให้ทำทั้งสองอย่าง"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "การตรวจสอบ"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**ความแท้จริง** — เซ็นด้วยกุญแจที่ฉันเชื่อถือหรือไม่"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "กุญแจสาธารณะที่เผยแพร่"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**การทำซ้ำได้** — ตรงกับซอร์สที่เผยแพร่หรือไม่"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + เปรียบเทียบ"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "build ใหม่จาก commit ที่ตรึงไว้"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "การตรวจสอบทั้งสองแบบไม่ต้องใช้กุญแจสำหรับเซ็น, เครื่องมือของผู้ผลิต, SDK ของ Rockchip หรือ build tree ตัวตรวจสอบทั้งสามเขียนด้วย Python ล้วนที่ใช้เฉพาะ stdlib และรันที่ใดก็ได้ รวมถึงบนตัวอุปกรณ์เอง:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader และ idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**build เริ่มต้นเซ็นด้วยกุญแจที่เผยแพร่ต่อสาธารณะ** CI ใช้ค่าเริ่มต้น `signing: on` และใช้ dev key *สาธารณะ*ที่ commit ไว้ใน repo ดังนั้น artifact มาตรฐานจึงตรวจสอบผ่านแต่**ไม่ได้รับการปกป้อง** — ใครก็สร้างอิมเมจที่ตรวจผ่านได้ ให้ตรวจว่าเซ็นด้วยกุญแจ*ใด* (ด้านล่าง) ไม่ใช่เพียงว่าการตรวจสอบสำเร็จ"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. ความแท้จริง"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "บันเดิล NAND และ eMMC ไม่มี `rootfs.img.minisig` / `rootfs.img.size` อยู่ข้าง rootfs และบน NAND ลายเซ็นครอบคลุม logical UBI volume ไม่ใช่ตัวไฟล์ สำหรับบันเดิลเหล่านั้น ให้ใช้ `luckfox_release.py check` (ด้านล่าง)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "สถานะการจบการทำงานคือ `0` สำหรับลายเซ็นที่ถูกต้อง และ `2` สำหรับลายเซ็นที่ไม่ถูกต้อง จึงนำไปประกอบกันในสคริปต์ได้"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "หากต้องการดูว่าอิมเมจผูกอยู่กับกุญแจ*ใด* โดยไม่ต้องใช้กุญแจสาธารณะเลย:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "คำสั่งนี้พิมพ์ SHA-256 ของ modulus ที่ฝังอยู่ ให้เปรียบเทียบกับกุญแจที่คุณคาดไว้ dev key ที่เผยแพร่สองดอก — **ซึ่งไม่ให้การปกป้องใด ๆ** — คือ:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "modulus RSA ของ FIT/loader (ตามที่ `rkloader.py inspect` พิมพ์: SHA-256 ของ modulus 256 ไบต์แบบ big-endian)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "`dev.pubkey` ของ minisign สำหรับ rootfs (แฮชของไฟล์)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "key id ของ minisign สำหรับ rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` ทำทั้งหมดนี้ในครั้งเดียว: ลายเซ็นทุกตัว, ใช้กุญแจใด (พร้อมแจ้งเตือนหากเป็น dev key), rootfs ตรวจสอบผ่านกับกุญแจที่อยู่ใน boot.img หรือไม่ และสคริปต์แฟลชอัตโนมัติของ MicroSD จะเขียนอิมเมจแต่ละตัวครบถ้วนหรือไม่"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "อุปกรณ์ก็บอกคุณตอนบูตด้วย: หน้าจอตัวตรวจสอบแสดงเป็น**สีเหลือง**แทนสีเขียวเมื่อกุญแจดอกใดดอกหนึ่งเป็น dev key ที่เผยแพร่ และแสดง *SECURE BOOT not enabled* สีส้มบนบอร์ดที่ยังไม่ได้เผาฟิวส์ (หรือหากรีลีสบังคับตรวจ rootfs บนบอร์ดที่ยังไม่ได้เผาฟิวส์ จะแสดง *PASSED … SECURE BOOT not enabled* สีส้ม)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "ลายเซ็นแต่ละตัวครอบคลุมอะไรจริง ๆ"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "ควรรู้ไว้ เพื่อไม่ตีความผลการตรวจเกินจริง:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — ลายเซ็นครอบคลุมเฉพาะส่วนหัวขนาด 0x600 ไบต์ SPL และ DTB ของ SPL ที่มีกุญแจสาธารณะถูกครอบคลุม*โดยอ้อม* ผ่านรายการ sha256 สองรายการภายในส่วนหัวนั้น (`hdr+0x090` และ `hdr+0x0e8` ครอบคลุมช่วงเซกเตอร์ที่ระบุใน `hdr+0x078` / `hdr+0x0d0` โดยนับจากส่วนหัว) `verify` ตรวจทั้งสองรายการ และจำเป็นต้องทำ: เพราะแฮชเหล่านั้นอยู่*ภายใน*ส่วนหัวที่ถูกเซ็น อิมเมจที่มีแฮชล้าสมัยจึงมีลายเซ็นที่ถูกต้องสมบูรณ์ แต่ก็ยังถูก SPL ปฏิเสธตอนบูต"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — เมทาดาทาของ FIT: *โครงสร้าง* device tree ทั้งหมด รวมทั้ง property ของ node ที่ระบุชื่อใน `hashed-nodes` payload ภายนอก (เคอร์เนล, DTB, ramdisk, resource) ถูกผูกเข้ามาผ่าน hash node `sha256` ซึ่งถูกครอบคลุม หากต้องการตรวจตัว payload เอง:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — `ROOTFS_SIGNED_SIZE` ไบต์แรกพอดี (ค่าที่อยู่ภายในตัวตรวจสอบของ `boot.img`; `rootfs.img.size` ในโฟลเดอร์ MicroSD) ของ logical UBI volume บน NAND แฮชด้วย BLAKE2b-512 พาร์ทิชันมี padding ต่อจากนั้น และตั้งใจไม่ให้ลายเซ็นครอบคลุม padding"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**ไม่มีลายเซ็นใดครอบคลุม:** `userdata.img`, `env.img` โดย `userdata.img` (และ `.minisig` ใด ๆ ที่อยู่ข้างกัน) ถูกสร้างโดยการ build แต่ไม่มีอะไรตรวจสอบตอนบูต ส่วน `oem` ไม่ได้เป็นพาร์ทิชันอีกต่อไป: เนื้อหาถูกรวมเข้าไปใน rootfs ที่เซ็นแล้ว ลายเซ็นของ rootfs จึงครอบคลุมด้วย"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. การทำซ้ำได้"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "อิมเมจที่เซ็นแล้วจะตรงกับ build ใหม่ทุกไบต์ก็ต่อเมื่อทั้งสองเซ็นด้วยกุญแจเดียวกันเท่านั้น: build ปัจจุบันคำนวณ salt ของ RSA-PSS จาก digest และล้าง `timestamp` ของ FIT เป็นศูนย์ รีลีสรุ่นเก่ากว่าและอิมเมจที่เซ็นด้วยเครื่องมือของผู้ผลิตยังมี salt สุ่มและ `timestamp` ตามเวลาจริงด้วย ทั้งหมดนี้อยู่*นอก*ส่วนที่ถูกเซ็น จึงล้างเป็นศูนย์เพื่อเปรียบเทียบได้"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` ล้างไบต์เหล่านั้นเป็นศูนย์เท่านั้น บวกกับกุญแจสาธารณะที่ฝังอยู่:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "ทำแบบเดียวกันกับ build ใหม่จาก commit ที่ตรึงไว้ แล้วเปรียบเทียบแฮช พฤติกรรมของรูปแบบมาตรฐาน (canonical) ที่ตรวจสอบแล้ว:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**คงที่ในการเซ็นแต่ละครั้งที่เป็นอิสระต่อกัน** — salt ต่างกัน timestamp ต่างกัน แต่ไบต์ในรูปแบบมาตรฐานเหมือนกัน ทั้งสี่ artifact"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "**ไม่ขึ้นกับกุญแจ**สำหรับ `download.bin`, `idblock.img` และ `boot.img`: อิมเมจที่เปลี่ยนไปใช้กุญแจ RSA คนละดอกโดยสิ้นเชิง เมื่อปรับเป็นรูปแบบมาตรฐานแล้วจะได้ไบต์เดียวกัน"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**`uboot.img` ขึ้นกับกุญแจ** โดยการออกแบบ — เพราะฝังกุญแจสาธารณะที่ U-Boot ใช้ตรวจสอบ `boot.img` ไว้ภายใน payload `fdt` ที่ไม่ได้บีบอัด และแฮชของ payload นั้นถูกครอบคลุม ให้ build ใหม่ด้วย*กุญแจสาธารณะเดียวกัน* (ซึ่งเผยแพร่ไว้ ใครก็ทำได้) แล้วจะตรงกัน"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "สำหรับ rootfs ให้เปรียบเทียบอิมเมจโดยตรง — เพราะไม่มีไบต์ที่ขึ้นกับกุญแจ (บน NAND ไม่มี `rootfs.img.size`: ให้เปรียบเทียบ `sha256sum rootfs.img`):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "หากต้องการ build ใหม่ ให้ทำตาม [reproducibility.md](../reproducibility.md) โดยใช้ commit ของ `seedsigner-os` และ ref ของแอปที่บันทึกไว้ใน `/etc/seedsigner-os-release` ภายในอิมเมจ ให้ build ด้วย `SEEDSIGNER_FIT_SIGNATURE=1` — การเปรียบเทียบรีลีสที่เซ็นแล้วกับ build ใหม่ที่*ไม่ได้เซ็น*จะใช้ไม่ได้ เพราะ build ที่เซ็นจะฝังบรรทัดคำสั่งของเคอร์เนลลงใน DTB (ดู `apply_signed_nand_bootargs`)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "ข้อจำกัด"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "วิธีนี้ตรวจสอบไฟล์ ไม่ใช่อุปกรณ์ที่กำลังทำงาน จึงบอกไม่ได้ว่าบอร์ดถูกเผาฟิวส์แล้วจริงหรือไม่ หรือเผาไว้กับกุญแจใด — Linux อ่านแฮชใน OTP กลับมาไม่ได้ (ดูวิธีที่ใช้ได้ใน [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting))"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img` เป็นการแพ็กอิมเมจอื่น ๆ รวมใหม่; ให้ตรวจสอบส่วนประกอบ ไม่ใช่ตัวบันเดิล"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "ตัวตรวจสอบเหล่านี้ได้รับการยืนยันความถูกต้องกับ artifact ที่เซ็นแล้วทุกตัวที่ repo นี้เคยสร้าง และกับ RFC 8032 / ไบนารีของผู้ผลิตในส่วนที่เกี่ยวข้อง แต่**ยังไม่**เคยถูกใช้เป็นเงื่อนไขในการปล่อยรีลีส"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — รูปแบบลายเซ็นที่กำลังตรวจสอบ"
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "การสร้างที่ทำซ้ำได้"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "อิมเมจ non-dev (สำหรับใช้งานจริง) ของ SeedSigner OS **ให้ผลแน่นอนและทำซ้ำได้**: การ build commit เดียวกันของ repo ในคอนเทนเนอร์ build เดียวกันจะให้ไฟล์ผลลัพธ์ที่เหมือนกันทุกไบต์บนเครื่องใดก็ได้ หน้านี้อธิบายว่าการรับประกันนั้นครอบคลุมอะไร แต่ละแพลตฟอร์มฮาร์ดแวร์ทำได้อย่างไร และจะตรวจสอบอย่างไรเมื่อมีสิ่งใดถดถอย"
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "โปรไฟล์ dev (`*-dev`) ระบุไว้ชัดเจนว่าทำซ้ำ*ไม่ได้* — เพราะใช้ `genimage` ซึ่งฝังเมทาดาทาของเวลา build — ดังนั้นเนื้อหาในหน้านี้จึงไม่ใช้กับโปรไฟล์เหล่านี้เลย"
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "การรับประกันครอบคลุมอะไร (และไม่ครอบคลุมอะไร)"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**ครอบคลุม:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "commit ของ repo เดียวกัน + อิมเมจ Docker เดียวกัน → อิมเมจและบันเดิลที่เหมือนกันทุกไบต์ ข้ามเครื่องและระบบปฏิบัติการของโฮสต์ (โฮสต์ WSL2/Ubuntu/macOS/Linux, CI runner)"
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "ไฟล์ภายนอกทุกไฟล์ดาวน์โหลดจาก URL และตรวจสอบกับ checksum SHA-256 ที่กำหนดตายตัวไว้ในโค้ดก่อนใช้งาน"
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**ไม่ครอบคลุม (เป็นความแตกต่างที่คาดไว้ ไม่ใช่บั๊ก):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "commit ของ repo ที่ต่างกันหรือ ref ของแอปที่ต่างกัน (`--seedsigner-ref` / `seedsigner_branch`) — อิมเมจฝัง commit ของแอปไว้"
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Dockerfile/คอนเทนเนอร์ build ที่เปลี่ยนไป — รับประกันการทำซ้ำได้เฉพาะภายในอิมเมจเวอร์ชันเดียวกันเท่านั้น ให้ตรวจสอบใหม่ด้วยการ build สองครั้งหลังการเปลี่ยน Dockerfile ทุกครั้ง"
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "หลักการร่วม"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**ตรึงเวลา** `SOURCE_DATE_EPOCH` (ค่าเริ่มต้น `0`) ถูก export ไว้ตลอดทั้งการ build และถูกใช้โดยเครื่องมือทุกตัวที่บันทึก timestamp นอกจากนี้การ build เคอร์เนลยังได้รับ `KBUILD_BUILD_TIMESTAMP=@$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**ไม่มีสถานะของโฮสต์ในอิมเมจ** ต้องไม่มี timestamp, ข้อมูลสุ่ม, ชื่อโฮสต์, uname, พาธการ build, `$USER`, จำนวน CPU หรือ locale รั่วเข้าไปในอิมเมจ เมื่อเครื่องมือของบุคคลที่สามฝังเมทาดาทาของการ build ให้แพตช์ออกหรือทำให้ build ล้มเหลวอย่างชัดแจ้ง (ดูตัวอย่าง OpenCV ในหัวข้อ La Frite)"
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**ตรึงแฮชของการดาวน์โหลดทุกรายการ** (`download_and_verify()` / `sha256sum -c`) หากต้นทางเปลี่ยนแฮช ให้อัปเดตค่าคงที่ — ห้ามข้ามการตรวจสอบเด็ดขาด"
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**บีบอัดแบบเธรดเดียวในจุดที่เครื่องมือให้ผลไม่แน่นอน** xz แบบขนานและการแพ็ก fragment ใน squashfs-tools รุ่นเก่าทำให้หน่วยความจำที่ไม่ได้กำหนดค่าเริ่มต้นรั่วเข้าไปในสตรีมที่บีบอัด ให้บังคับใช้ `-processors 1 -no-fragments`"
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**ล้มเหลวอย่างชัดแจ้ง ห้ามไม่ทำอะไรไปเงียบ ๆ** แพตช์ sed/awk ทุกตัวตามด้วยการตรวจด้วย grep ว่าเครื่องหมายที่คาดไว้ลงตำแหน่งแล้ว หากไม่ใช่ build จะล้มเหลว"
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "โปรไฟล์ Raspberry Pi (pi0 / pi02w / pi2 / pi4 แบบ smartcard)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "ใช้ Buildroot จาก submodule `opt/buildroot`; อิมเมจ non-dev ประกอบขึ้นแบบกำหนดเองใน `post-image-seedsigner.sh` ของแต่ละโปรไฟล์:"
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "กลไก"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "รายละเอียด"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "การทำซ้ำได้ของ Buildroot"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "`BR2_REPRODUCIBLE=y` ใน defconfig แบบ non-dev ทุกไฟล์; `SOURCE_DATE_EPOCH=0` ถูก export โดย `opt/build.sh`"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "bytecode ของ Python"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "คอมไพล์ใน post-build ด้วย `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; ไฟล์ `.pyc` จำนวนหนึ่งของ stdlib และ `RECORD` ใน dist-info ของ `cryptography` ถูกลบออกเพราะฝังพาธ/เวลาการ build ไว้อย่างไม่แน่นอน"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "โครงสร้างดิสก์"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk` พร้อม label-id คงที่ `ba5eba11`; FAT32 ผ่าน `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (ไม่มี volume ID แบบสุ่ม ไม่มี timestamp)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "ไฟล์บูตทุกไฟล์ถูก `touch` ให้เป็นค่าคงที่ `disk_timestamp=\"2023/01/01T12:15:05\"` ก่อน `mcopy`; ไดเรกทอรีถูกคัดลอกด้วย shell glob ที่เรียงลำดับแล้ว เพราะการไล่ไดเรกทอรีแบบเรียกซ้ำของ mcopy ให้ผลไม่แน่นอน"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "ไฟล์ภายนอก"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "squashfs `diy-tools` ที่สร้างไว้ล่วงหน้า (ตรึงแฮชไว้ใน `opt/rootfs-overlay/etc/diy-tools.sha256`) และอิมเมจ microSD 0.8.6 ที่สร้างไว้ล่วงหน้าทั้งสี่ไฟล์ถูกตรึงด้วย SHA-256 และดาวน์โหลดผ่าน `download_and_verify()`; ส่วน rpi-firmware ดาวน์โหลดโดย Buildroot"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "เมทาดาทาของผลลัพธ์"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "อิมเมจสุดท้ายและ tarball ของ rootfs สำหรับดีบัก (หากมี) ได้รับ mtime คงที่ (`2025-07-01`); tarball ใช้ `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "ใช้ฐาน Buildroot เดียวกับโปรไฟล์ Pi โดยมีหมายเหตุเฉพาะแพลตฟอร์มสองข้อ:"
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**rootfs เป็น initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip ที่ลิงก์เข้าไปใน `Image` ของเคอร์เนล) ไม่มีระบบไฟล์ rootfs แยกต่างหาก — ซึ่งเป็นเหตุผลที่ [`tools/imgdiff.py`](../tools/imgdiff.py) เข้าถึงไฟล์ rootfs ทุกไฟล์ได้โดยไม่ต้อง build ใหม่หรือใช้ tarball สำหรับดีบัก"
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**การรั่วของ uname ของโฮสต์ใน OpenCV (แก้ไขเมื่อ 2026-08-22)** OpenCV คอมไพล์บล็อกข้อมูลการ build (`Host: Linux <uname -r> x86_64`) เข้าไปใน `libopencv_core.so` และ Docker ไม่ได้แยกเคอร์เนลของโฮสต์ออก — แล็ปท็อป WSL2 กับ Azure runner จึงสร้างอิมเมจที่ต่างกัน การแก้ไขใน [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) ตัดบรรทัดนั้นออก และ**ทำให้ build ล้มเหลวอย่างชัดแจ้ง**หาก OpenCV ต้นทางย้ายบรรทัดนั้น แทนที่จะถดถอยไปเงียบ ๆ เมื่อเพิ่มแพ็กเกจที่ฝังเมทาดาทาของการ build ให้ตรวจหาการรั่วประเภทเดียวกัน: uname ของโฮสต์, ชื่อโฮสต์, พาธการ build, timestamp, `$USER`, จำนวน CPU, locale"
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico (รุ่น Mini / Pro Max / Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "SDK ของ Rockchip ทำให้สถานะของโฮสต์รั่วในแบบที่ Buildroot ไม่เคยเป็น การตรึงค่าจึงอยู่ในสคริปต์ `opt/luckfox/*.sh` ที่ใช้ร่วมกัน ซึ่งเส้นทางการ build ทั้งสาม — CI (`build-luckfox.yml`), Docker ในเครื่อง (`os-build.sh`) และ `build-local.sh` แบบเดิม — รันเหมือนกันทุกประการ **ให้แก้ที่สคริปต์ ห้ามแก้ที่ผู้เรียกเพียงตัวเดียว**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**สิ่งที่ต้องมีก่อน:** CI และเครื่องของคุณต้องใช้อิมเมจ Docker เดียวกัน (`opt/luckfox/Dockerfile`) รับประกันการทำซ้ำได้เฉพาะ build จาก commit ของ repo เดียวกัน *และ* อิมเมจเดียวกันเท่านั้น การเปลี่ยน Dockerfile ทำให้แฮชก่อนหน้าใช้ไม่ได้จนกว่าจะตรวจสอบใหม่ด้วยการ build สองครั้ง"
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**ไม่ใช่การรั่ว แต่ตั้งใจให้เป็นเช่นนั้น:** `/etc/seedsigner-build-time` เป็นวันที่จริงที่ฝังไว้ในอิมเมจ — เป็นค่าเริ่มต้นที่ใช้ตั้งนาฬิกาตอนบูต เพราะ RV1106 ไม่มี RTC ค่านี้มาจากวันที่ของผู้ commit (committer date) ของ**commit ของแอปที่ตรึงไว้** (`git log -1 --format=%ct` ซึ่งเป็นนิพจน์เดียวกับที่ `opt/build.sh` ใช้สำหรับ Pi) ไม่ได้มาจากนาฬิกาจริงขณะ build เด็ดขาด ดังนั้น commit ของ OS เดียวกันกับ `--seedsigner-ref` เดียวกันจึงยังให้ผลเหมือนกันทุกไบต์ ห้ามเปลี่ยนไปใช้ `SOURCE_DATE_EPOCH` ซึ่งมีค่าเป็น `0` เด็ดขาด: เพราะจะทำให้ส่งมอบอุปกรณ์ที่นาฬิกาบอกปี 1970 และประทับวันที่สร้างปลอมลงในกุญแจ GPG ทุกดอกที่สร้างขึ้น `opt/luckfox/install-build-time.sh` บังคับปีขั้นต่ำเป็น 2020 เพื่อให้การแก้ไขเช่นนั้นทำให้ build ล้มเหลวแทน"
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "รายการการตรึงค่า"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "การรั่ว"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "การตรึงค่า"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "เวลาของโฮสต์ในเครื่องมือทุกตัวที่เรียก `date`/`time(NULL)`"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "`SOURCE_DATE_EPOCH=0` (ค่าเริ่มต้น) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` ถูก export ไว้ตลอดทั้งการ build"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "บล็อก env ของ `os-build.sh`"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: เครื่องมืออิมเมจของ SDK เขียนหน่วยความจำของโฮสต์ที่ไม่ได้กำหนดค่าเริ่มต้นลงใน `/memreserve/` ของ FIT ใน uboot.img/boot.img"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "ทุกขั้นของ SDK รันภายใต้ `setarch $(uname -m) -R` (ปิด ASLR → พอยน์เตอร์ที่รั่วเป็นค่าคงที่; การล้างรายการเป็นศูนย์จะเปลี่ยนความหมายของอิมเมจ จึงทำให้การรั่วเป็น*ค่าคงที่*แทน)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "`sdk_build()` ใน os-build.sh"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "\"Build Time\" ใน sdkinfo = วันที่ build"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "ใช้ sed กับ project/build.sh ของ SDK เพื่อตรึงเป็น `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest ฝัง `user @ host on $(date)` ตอน configure"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "sed ที่คู่กัน (SDK ใช้ sed กับ `configure` ที่สร้างไว้ล่วงหน้านี้อยู่แล้วเพื่อแก้ไขสำหรับ armv7a) ตรึง timestamp; ชื่อโฮสต์ถูกกำหนดคงที่โดย `--hostname seedsigner-build` ก่อนหน้านี้"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize ฝัง `image_seq` แบบสุ่มลงใน erase-counter header ของ UBI ทุกตัว (+ CRC ของมัน)"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "ใส่ `-Q $EPOCH` เข้าไปในการเรียก fakeroot ที่ mkfs_ubi.sh echo ออกมา"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git บันทึก mtime ของซอร์ส + `mkfs_time` ของ superblock; xz แบบหลายเธรดและการแพ็ก fragment ให้ผลไม่แน่นอน (ไบต์ท้ายที่ไม่ได้กำหนดค่าเริ่มต้นเข้าไปถึงสตรีม xz)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "wrapper ปรับ mtime ของซอร์สทั้งหมดเป็น `$EPOCH` ก่อนแพ็ก แล้วเขียนทับเวลาใน superblock ภายหลัง; บังคับใช้ `-processors 1 -no-fragments` ทั้งใน mkfs_squashfs.sh และการเรียกที่ฝังอยู่ใน mkfs_ubi.sh (ตรวจหาแฟล็กเวลาก่อน — squashfs ≥4.4 ในอนาคตจะได้รับ `-all-time/-mkfs-time`)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs ฝัง UUID แบบสุ่มลงใน superblock node และ atime/ctime/mtime จาก stat() ลงใน inode node ทุกตัว (ctime แก้ด้วย touch ไม่ได้)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` ไล่แต่ละ volume ทีละ node (ตรวจสอบ magic+len+type+CRC แล้ว), ล้าง uuid เป็นศูนย์, ตั้งเวลาเป็น `$EPOCH`, คำนวณ mtd_crc32 ใหม่สำหรับแต่ละ node ที่ถูกแก้; แทรกไว้ทันทีหลัง mkfs.ubifs ใน mkfs_ubi.sh"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs กำหนดหมายเลข inode ตามลำดับของ `readdir()`** — ซึ่งขึ้นอยู่กับระบบไฟล์ของโฮสต์ (ext4 เทียบกับ overlayfs เทียบกับ tmpfs) ทรีที่เหมือนกันจึงได้หมายเลข inode ต่างกัน → key, การวาง node, sqnum และรายการ LPT ต่างกัน"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "build mkfs.ubifs ของ mtd-utils 2.0.1 ใน SDK ใหม่ให้ได้ผลแน่นอนด้วย `sort-dirents.patch` (`add_directory()` รวบรวม dirent แล้วเรียงตามชื่อด้วย qsort); สร้างไว้ที่ `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` และบังคับใช้กับ mkfs_ubi.sh ผ่านการแทนที่ค่า `MKUBIFS_TOOL=` (การค้นหาผ่าน PATH จะไปเลือกตัวสำเร็จรูปแบบ static ของ SDK)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "การประทับเวลาใน LDR/RKFW: boot_merger/rkImageMaker ที่สร้างไว้ล่วงหน้าประทับเวลาท้องถิ่นลงในส่วนหัวของ download.bin/update.img + checksum ส่วนท้าย (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg` ตรึง releaseTime เป็น `$EPOCH` และคำนวณส่วนท้ายใหม่ โดยทำต่อเมื่อ magic ตรงเท่านั้น; ให้ปรับ download.bin ก่อนเป็นอันดับแรก, รัน mk-update-pack.sh ใหม่ (update.img ฝังสำเนาของ download.bin ไว้ตรงตามต้นฉบับ) แล้วจึงตรึง update.img"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh หลัง `build.sh firmware`"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "ที่มา: URL ของ git origin ต่างกันไปในแต่ละโคลน (เครื่องหมายทับท้าย, `.git`) และรั่วเข้าไปใน `/etc/seedsigner-os-release`"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO ถูกปรับเป็นรูปแบบมาตรฐาน `https://github.com/<owner>/<repo>` ทุกประการ; นิพจน์ BRANCH/COMMIT/DATE ตรงกับสิ่งที่ CI บันทึก"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "tarball ของบันเดิล: ลำดับรายการ, mtime, uid/gid, timestamp ในส่วนหัว gzip"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, ผลลัพธ์ถูก touch เป็น `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` ไม่ได้ตรึงเวอร์ชัน และผลลัพธ์ GPOS ของ `pyftsubset` ไม่คงที่ข้ามรุ่น (4.63.0 เทียบกับ 4.64.0: JP +532, KR +538, SC +550 ไบต์ โดย glyf/cmap/GSUB/hmtx เหมือนกันทุกไบต์) — checkSumAdjustment ใน `head` ที่เปลี่ยนไปจึงส่งผลต่อเนื่องไปยัง rootfs.img, update.img และอิมเมจ SD"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "`fonttools==4.64.0` ถูกตรึงในจุดเรียกทั้งสอง; เรียก `pyftsubset` ของ venv ด้วยพาธสัมบูรณ์ และตรวจสอบ `fontTools.version` กับค่าที่ตรึงไว้ก่อน สำเนาของโฮสต์บน `PATH` จึงไม่มีทางทำ subset ด้วยเวอร์ชันอื่นไปเงียบ ๆ ได้"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**checkout ของแอปที่นำกลับมาใช้มีผลลัพธ์ของ build ครั้งก่อนติดมาด้วย** build ในเครื่องเก็บ `seedsigner` ไว้ใน Docker volume ถาวร `seedsigner-repos`; prepare-app-checkout.sh นำกลับมาใช้ทุกครั้งที่ HEAD ตรงกับ ref ที่ขอ ซึ่งพิสูจน์ว่า *commit* ถูกต้อง แต่ไม่ได้บอกอะไรเกี่ยวกับ working tree การ build เปลี่ยนแปลงทรีนั้น (คอมไพล์ .mo, ลดขนาดฟอนต์ใน submodule คำแปล) และการทำ subset ซ้ำกับฟอนต์ที่ผ่าน subset แล้วเป็น**จุดตรึง (fixed point)** — pyftsubset ขยาย GPOS ที่ถูกตัดไปแล้วกลับมาไม่ได้ — ดังนั้น fonttools เวอร์ชันใดก็ตามที่ลดขนาดฟอนต์เป็นครั้งแรกจึงค้างอยู่ใน build ในเครื่องทุกครั้งต่อมา CI ไม่เคยเจอปัญหานี้: เพราะแต่ละ job โคลนใหม่ทุกครั้ง"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "ตอนนี้ทุกเส้นทางที่นำกลับมาใช้จะรัน `restore_pristine()` (`reset --hard` + `clean -fdx` โดยทำ submodule ก่อน — clean ของ superproject จงใจข้ามไดเรกทอรีที่มี `.git`) ก่อนส่งทรีให้การ build"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**signature node ของ FIT (เฉพาะ build ที่เซ็น):** mkimage ของ U-Boot 2017.09 ประทับเวลาจริงลงใน property `timestamp` — โดยไม่ทำตาม `SOURCE_DATE_EPOCH` ซึ่งยืนยันแล้วกับอิมเมจ CI ที่ส่งมอบซึ่งมี timestamp เป็นเวลาในช่วงที่ build — และสุ่ม salt ของ RSA-PSS; ส่วน rk_sign_tool (ชั้น loader) เป็นไบนารีสำเร็จรูปที่เราแพตช์ไม่ได้"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "หลังจาก SDK เซ็นแล้ว อิมเมจทั้งสี่ในห่วงโซ่การบูตจะถูกเซ็นใหม่ด้วยเครื่องมือของเราเอง: salt ของ PSS คำนวณจาก digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), `timestamp` ของ FIT ถูกล้างเป็นศูนย์ — ทั้งสองอยู่นอกส่วนที่ถูกเซ็น การตรวจสอบบนอุปกรณ์จึงไม่ได้รับผลกระทบ (RFC 8017 กู้ salt จากบล็อก; ลายเซ็นที่ใช้ salt สุ่มยังตรวจสอบผ่าน)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh เรียกโดย os-build.sh / build-local.sh (เฉพาะ `SEEDSIGNER_FIT_SIGNATURE=1`)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**heap ที่ไม่ได้กำหนดค่าเริ่มต้นใน FIT ที่เซ็น (เฉพาะ build ที่เซ็น):** libfdt ของ mkimage ทำให้หน่วยความจำ heap ของโฮสต์รั่วในสองจุด: padding สำหรับจัดแนวของ FDT (เมื่อขยาย structure block เพื่อต่อท้ายด้วย signature node จะคัดลอกไปยัง `malloc()` ใหม่ — พบไบต์สุ่ม 3 ไบต์หลัง `hashed-nodes` ใน uboot.img) และพื้นที่ memreserve (เศษพอยน์เตอร์ขนาด u64 ที่ offset 0x28 ของทั้ง uboot.img และ boot.img ซึ่งต่างกันทุก build; ไบต์ที่บังเอิญตรงกันระหว่างสอง build ก็แปรผันไป อิมเมจคู่หนึ่งจึงอาจดูไม่มีปัญหาในขณะที่คู่ถัดไปไม่ตรงกัน) ทั้งสองจุดไม่ได้อยู่ในส่วนที่ถูกเซ็นส่วนใดเลย"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()` ล้างไบต์ pad/NOP ทุกไบต์ของ FDT และพื้นที่ memreserve ทั้งหมด (header→structure block) เป็นศูนย์ก่อนเซ็น — ตามข้อกำหนด pad ไม่มีค่าที่นิยามไว้ และไม่มีเส้นทางการบูต FIT ใดอ่าน memreserve; pad ของ node ที่ถูกแฮชเป็นศูนย์อยู่แล้วตั้งแต่สร้าง digest ที่ถูกเซ็นจึงไม่เปลี่ยน และ `canonicalise` ก็ใช้วิธีนี้ด้วยสำหรับการ diff กับ build ที่สร้างใหม่"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**mtime ของ symlink ใน initramfs (เฉพาะ build ที่เซ็น):** ลิงก์แอปเพล็ตของ busybox ใน ramdisk ตัวตรวจสอบ rootfs ถูกสร้างด้วย `ln -s` ตอน build; `touch` เปล่า ๆ จะตามลิงก์ไปยังปลายทาง แต่ละลิงก์จึงคง mtime ตามเวลาจริงไว้ใน cpio header และทำให้ ramdisk ของ boot.img ไม่ตรงกันทุก build"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h` (ทำกับตัวลิงก์เอง) ตรึงทุกรายการ — รวมถึงลิงก์ — เป็น `$SOURCE_DATE_EPOCH` ก่อนที่ `cpio --reproducible` จะแพ็ก"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "ขั้นตอน cpio ใน `embed_rootfs_verifier()` ของ os-build.sh / build-local.sh"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**ลายเซ็นภายในของ flashhead (เฉพาะ build ที่เซ็น):** ส่วนท้ายขนาด 196 KiB ของ download.bin เป็น loader \"flashhead\" ของผู้ผลิตที่อำพรางด้วย RC4 — การเข้ารหัสคือ RC4 ที่ใช้กุญแจ 16 ไบต์ซึ่งกำหนดตายตัวไว้ใน rk_sign_tool และเริ่มต้นใหม่ทุกชิ้นขนาด 512 ไบต์; plaintext ของมันเป็นอิมเมจแบบ idblock ซึ่ง rk_sign_tool เซ็นส่วนหัวภายในด้วย salt สุ่มในแต่ละ build ดังนั้น *ciphertext* 256 ไบต์ (tail+0x600..0x700) จึงต่างกันทุก build"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "หลังจาก SDK เซ็นแล้ว `rkloader.py sign_buf` จะถอดรหัสพื้นที่นั้น (หาตำแหน่งจากรายการ component ที่สองของส่วนหัวชั้นนอก ไม่ได้กำหนดตายตัว), เซ็นส่วนหัวภายในใหม่ด้วย salt ที่คำนวณจาก digest — การตรวจสอบ PSS กู้ salt ใดก็ได้จากบล็อก การตรวจบนอุปกรณ์จึงไม่ได้รับผลกระทบ — แล้วเข้ารหัสกลับและอัปเดตส่วนท้าย LDR; `verify` ตรวจสอบส่วนนี้, `setkey` เปลี่ยนกุญแจในสำเนา modulus ที่ฝังอยู่, `canonicalise` ล้างเป็นศูนย์ เรื่องนี้มีผลต่อ download.bin/update.img ในบันเดิล (แพ็กเกจสำหรับแฟลชผ่าน USB); อิมเมจการ์ด SD ไม่มี download.bin อยู่เลย (`sd_update.txt` ระบุ env/idblock/uboot/boot/userdata/rootfs) ไฟล์ `.img` ที่ส่งมอบจึงไม่ได้รับผลกระทบ"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) ผ่าน deterministic-sign.sh"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "ชุดเครื่องมือ mkfs.ubifs ที่ให้ผลแน่นอน (การตรึงข้อ 8)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "การรั่วสุดท้ายและสังเกตยากที่สุดของ Luckfox: `mkfs.ubifs` แบบเดิมกำหนดหมายเลข inode ตามลำดับที่ `readdir()` ส่งรายการไดเรกทอรีกลับมา ซึ่งขึ้นอยู่กับ*ระบบไฟล์ของโฮสต์* (ext4 เทียบกับ overlayfs เทียบกับ tmpfs) ไม่ใช่เนื้อหาของทรี สอง build ของทรี `/oem` ที่เหมือนกันบนเครื่องต่างกันจึงได้หมายเลข inode ต่างกัน — และตามมาด้วย key ของ INO/DATA/DENT, การวาง node ทางกายภาพ, sqnum และรายการ LPT ที่ต่างกัน — แม้เนื้อหาของทุกไฟล์จะเหมือนกันทุกไบต์ การปรับค่าภายหลัง (การตรึงข้อ 7) แก้ปัญหานี้ไม่ได้ เพราะ*ตัวโครงสร้างการวาง*ต่างกัน จึงต้องทำให้ลำดับการไล่ให้ผลแน่นอนภายใน mkfs.ubifs เอง"
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "การแก้ไข (`opt/luckfox/mkfs-ubifs-determinism/` นำไปใช้โดย `patch-fs-determinism.sh` §6):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "build `mkfs.ubifs` ของ mtd-utils 2.0.1 ใน SDK ใหม่จากซอร์สด้วย `sort-dirents.patch`: `add_directory()` รวบรวม dirent ทั้งหมดก่อนแล้วประมวลผลตามลำดับชื่อที่เรียงด้วย strcmp การไล่ — และทุกอย่างที่ตามมา — จึงขึ้นอยู่กับเนื้อหาของทรีเพียงอย่างเดียว"
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK ให้ mtd-utils มาเป็น tarball ที่ git ติดตามอยู่ ซึ่งการ build เครื่องมือของ SDK เองจะแตกไฟล์*หลังจาก*ขั้นตอนนี้รัน; บน checkout ที่ยังไม่ถูกแตะต้อง สคริปต์จะแตก tarball ลงในไดเรกทอรีชั่วคราวแทน (ไม่มีการแก้ไข checkout เลย)"
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "ส่วนหัว (header) ของ lzo/uuid ถูกเก็บไว้ข้างสคริปต์พร้อมการตรึงด้วย SHA-256 (อิมเมจ build มีเฉพาะไฟล์ `.so` สำหรับรันไทม์ ไม่มี header สำหรับพัฒนา); การลิงก์เป็นแบบ dynamic กับ `liblzo2.so.2` / `libuuid.so.1` / zlib ของอิมเมจเอง เครื่องมือจึงรันในสภาพแวดล้อมเดียวกันทุกประการกับที่สร้างอิมเมจ"
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "ผลลัพธ์อยู่ที่ `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` และบังคับใช้กับ `mkfs_ubi.sh` ผ่านการแทนที่ค่า `MKUBIFS_TOOL=` — มิฉะนั้นการค้นหาตาม PATH จะไปเลือกตัวสำเร็จรูปแบบ static ของ SDK"
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "ที่มา (การตรึงข้อ 10)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "อิมเมจบันทึกว่าตนมาจากไหนไว้ใน `/etc/seedsigner-os-release` URL ของ git origin ต่างกันไปในแต่ละโคลน (เครื่องหมายทับท้าย, ส่วนต่อท้าย `.git`) สคริปต์ build ในเครื่องทั้งสองตัวจึงปรับ REPO เป็นรูปแบบมาตรฐาน `https://github.com/<owner>/<repo>` ทุกประการ และใช้นิพจน์ BRANCH/COMMIT/DATE เดียวกับที่ CI บันทึก — มิฉะนั้นโคลนที่ remote มีเครื่องหมายทับท้ายจะไม่มีวันตรงกับ CI"
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: ใช้ diff อย่า build ใหม่"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "เมื่อสอง build จาก commit เดียวกันไม่ตรงกัน ให้รัน [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`) ซึ่งจะจำกัดวงจาก \"แฮชต่างกัน\" ลงไปถึงไฟล์แต่ละไฟล์ — และสำหรับไบนารี ELF ลงไปถึงสตริงแต่ละตัวที่ฝังอยู่ ใช้เฉพาะ stdlib; รันบน Windows ได้ ดูวิธีอ่านผลลัพธ์ใน [docs/agents.md](agents.md#verifying-reproducibility) โดยเฉพาะเรื่องที่ความแตกต่าง**ส่งผลต่อเนื่องเป็นทอด ๆ**: ไฟล์ชั้นในสุดที่*เนื้อหา*เปลี่ยนคือต้นเหตุ ส่วนทุกอย่างที่ตามมาเป็นเพียง offset ที่เลื่อนไป"
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: เปรียบเทียบ manifest sha256"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "อิมเมจ Luckfox เป็นโครงสร้างแบบ NAND (env/idblock/uboot/boot/userdata/rootfs) ไม่ใช่อิมเมจ SD — ขั้นตอน MBR/FAT/squashfs ของ imgdiff.py จึงใช้ไม่ได้ ให้เปรียบเทียบ artifact ของ CI `seedsigner_luckfox_images_sha256` กับ `sha256sums.txt` ของ build ในเครื่องแทน: artifact ทุกไฟล์และบันเดิลสุดท้ายต้องตรงกันทุกไบต์"
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "วิธี build สองครั้ง (ทุกแพลตฟอร์ม)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "build สองครั้งจาก commit เดียวกันในคอนเทนเนอร์เดียวกัน (หรือ CI + ในเครื่อง)"
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "เปรียบเทียบแฮช; หากต่างกัน ให้ **diff ก่อน build ใหม่** — การ build ใหม่เปลี่ยนทั้งสองฝั่งพร้อมกันและทำลายหลักฐาน"
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "อะไรทำให้พัง (รายการตรวจสอบสำหรับการบำรุงรักษา)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "การเปลี่ยนแปลง"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "สิ่งที่ต้องทำต่อ"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "ขยับ `SDK_COMMIT` (Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` อาจใช้ไม่ได้; เป้าหมายของ sed/awk ใน patch-fs-determinism.sh อาจย้ายไปแล้ว — เป้าหมายที่*เปลี่ยนไป*อาจทำให้ไม่เกิดผลอะไรไปเงียบ ๆ ในขณะที่เป้าหมายที่หายไปจะล้มเหลวอย่างชัดแจ้ง"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "รัน build ใหม่ ยืนยันว่าพิมพ์บรรทัด \"pinned\" ครบทุกบรรทัด แล้ว build สองครั้งและเปรียบเทียบ sha256sums.txt"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "แก้ไข header ที่เก็บไว้ใน repo (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "การตรึงด้วย SHA-256 จะปฏิเสธไฟล์เหล่านั้น (build ล้มเหลว) — ตั้งใจให้เป็นเช่นนั้น; แต่หาก mtd-utils ของ SDK เปลี่ยน include ของตน คุณต้องอัปเดตสำเนา*และ*แฮชไปพร้อมกัน"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "อัปเดตทั้งสองอย่าง แล้ว build สองครั้ง"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "เปลี่ยน `opt/luckfox/Dockerfile`"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "ทำให้แฮชก่อนหน้าทั้งหมดใช้ไม่ได้; และต้องคง `liblzo2-2` กับบรรทัด `COPY mkfs-ubifs-determinism/` ที่ระบุไว้อย่างชัดแจ้ง (`assert_shared_build_files()` จะล้มเหลวทันทีหากไม่มี)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "build อิมเมจใหม่, build สองครั้ง, กำหนดแฮชอ้างอิงใหม่"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "เพิ่มการดาวน์โหลดในสคริปต์ non-dev ใด ๆ"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "การดาวน์โหลดที่ไม่ได้ตรึงทำให้การทำซ้ำได้เสียไปทันที"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "ใช้ `download_and_verify()` (หรือการตรวจ sha256 ที่เทียบเท่า); ตรึงแฮช"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "เพิ่มแพ็กเกจที่ฝังเมทาดาทาของการ build"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "uname/ชื่อโฮสต์/พาธ/timestamp ของโฮสต์รั่วเข้าไปในอิมเมจ (บั๊กประเภทเดียวกับ OpenCV)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "ตัดออกหรือทำให้ build ล้มเหลวอย่างชัดแจ้ง; ทดสอบบนโฮสต์สองเครื่องที่ต่างกัน"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "เปลี่ยน ref ของแอป (`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "เป็นไปตามคาด: อิมเมจฝัง commit ของแอปไว้ — แฮช*ควร*ต่างกัน"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "ไม่ใช่การถดถอย"
 
