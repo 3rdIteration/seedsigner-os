@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:23+0000\n"
+"POT-Creation-Date: 2026-12-28 13:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "Amaç"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "Yeniden üretilebilirliği doğrulama"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "Derleme profilleri"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS, her biri farklı kullanım amaçlarına yönelik çeşitleri olan birden çok donanım platformunu destekler. Bu belge profil adlandırma kurallarını, profil türleri arasındaki farkları ve bunların her derleme düzeyinde nasıl uygulandığını açıklar."
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "Profil adlandırma kuralı"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "Profiller şu kalıbı izler: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "Bileşen"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "Değerler"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "Açıklama"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "Hedef donanım platformu"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "var / yok"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "NFC okuyucu + JavaCard akıllı kart araçlarını içerir"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "Ağ, SSH ve hata ayıklama araçları içeren geliştirme derlemesi"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**Geçerli profiller:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "Profil"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "Donanım"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "Durum"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "Üretim"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "Geliştirme"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4` (ve her birinin `-dev` ekli hâli)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "Yukarıdaki gibi"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "Her ikisi"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "Sürüm imajları için kullanılmaz"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "Dev ve non-dev farkları"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "Geliştirme derlemeleri (`-dev`) ağ, SSH erişimi ve hata ayıklama araçları içerir. Üretim derlemeleri (non-dev) ağdan yalıtılmıştır, asgari düzeydedir ve deterministik, yeniden üretilebilir çıktı imajları oluşturur."
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Buildroot paketleri (defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "Özellik"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "SSH sunucusu (`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "Dahil"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "Çıkarıldı"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "Paket yöneticileri (`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "HTTP istemcileri (`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "WiFi araçları (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "DHCP istemcisi"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "Etkin (`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "Metin düzenleyiciler (`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "CA sertifikaları"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Busybox appletleri"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip` (iproute2 paketi)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc` (DHCP istemcisi)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "Devre dışı (tam `wget` paketi kullanılır)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "Çekirdek yapılandırması"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "Dev ve non-dev derlemeler arasındaki en önemli fark. Non-dev çekirdekler, saldırı yüzeyini ve imaj boyutunu azaltmak için ağ yığınını çıkarır ve ekran çıkışını kısıtlar."
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**Ağ (non-dev'de devre dışı):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "Seçenek"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "IPv4 protokol yığını"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "IPv6 protokol yığını"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "Ağ aygıtı altyapısı"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "Ham paket soketleri"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "PHY aygıt kitaplığı"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "WiFi sürücüleri (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "Etkin (Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "Kablosuz ağ"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "Ethernet denetleyicisi (`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Pi'nin yerleşik ethernet'i"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "USB ağ sürücüleri (~30 seçenek)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "USB ethernet bağdaştırıcıları"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**Ekran/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "La Frite'de devre dışı; Pi'de çekirdeğe yerleşik (aşağıya bakın)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "Framebuffer üzerinde metin konsolu"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "Etkin (Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "Yardımcı görüntü aygıtları"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "`pi0-smartcard` üzerinde devre dışı; diğer Pi smartcard profillerinde etkin"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "Pi'nin HDMI framebuffer sürücüsünün gereksindiği DMA"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "HDMI için DMA arabellek paylaşımı"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite grafik sürücülerini çıkarır. Pi çekirdekleri bunları korur, ancak `CONFIG_DMA_BCM2708` olmadan HDMI framebuffer sürücüsü başlatılamaz; `pi0-smartcard` HDMI'yi bu şekilde kapatır. Tüm non-dev imajlar ayrıca çekirdek konsolunu `ttynull` aygıtına gönderir, böylece ekranda hiçbir çekirdek iletisi görünmez."
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**Diğer çekirdek farkları:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "Neden"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` veya `m`, karta bağlı olarak"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "Çalışma zamanında çekirdek yapılandırmasına erişim (modüller kapalı olduğundan `m` de çekirdeğe yerleşiktir)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Voluntary"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "Full preempt"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "Üretim için deterministik zamanlama"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "Initramfs sıkıştırması"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4 (La Frite'de GZIP)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "Üretimde daha hızlı açılış"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**Not:** `CONFIG_NET=y` ve `CONFIG_UNIX=y`, smartcard profillerinin her iki kipinde de etkin kalır. SeedSigner OS initramfs'i iç işlemler için temel çekirdek ağ altyapısını gerektirir, ancak `INET`, `IPV6` ve `NETDEVICES` devre dışı olduğunda kullanıcı alanının erişebileceği bir ağ yığını veya ağ aygıtı erişimi yoktur."
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**Uygulama yaklaşımları:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Pi profilleri**: Tam `kernel.config` dosyaları. Dev yapılandırmaları, bunun dışında aynı olan temel yapılandırmanın sonuna ağ/ekran seçenekleri ekler."
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**Lafrite profili**: Bir çekirdek parçasıyla birlikte `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) kullanır. Non-dev parçası, mimari varsayılanının etkinleştirdiği ağ ve ekran seçeneklerini açıkça devre dışı bırakır; yalnızca initramfs ile açılış için gereken yerleşik sürücüleri (seri konsol, MMC, SPI, donanım RNG'si, USB ana makinesi ve USB kamera) korur."
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "İmaj oluşturma yöntemi"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "Konu"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "Araç"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "Elle yazılmış deterministik betik"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "Yeniden üretilebilirlik"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "Hayır (ör. rastgele disk kimliği)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "Evet (deterministik çıktı)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "FAT32 dosya sistemi"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "Standart `mkfs.vfat`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant` (rastgele UUID yok, sabit zaman damgası)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "Bölüm etiketi kimliği"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "Rastgele"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "Sabit (`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "Dosya zaman damgaları"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "`SOURCE_DATE_EPOCH` ile sabitlenir (2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "`2023/01/01T12:15:05` değerine normalleştirilir"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "Bootloader özeti"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "Doğrulanmadan indirilir (dev) / `wget -nc` ile önbelleğe alınır"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "SHA-256 ile doğrulanır (`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "Non-dev imajlar, aynı commit'ten yapılan **tüm derlemelerde bayt bayt aynı** olacak şekilde tasarlanmıştır. Bu şunları sağlar:"
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "Son kullanıcıların doğrulayabileceği sürüm imajı sağlama toplamları"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "Tedarik zincirine müdahalenin tespiti"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "Derleme değişikliklerinin diff ile güvenilir A/B testi"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "Platforma göre tüm determinizm mekanizmaları (Luckfox Pico Rockchip SDK sabitlemeleri dahil) ve bunların nasıl doğrulanacağı [reproducibility.md](reproducibility.md) belgesinde açıklanır."
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "Rootfs overlay yapısı"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "Dizin"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "İçerik"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "Yalnızca La Frite: mdev.conf, reader.conf.d (donanım yapılandırması)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "post-build.sh tarafından kopyalanır"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "Yok"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "Yalnızca dev: MicroSD'den kaynak kodu geçersiz kılma başlangıç betiği, ağ ve SSH kurulumu"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "Dev profillerinin `post-build.sh` betiği, paylaşılan `rootfs-overlay-dev/` dizinindeki dosyaları hedef rootfs'e kopyalar. Bu overlay, uygulama kaynağının MicroSD karttaki bir `seedsigner/src/` dizininden geçersiz kılınmasını sağlayan bir başlangıç betiği içerir; yeniden derlemeden yinelemeli geliştirme için kullanışlıdır. Non-dev derlemeler bu yeteneği içermez."
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "Smartcard ve non-smartcard farkları"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "Smartcard profilleri NFC okuma ve JavaCard akıllı kart hazırlama (provisioning) yetenekleri ekler."
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "Non-Smartcard"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**NFC yığını**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "Dahil değil"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID (USB akıllı kart)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Python kriptografisi**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "Asgari (`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**Akıllı kart Python'u**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "Önyükleme bölümünde `diy-tools.squashfs` (Java JDK, Ant, Satochip kaynağı)"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses` (`lafrite-smartcard` üzerinde `pinentry-tty`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**Headless kipi**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "Hayır — SeedSigner LCD arayüzünü kullanır"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "Akıllı kart yığını, cihazın bir NFC veya USB CCID okuyucu üzerinden akıllı kart kullanmasını sağlar; standart PC/SC okuyucular ve GnuPG ile uyumludur. DIY araçları squashfs'i, evde kendi Satochip JavaCard'ınızı hazırlayıp programlamak için gereken her şeyi içerir. Squashfs'in çalışma zamanında özetle nasıl doğrulandığı ve otomatik olarak nasıl bağlandığı ile `/tmp/diy-mount.log` dosyasının nasıl okunacağı için [DIY araçları: doğrulama ve bağlama günlüğü](diy_tools.md) bölümüne bakın."
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "Non-dev derlemeler tam yeniden üretilebilirliği hedefler: aynı commit, derleme makinesinden veya zamandan bağımsız olarak bayt bayt aynı `.img` dosyalarını üretir."
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**Temel mekanizmalar:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "defconfig'de `BR2_REPRODUCIBLE=y` — Buildroot paketlerinden zaman damgalarını çıkarır"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "python bytecode derlemesi için `SOURCE_DATE_EPOCH=1` ve `PYTHONHASHSEED=0`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — FAT32'deki rastgele UUID'leri ve derleme anı zaman damgalarını ortadan kaldırır"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "Tüm profillerde sabit bölüm etiketi kimliği (`ba5eba11`)"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "Önyükleme bölümündeki tüm dosya zaman damgaları `2023/01/01T12:15:05` değerine normalleştirilir"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "Harici indirmeler SHA-256 sağlama toplamlarına göre doğrulanır (bootloader, önceden derlenmiş DIY araçları squashfs'i, 0.8.6 microSD imajları)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "Deterministik olmayan dosyalar post-build aşamasında kaldırılır (cryptography RECORD, ana makine yolları içeren python pyc dosyaları)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**Dev derlemeler yeniden üretilebilir değildir** — derleme anı meta verilerini gömen `genimage` aracını kullanır ve deterministik olmayan derleme çıktıları olabilecek paketler içerir. Dev imajları yalnızca yerel geliştirme ve test için kullanıldığından bu kabul edilebilir."
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "SeedSigner SD kart imajı derleme"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "SeedSigner OS ile SeedSigner uygulama kodunu, SD karta yazılıp SeedSigner'ınızda çalıştırılabilen bir imaj dosyasında birleştirin. <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 Hızlı başlangıç: yeniden üretilebilir SeedSigner derlemesi! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "Bağımlılıkları yükleyin"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker (birini seçin):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "Masaüstü kullanıcıları: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "Veya Linux komut satırı: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "Windows PowerShell kullanıcılarının ayrıca [`git` yüklemesi](https://git-scm.com/download/win) gerekebilir"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "SeedSigner OS deposunu klonlayın"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "Bir terminal penceresinde:"
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "Derlemeyi yapılandırın ve başlatın"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "Ortam değişkenlerini ayarlayın"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "Gerçek CPU'nuz farklı olsa bile aynı sonucu almak için Docker'ı, amd64 üzerinde çalışması amaçlanan bir konteynerde derlemeye zorlayın:"
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "Aşağıdaki [Kart yapılandırmaları](#board-configs) listesinden kart türünüzü seçin."
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "Emin değilseniz çoğu kişi `pi0` belirtmelidir."
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "SeedSigner kodunun hedef sürüm etiketini ayarlayın (bkz. https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "Bu depoda aynı addaki etiketi checkout edin (her sürüm iki depoda da aynı etiket adını kullanır)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "seedsigner-os deposundaki alt modülleri (buildroot) başlatın ve güncelleyin"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "Derlemeyi başlatın!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Windows ön koşulları (PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "Bunlar depo **klonlanmadan önce** ayarlanmalıdır. Zaten klonladıysanız bunları ayarladıktan sonra yeniden klonlayın."
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "Git'in sembolik bağlantı oluşturabilmesi için Windows'ta **Developer Mode** seçeneğini etkinleştirin (Settings → System → For Developers → Developer Mode)."
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "Git'i LF satır sonlarını ve sembolik bağlantıları koruyacak şekilde yapılandırın:"
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "İsteğe bağlı: alt modüller başlatıldıktan sonra GCC özet dosyasının bir sembolik bağlantı olduğunu doğrulayın:"
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "Derleme, CPU'nuza bağlı olarak 25 dakika ile 2,5 saat veya daha uzun sürebilir ve 20-30 GB disk alanı gerektirir."
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "Derleme sonuçları"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "Derleme tamamlandığında şunu görürsünüz:"
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "Yukarıdaki ikinci satır, derlenen imaj dosyasının SHA256 özetini gösterir. Bu özet, seçilen `RELEASE_TAG` + `BOARD_TYPE` birleşimi için [3rdIteration/seedsigner deposunda yayımlanan](https://github.com/3rdIteration/seedsigner/releases) sürüm imajının özetiyle eşleşmelidir. (Dosya adında, etiketteki her `+` karakteri `_` olur ve etiketin ardından bir `_` daha gelir.) Özetler eşleşiyorsa yeniden üretilebilir derlemeyi başarıyla doğrulamışsınız demektir!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Windows (PowerShell) notu:** LF satır sonları ve sembolik bağlantılar etkin olsa bile bazı Windows derlemeleri yayımlanan sürümden farklı bir imaj özeti üretebilir. Yeniden üretilebilir derlemeler için önerilen yol hâlâ WSL2'dir."
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "Özetler eşleşmiyorsa"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "Araştırmak için yeniden derlemeyin; iki imajı doğrudan karşılaştırın:"
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py), önyükleme bölümünde tam olarak hangi dosyanın farklı olduğunu ve La Frite imajlarında kök dosya sistemi içindeki hangi dosyanın (program ikili dosyalarında ise hangi gömülü dizenin) farklı olduğunu bildirir. Yalnızca Python 3 gerektirir (mtools yok, loopback bağlama yok) ve imajlar bayt bayt aynıysa `0` koduyla çıkar. Çıktının nasıl yorumlanacağı için [agents.md](agents.md#verifying-reproducibility) belgesine bakın."
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "Tamamlanan imaj dosyası `images` alt dizininde bulunur."
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "Bu imaj bir SD karta yazılıp SeedSigner'ınızda çalıştırılabilir."
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "Geçici ağ hataları"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "Bir derleme ağa üç yerde erişir: Buildroot'un paket kaynaklarını indirmesi, SeedSigner uygulaması için `git clone` ve `pip`. Başarısız bir derlemenin açık ara en yaygın nedeni, kaynak ağacındaki bir sorun değil, bunlardan birinin o an aksamasıdır. Tipik bir örnek, Buildroot'un yedek yansısının Cloudflare `522` hatası döndürmesidir:"
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` bunları kendisi ele alır; bu yüzden bir derleme genellikle yarıda kalmak yerine bunları atlatır:"
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**İndirmeler HTTP hatalarında yeniden denenir.** Buildroot'un varsayılan `wget -nd -t 3` komutu bir HTTP hata yanıtında yeniden deneme *yapmaz*; `-t` yalnızca bağlantı düzeyindeki hataları kapsar, bu yüzden bir `5xx` yanıtı indirmeyi ilk seferde başarısız kılar. Derleme, `--retry-on-http-error` ve `--waitretry` içeren kendi `BR2_WGET` değerini geçirir."
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**Derlemenin kendisi de yeniden denenir, ancak yalnızca hata geçici görünüyorsa.** Buildroot, paket başına tuttuğu `.stamp_*` dosyalarından devam eder; bu yüzden yeniden deneme başarısız olan paketten başlar. Gerçek bir derleme hatası yeniden *denenmez*; saatlerce yinelenmek yerine hemen başarısız olur."
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**Uygulamanın klonlanması ve pip yüklemeleri yeniden denenir**; her denemeden önce yarım kalmış checkout temizlenir."
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "Ortam değişkenleriyle ayarlanabilir (varsayılanlar gösterilmiştir):"
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "Değişken"
+
+#: docs/building.md
+msgid "Default"
+msgstr "Varsayılan"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "Ağa bağlı her adım için deneme sayısı"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "Denemeler arasındaki saniye"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "Buildroot'un indirme komutu"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "Yeniden denemek yerine hemen başarısız olması için `NETWORK_MAX_ATTEMPTS=1` ayarlayın. Bunlar `docker-compose.yml` tarafından konteynere aktarılır, bu yüzden yerelde ve CI'da aynı şekilde çalışır."
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "Luckfox derlemesi ayrı bir işlem hattıdır (kendi Buildroot'una sahip Rockchip üretici SDK'sı) ve `opt/build.sh` çalıştırmaz; bu yüzden yukarıdaki yeniden denemeleri devralmaz. Bunun yerine aynı indirme güçlendirmesini, her Luckfox derlemesinin SDK'nın Buildroot'una kopyaladığı `opt/luckfox/configs/luckfox_pico_defconfig` içinde taşır:"
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` aynı `--retry-on-http-error` uygulamasını alır."
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` boştur. Önceden `BR2_PRIMARY_SITE` ile aynı sunucuyu gösteriyordu; bu yüzden 5 aday URI'nin 4'ü tek bir yansıya işaret ediyordu. Bu, her kesintide yinelenen iş demekti; artık her URI yeniden denendiği için daha da fazlası olurdu."
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "Not: `BR2_WGET` (derleme sırasında kullanılan, *ana makinenin* indirme komutu), `BR2_PACKAGE_WGET` ile (non-dev'in çıkardığı, *cihazdaki* wget) ilgili değildir."
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "SDK derleme adımları da hata geçici göründüğünde yeniden denenir (`opt/luckfox/retry-network.sh`; aynı iki `NETWORK_*` değişkeni, ancak varsayılanlar `5` deneme ve `120` saniyedir). Luckfox SDK ve uygulama için `git clone` işlemleri henüz yeniden denenmez; bkz. `opt/luckfox/prepare-sdk-checkout.sh` ve `prepare-app-checkout.sh`."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Kart yapılandırmaları"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "Kart"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "İmaj adı"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "Derleme betiği seçeneği"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "Tüm hedefleri derle"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(yukarıdakilerin tümü)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "Dev ve non-dev derlemeler, smartcard ve non-smartcard profiller arasındaki farklar ve platforma göre çekirdek yapılandırma yaklaşımları hakkında ayrıntılar için [build_profiles.md](build_profiles.md) belgesine bakın."
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "Desteklenen kartlarda donanım entropisi"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "Rastgeleliğin SeedSigner uygulamasına nasıl ulaştığı platforma göre değişir ve farklar yalnızca kart yapılandırmalarına bakarak anlaşılmaz. Bu sayfa mevcut durumu, her kartın neden bu şekilde yapılandırıldığını ve çalışan bir cihazda nasıl doğrulanacağını kaydeder."
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "Entropi uygulamaya nasıl ulaşır"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "Uygulama hiçbir zaman bir donanım RNG'sini doğrudan okumaz. Her yol — tohum üretimi, kamera entropisi, PIN salt'ları — `os.urandom()` üzerinden, yani çekirdek CSPRNG'sinden (`getrandom(2)`) geçer. **Bu doğrudur ve değiştirilmemelidir:** anahtar malzemesinin alınacağı doğru yer çekirdek CSPRNG'sidir."
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "Bu sayfanın yanıtladığı soru farklıdır: *donanım RNG'si gerçekten bu çekirdek havuzuna ulaşıyor mu?* Bir CSPRNG, onu besleyen bir donanım kaynağı olsun ya da olmasın istatistiksel olarak kusursuz çıktı üretir; bu yüzden bu, `/dev/urandom` çıktısına bakılarak belirlenemez."
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "Baytları `/dev/hwrng` kaynağından çekirdek havuzuna taşıyan iki mekanizma vardır ve bir kartın bunlardan **en az birine** ihtiyacı vardır:"
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`, çekirdek içi doldurma iş parçacığı.** `drivers/char/hw_random/core.c` bunu yalnızca kayıtlı sürücü sıfırdan farklı bir `quality` bildirdiğinde başlatır. Ardından bit başına `quality/1024` bit oranında entropi kredisi verir. Çoğu sürücü hiç quality ayarlamaz; bu durumda bu iş parçacığı **asla çalışmaz**."
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd`, `rng-tools` paketinden.** `/dev/hwrng` aygıtını okuyan, üzerinde FIPS 140-2 sürekli testlerini çalıştıran ve sonucu `RNDADDENTROPY` aracılığıyla entropi kredisiyle birlikte havuza ekleyen bir kullanıcı alanı daemon'ı. `/etc/init.d/S21rngd` olarak kurulur."
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "Karta göre mevcut durum"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "RNG sürücüsü"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "Sürücü `quality` değeri"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "`khwrngd` çalışıyor mu?"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "Donanım entropisi havuza ulaşıyor"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "evet"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "her ikisi üzerinden"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — smartcard derlemeleri"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "hayır"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "`rngd` üzerinden"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — düz derlemeler"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "evet *(eklendi — aşağıya bakın)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite (yalnızca smartcard)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "ayarlanmamış, bu yüzden hwrng çekirdeğinin varsayılanı olan 1024 geçerlidir (kernel 6.6)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "RV1103/RV1106 üzerindeki TRNG, **TRNG v1'dir, ayrı bir IP bloğudur** (`rng@ff448000`, kendi `HCLK_TRNG_NS` saatiyle) — crypto v1/v2 donanımında kripto bloğunun içinde bulunan RNG *değildir*. Bu nedenle `&crypto` düğümünü etkinleştirmek size `/dev/hwrng` **sağlamaz**; ikisi birbirinden bağımsızdır."
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi`, `&rng` düğümünü `status = \"disabled\"` ile sunar ve bu düğüm yalnızca her Luckfox kart `.dts` dosyasının dahil ettiği upstream `rv1106-evb.dtsi` onu açtığı için etkindir. Bu denetimimiz dışında bir upstream bağımlılığı olduğundan `opt/luckfox/os-build.sh`, ayarı şans eseri devralmak yerine `&rng` düğümünü kendisi `okay` değerine sabitler (`apply_rng_dts_patch` → `enable_dts_node`) ve bu doğrulanamazsa derlemeyi başarısız kılar. Bir SDK yükseltmesi artık entropi kaynağını sessizce kaldıramaz. (`&crypto` düğümüne bilerek dokunulmaz; aşağıdaki donanım kriptosu notuna bakın.)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c`, `quality = 999` ayarlar; bu yüzden `khwrngd` çalışır ve bayt başına yaklaşık 7,8 bit kredi verir. `rng-tools` da kuruludur ve bağımsız olarak test edilen ikinci bir yol sağlar."
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "Not: `BR2_PACKAGE_URANDOM_SCRIPTS=y` seçilidir, ancak Luckfox rootfs'i tmpfs overlay'li salt okunur bir squashfs'tir; bu yüzden kaydedilen tohum değeri gücün kesilip yeniden verilmesinden sonra **korunmaz**. Her açılış soğuk bir havuzla başlar ve TRNG'ye bağlıdır. RTC bulunmamasıyla birleşince bu, TRNG'yi bu platformda olsa iyi olur türünden bir şey değil, taşıyıcı bir öğe yapar."
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng` (Pi 0/02W/2) ve `iproc-rng200` (Pi 4) **`.quality` ayarlamaz** ve hwrng çekirdeğinin `default_quality` değeri 0'dır. Bu nedenle `khwrngd` hiç başlamaz ve kullanıcı alanından `/dev/hwrng` okumak hiçbir kredi vermez. Pi'de donanım entropisini havuza taşıyan *tek* mekanizma `rngd` daemon'ıdır."
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**Smartcard derlemelerinde `BR2_PACKAGE_RNG_TOOLS=y` her zaman vardı**. Düz derlemelerde yoktu; yani `/dev/hwrng` mevcuttu ama hiçbir şey onu okumuyordu ve donanım RNG'si sıfır bit katkı sağlıyordu. `BR2_PACKAGE_RNG_TOOLS=y`, sekiz düz kart defconfig'ine (`pi0`, `pi02w`, `pi2`, `pi4` ve bunların `-dev` çeşitleri) eklendi; böylece her Pi imajı aynı şekilde davranır."
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "İlgili iki not:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` dosyasında `CONFIG_HW_RANDOM` yorum satırı hâline getirilmişti; diğer tüm Pi kartları ise bunu açıkça ayarlıyordu. `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` bu dosyayı `.config` dosyasının tamamı yaptığından ve `CONFIG_MODULES` kapalı olduğundan `olddefconfig`, Kconfig'deki `default m` değerini `y` değerine yükseltti ve sürücü yine de derlendi — doğru, ama tesadüfen. Artık açıkça ayarlanmıştır."
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "Her Pi ve La Frite kartı tamamen RAM'deki bir initramfs'ten çalışır; bu yüzden hiçbir platformda yeniden başlatmalar arasında entropi tohumu taşınmaz. Bunun yerine `rngd`, havuzu açılışta yeniden doldurur."
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "Cihazda doğrulama"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "Bir **dev** imajı kullanın; non-dev UART'ta kabuk yoktur."
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "Bir Pi imajında 4. adım başarısız olursa donanım RNG'si hiçbir katkı sağlamıyor demektir; `rng-tools` eklemesinin önlediği gerileme tam olarak budur."
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**SeedSigner Luckfox Pico Mini NAND derlemesinde tezgâh testiyle doğrulandı (RV1103, dev, 2026-09):** `rng_current` değeri `rockchip` okunuyor, çekirdek içi `[hwrng]` doldurma iş parçacığı **çalışıyor** (pid 41), `/dev/hwrng` her okumada yeni baytlar döndürüyor, açılış günlüğünde `random: crng init done`, \"Seeding 256 bits and crediting\" ve `Starting rngd` görünüyor; yani TRNG yolu hem kthread hem de `rngd` üzerinden tam olarak çalışıyor. Bu dalın amacı olan entropi güvencesi budur ve gerçek donanımda geçerlidir."
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**Donanım *kripto* motoru bilerek ETKİNLEŞTİRİLMEMİŞTİR** (yukarıdaki 5. adım hiçbir şey döndürmez; bilgi amaçlıdır). SeedSigner yazılım kriptosu kullanır ve bu motora asla dokunmaz. Daha önceki bir derleme, şemsiye seçenek `CONFIG_CRYPTO_DEV_ROCKCHIP=y` ayarını zorluyor ve `&crypto` düğümünü sabitliyordu, ancak bu hiçbir zaman çalışan bir sürücü üretmedi: RV1106'da algoritma kodu `CONFIG_CRYPTO_DEV_ROCKCHIP_V3` koşuluna bağlıdır, bu yüzden hiçbir şey derlenmedi — imaj yazılmış bir kartta doğrulandı (`/proc/crypto` içinde `rk` girdisi yok, `/sys/bus/platform/drivers/` içinde kripto sürücüsü yok, `ff440000.crypto` bağlı değil). Derlemenin denetimi yalnızca *defconfig metninde* grep yapıyordu, bu yüzden her durumda \"enabled\" yazdırıyordu. Bu etkisiz etkinleştirme ve `&crypto` DTS sabitlemesi **kaldırıldı**; derleme artık yalnızca gerçekten çalışan TRNG'yi (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`) etkinleştirir. Donanım kriptosunu yeniden eklemek `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` ve gerçek `.config`/`/proc/crypto` üzerinde bir derleme sonrası denetim gerektirirdi."
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "Bilinen sınırlama: uygulamanın RNG sağlık izleyicisi"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "Uygulama deposundaki `HardwareRngMonitorThread` (`src/seedsigner/hardware/rng_monitor.py`), `os.urandom()` çıktısından örnek alır ve üzerinde istatistiksel sağlık denetimleri çalıştırır: Shannon entropisi, takılı kalmış örnek ve kısa döngü tespiti."
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "`os.urandom()` CSPRNG çıktısı olduğundan **donanım RNG'si açılıştan beri ölü olsa bile bu denetimler başarısız olamaz.** İzleyici, bozuk bir `getrandom()` çağrısına karşı yararlı bir korumadır, ancak adına rağmen TRNG hakkında hiçbir şey söylemez. Takılı kalmış veya arızalı bir donanım RNG'sini tespit etmek `/dev/hwrng` aygıtını doğrudan okumayı gerektirir; `rngd` daemon'ının FIPS testleri bunu her kartta zaten yapar."
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "Gelecekte uygulamadan `/dev/hwrng` örneklemeye yönelik her değişiklik yukarıdaki platform farklarını hesaba katmalıdır: Pi'de aygıt düğümü, çekirdek havuzunu hiçbir şeyin beslemediği arıza durumunda bile mevcuttur ve okunabilir; bu yüzden onu yalnızca açabilmek yeterli bir sağlık denetimi değildir."
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "Ayrıca bakın"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot ve RV1106 kripto bloğu"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) ve §2.2.4 (doğrulama)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "Kaynaklar"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "Genel bakış"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "Başvuru"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "Ön koşullar"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "Yer"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "Notlar"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "Notlar:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "Soru"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "Risk"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ Evet"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "Anahtar"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "Boyut"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "Akıllı kartlar"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — merkez sayfa: arka plan, bir sürümü imzalama (dört yöntemin tümü), fuse'u yakma ve kurtarma, gelecekteki çalışmalar, bulgular. İçindeki [§8 Bağlantılar ve kaynaklar](secure-boot.md#8-links-and-resources) bölümü ilgili her belgeyi, aracı ve harici başvuruyu listeler."
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "Gerekenler"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "Nasıl çalışır"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "Sonuç"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "Ne yapar"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "Dağıtılan bir SeedSigner Luckfox imajını doğrulama"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "İki farklı denetimle yanıtlanan, birbirinden bağımsız iki soru. İkisini de yapın."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "Denetim"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**Özgünlük** — bu, güvendiğim anahtarla mı imzalandı?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "yayımlanmış açık anahtarlar"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**Yeniden üretilebilirlik** — yayımlanmış kaynağa karşılık geliyor mu?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + karşılaştırma"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "sabitlenmiş commit'ten yeniden derleme"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "İki denetim de imzalama anahtarını, üretici araçlarını, Rockchip SDK'yı veya bir derleme ağacını gerektirmez. Üç doğrulayıcı da yalnızca Python stdlib kullanır ve cihazın kendisi dahil her yerde çalışır:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader ve idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**Varsayılan derleme, yayımlanmış bir anahtarla imzalanır.** CI varsayılan olarak `signing: on` kullanır ve depoya commit edilmiş *herkese açık* dev key'lerden yararlanır; bu yüzden stok bir çıktı doğrulanır ama **korumalı değildir** — denetimi geçen bir imajı herkes üretebilir. Yalnızca doğrulamanın başarılı olduğuna değil, imajı *hangi* anahtarın imzaladığına bakın (aşağıda)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. Özgünlük"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "NAND ve eMMC paketlerinde rootfs'in yanında `rootfs.img.minisig` / `rootfs.img.size` bulunmaz ve NAND'da imza dosyayı değil, mantıksal UBI birimini kapsar. Bunlar için `luckfox_release.py check` kullanın (aşağıda)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "Çıkış durumu geçerli bir imza için `0`, geçersiz bir imza için `2` olur; bu yüzden bu komutlar bir betikte birleştirilebilir."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "Açık anahtara hiç gerek duymadan, bir imajın *hangi* anahtara bağlı olduğunu görmek için:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "Gömülü modulus'un SHA-256 değerini yazdırır. Bunu beklediğiniz anahtarla karşılaştırın. **Hiçbir koruma sağlamayan** yayımlanmış iki dev key şunlardır:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "FIT/loader RSA modulus'u (`rkloader.py inspect` komutunun yazdırdığı biçimde: 256 baytlık big-endian modulus'un SHA-256 değeri)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "rootfs minisign `dev.pubkey` (dosya özeti)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "rootfs minisign anahtar kimliği"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` bunların tümünü tek seferde yapar: her imza, hangi anahtarların kullanıldığı (dev key'leri işaretleyerek), rootfs'in boot.img'nin taşıdığı anahtara göre doğrulanıp doğrulanmadığı ve MicroSD otomatik flash betiğinin her imajı eksiksiz yazıp yazmayacağı."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "Cihaz da açılışta size bilgi verir: anahtarlardan herhangi biri yayımlanmış bir dev key ise doğrulayıcı ekranı yeşil yerine **sarı** gösterir; fuse'u yakılmamış bir kartta ise turuncu *SECURE BOOT not enabled* gösterir (veya sürüm, fuse'u yakılmamış kartlarda rootfs denetimini zorunlu kılıyorsa turuncu *PASSED … SECURE BOOT not enabled*)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "Her imza gerçekte neyi kapsar"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "Denetimlere olduğundan fazla anlam yüklenmemesi için bilinmesinde yarar vardır:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — imza yalnızca 0x600 baytlık başlığı kapsar. SPL ve açık anahtarı taşıyan SPL DTB'si, bu başlığın içindeki iki sha256 girdisi tarafından *dolaylı olarak* kapsanır (`hdr+0x090` ve `hdr+0x0e8`; başlığa göre `hdr+0x078` / `hdr+0x0d0` konumlarında verilen sektör aralıkları üzerinden). `verify` ikisini de denetler ve denetlemek zorundadır: bu özetler imzalı başlığın *içinde* bulunduğundan, eskimiş bir özet içeren imaj tümüyle geçerli bir imza taşır ama yine de açılışta SPL tarafından reddedilir."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — FIT meta verileri: device tree *yapısının* tamamı ve `hashed-nodes` içinde adı geçen düğümlerin özellikleri. Harici payload'lar (kernel, DTB, ramdisk, resource), kapsam içindeki `sha256` özet düğümleri aracılığıyla bağlanır. Payload'ların kendisini denetlemek için:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — NAND'daki mantıksal UBI biriminin tam olarak ilk `ROOTFS_SIGNED_SIZE` baytı (`boot.img` doğrulayıcısının içindeki bir değer; MicroSD klasöründe `rootfs.img.size`), BLAKE2b-512 ile özetlenir. Bölüm bunun ötesinde dolguyla doldurulur ve dolgu bilerek kapsanmaz."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**Hiçbir imza tarafından kapsanmayanlar:** `userdata.img`, `env.img`. `userdata.img` (ve yanındaki her `.minisig`) derleme tarafından üretilir ama açılışta hiçbir şey onu doğrulamaz. `oem` artık bir bölüm değildir: içeriği imzalı rootfs'e katılmıştır, bu yüzden rootfs imzası onu kapsar."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. Yeniden üretilebilirlik"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "İmzalı bir imaj, yeniden derlemeyle ancak ikisi de aynı anahtarla imzalandıysa bayt bayt eşleşir: güncel derlemeler RSA-PSS salt'ını digest'ten türetir ve FIT `timestamp` değerini sıfırlar. Eski sürümler ve üretici araçlarıyla imzalanmış imajlar ayrıca rastgele bir salt ve gerçek saatten alınan bir `timestamp` taşır. Bunların tümü imzalı bölgenin *dışındadır*, bu yüzden karşılaştırma için sıfırlanabilirler."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` tam olarak bu baytları ve gömülü açık anahtarı sıfırlar:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "Aynısını sabitlenmiş commit'ten yapılan bir yeniden derlemeye uygulayın ve özetleri karşılaştırın. Kanonik biçimin doğrulanmış davranışı:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**Bağımsız imzalama çalıştırmaları arasında kararlı** — farklı salt, farklı zaman damgası, aynı kanonik baytlar. Dört çıktının tümü."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "`download.bin`, `idblock.img` ve `boot.img` için **anahtardan bağımsız**: anahtarı tamamen farklı bir RSA anahtarıyla değiştirilmiş bir imaj aynı kanonik baytlara dönüşür."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**`uboot.img` için anahtardan bağımsız değildir**; bu, yapısı gereğidir — sıkıştırılmamış `fdt` payload'ının içine, U-Boot'un `boot.img` dosyasını doğrulamak için kullandığı açık anahtarı gömer ve bu payload'ın özeti imza kapsamındadır. *Aynı açık anahtarla* (yayımlanmış olduğundan bunu herkes yapabilir) yeniden derleyin, eşleşir."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "Rootfs için imajı doğrudan karşılaştırın; anahtara bağlı hiçbir bayt taşımaz (NAND'da `rootfs.img.size` yoktur: `sha256sum rootfs.img` çıktısını karşılaştırın):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "Yeniden derlemek için, imajın içindeki `/etc/seedsigner-os-release` dosyasında kayıtlı `seedsigner-os` commit'ini ve uygulama ref'ini kullanarak [reproducibility.md](../reproducibility.md) belgesini izleyin. `SEEDSIGNER_FIT_SIGNATURE=1` ile derleyin — imzalı bir sürümü *imzasız* bir yeniden derlemeyle karşılaştırmak işe yaramaz, çünkü imzalı derlemeler çekirdek komut satırını DTB'ye gömer (bkz. `apply_signed_nand_bootargs`)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "Sınırlar"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "Bu, çalışan bir cihazı değil, dosyaları doğrular. Bir kartın fuse'unun gerçekten yakılıp yakılmadığını veya hangi anahtarla yakıldığını söyleyemez; Linux OTP özetini geri okuyamaz (işe yarayan yollar için [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) bölümüne bakın)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img`, diğer imajların yeniden paketlenmiş hâlidir; paketi değil, bileşenleri doğrulayın."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "Bu doğrulayıcılar, bu deponun ürettiği her imzalı çıktıya karşı ve uygun olan yerlerde RFC 8032 / üretici ikili dosyalarına karşı sınanmıştır. Bir sürümün çıkışına onay koşulu olarak **henüz** kullanılmamışlardır."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — doğrulanan imza biçimleri."
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "Yeniden üretilebilir derlemeler"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "SeedSigner OS non-dev (üretim) imajları **deterministiktir ve yeniden üretilebilir**: aynı depo commit'ini aynı derleme konteynerinde derlemek, her makinede bayt bayt aynı çıktıları üretir. Bu sayfa, bu güvencenin neleri kapsadığını, her donanım platformunun bunu nasıl sağladığını ve bir gerileme olduğunda nasıl doğrulanacağını açıklar."
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "Dev profilleri (`*-dev`) açıkça yeniden üretilebilir *değildir*; derleme anı meta verilerini gömen `genimage` aracını kullanırlar. Bu yüzden bu sayfadaki hiçbir şey onlar için geçerli değildir."
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "Güvence neleri kapsar (ve kapsamaz)"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**Kapsananlar:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "Aynı depo commit'i + aynı Docker imajı → makineler ve ana işletim sistemleri arasında bayt bayt aynı imajlar ve paketler (WSL2/Ubuntu/macOS/Linux ana makineleri, CI runner'ları)."
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "Her harici varlık URL ile indirilir ve kullanılmadan önce sabit kodlanmış bir SHA-256 sağlama toplamına göre doğrulanır."
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**Kapsanmayanlar (beklenen farklar, hata değil):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "Farklı depo commit'leri veya farklı uygulama ref'leri (`--seedsigner-ref` / `seedsigner_branch`) — imaj, uygulamanın commit'ini gömer."
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Değişmiş bir Dockerfile/derleme konteyneri — yeniden üretilebilirlik yalnızca tek bir imaj sürümü içinde ileri sürülür; her Dockerfile değişikliğinden sonra çift derlemeyle yeniden doğrulayın."
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "Ortak ilkeler"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**Zamanı sabitleyin.** `SOURCE_DATE_EPOCH` (varsayılan `0`) tüm derleme için dışa aktarılır ve zaman damgası kaydeden her araç tarafından kullanılır; çekirdek derlemeleri ayrıca `KBUILD_BUILD_TIMESTAMP=@$EPOCH` alır."
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**İmajlarda ana makine durumu bulunmaz.** Hiçbir zaman damgası, rastgele veri, ana makine adı, uname, derleme yolu, `$USER`, CPU sayısı veya yerel ayar bir imaja sızamaz. Üçüncü taraf bir araç derleme meta verisi gömüyorsa bunu yamayla çıkarın veya derlemenin açık bir hatayla başarısız olmasını sağlayın (La Frite altındaki OpenCV örneğine bakın)."
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**Her indirmenin özetini sabitleyin** (`download_and_verify()` / `sha256sum -c`). Upstream bir özeti değiştirirse sabiti güncelleyin; doğrulamayı asla atlamayın."
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**Araçların deterministik olmadığı yerlerde tek iş parçacıklı sıkıştırma.** Eski squashfs-tools'ta paralel xz ve parça paketleme, başlatılmamış belleği sıkıştırılmış akışa sızdırır; `-processors 1 -no-fragments` kullanımını zorunlu kılın."
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**Açıkça başarısız olun, asla sessizce hiçbir şey yapmadan geçmeyin.** Her sed/awk yamasını, beklenen işaretin yerine ulaştığını denetleyen bir grep kontrolü izler; ulaşmadıysa derleme başarısız olur."
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Raspberry Pi profilleri (pi0 / pi02w / pi2 / pi4 smartcard)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "`opt/buildroot` alt modülü üzerinden Buildroot; non-dev imajlar her profilin `post-image-seedsigner.sh` betiğinde elle birleştirilir:"
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "Mekanizma"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "Ayrıntı"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Buildroot yeniden üretilebilirliği"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "her non-dev defconfig'de `BR2_REPRODUCIBLE=y`; `opt/build.sh` tarafından dışa aktarılan `SOURCE_DATE_EPOCH=0`"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Python bytecode"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "post-build aşamasında `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0` ile derlenir; birkaç stdlib `.pyc` dosyası ve `cryptography` paketinin dist-info `RECORD` dosyası, derleme yollarını/zamanlarını deterministik olmayan biçimde gömdükleri için silinir"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "Disk düzeni"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "sabit label-id `ba5eba11` ile `dd` + `sfdisk`; `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` ile FAT32 (rastgele birim kimliği yok, zaman damgası yok)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "her önyükleme dosyası, `mcopy` öncesinde `touch` ile sabit `disk_timestamp=\"2023/01/01T12:15:05\"` değerine getirilir; mcopy'nin dizin özyinelemesi deterministik olmadığından dizinler sıralı kabuk glob'larıyla kopyalanır"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "Harici varlıklar"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "önceden derlenmiş `diy-tools` squashfs'i (özeti `opt/rootfs-overlay/etc/diy-tools.sha256` içinde sabitlenmiştir) ve önceden derlenmiş dört 0.8.6 microSD imajı SHA-256 ile sabitlenir ve `download_and_verify()` ile indirilir; rpi-firmware Buildroot tarafından indirilir"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "Çıktı meta verileri"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "son imaj ve varsa hata ayıklama rootfs tarball'ı sabit bir mtime (`2025-07-01`) alır; tarball `tar --sort=name --owner=root:0 --group=root:0 --mtime=…` kullanır"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "Pi profilleriyle aynı Buildroot temeli, platforma özgü iki notla:"
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**Rootfs bir initramfs'tir** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, çekirdek `Image` dosyasına bağlanan cpio-gzip). Ayrı bir rootfs dosya sistemi yoktur; [`tools/imgdiff.py`](../tools/imgdiff.py) aracının yeniden derleme veya hata ayıklama tarball'ı olmadan her rootfs dosyasına ulaşabilmesinin nedeni de budur."
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**OpenCV ana makine uname sızıntısı (2026-08-22'de düzeltildi).** OpenCV, `libopencv_core.so` içine bir derleme bilgisi bloğu (`Host: Linux <uname -r> x86_64`) derler ve Docker ana makine çekirdeğini yalıtmaz; bu yüzden bir WSL2 dizüstü bilgisayarı ile bir Azure runner'ı farklı imajlar üretti. [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) içindeki düzeltme bu satırı çıkarır ve upstream OpenCV satırı taşırsa sessizce gerilemek yerine **derlemeyi açık bir hatayla başarısız kılar**. Derleme meta verisi gömen bir paket eklerken aynı türden sızıntıları denetleyin: ana makine uname'i, ana makine adı, derleme yolu, zaman damgası, `$USER`, CPU sayısı, yerel ayar."
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico (Mini, Pro Max, Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "Rockchip SDK, ana makine durumunu Buildroot'un asla yapmadığı şekillerde sızdırır; bu yüzden sabitlemeler, üç derleme yolunun da (CI (`build-luckfox.yml`), yerel Docker (`os-build.sh`) ve eski `build-local.sh`) aynı biçimde çalıştırdığı ortak `opt/luckfox/*.sh` betiklerinde bulunur. **Betiği değiştirin, asla yalnızca bir çağıranı değil.**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**Ön koşul:** CI ve yerel derleme aynı Docker imajını (`opt/luckfox/Dockerfile`) kullanmalıdır. Yeniden üretilebilirlik yalnızca aynı depo commit'inden *ve* aynı imajdan yapılan derlemeler için ileri sürülür; bir Dockerfile değişikliği, çift derlemeyle yeniden doğrulanana kadar önceki özetleri geçersiz kılar."
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**Sızıntı değil, bilinçli bir tercih:** `/etc/seedsigner-build-time`, imaja gömülen gerçek bir tarihtir; RV1106'da RTC bulunmadığından açılış saatinin ayarlandığı varsayılan değerdir. Derlemenin gerçek saatinden asla değil, **sabitlenmiş uygulama commit'inin** committer tarihinden gelir (`git log -1 --format=%ct`, `opt/build.sh` betiğinin Pi için kullandığı ifadenin aynısı); bu yüzden aynı OS commit'i ve aynı `--seedsigner-ref` yine aynı baytı üretir. Asla `SOURCE_DATE_EPOCH` değerine geçirilmemelidir; onun değeri `0` olduğundan saati 1970'i gösteren ve üretilen her GPG anahtarına sahte bir oluşturma tarihi basan bir cihaz ortaya çıkar. `opt/luckfox/install-build-time.sh`, yıl için 2020 alt sınırını dayatır; böylece bu düzenleme bunun yerine derlemeyi başarısız kılar."
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "Sabitlemeler"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "Sızıntı"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "Sabitleme"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "`date`/`time(NULL)` çağıran her araçta ana makine zamanı"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "tüm derleme için dışa aktarılan `SOURCE_DATE_EPOCH=0` (varsayılan) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "`os-build.sh` env bloğu"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: SDK imaj araçları, uboot.img/boot.img içindeki FIT `/memreserve/` alanına başlatılmamış ana makine belleği yazar"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "her SDK aşaması `setarch $(uname -m) -R` altında çalışır (ASLR kapalı → sızan işaretçiler sabit; girdileri sıfırlamak imajın anlamını değiştirirdi, bu yüzden sızıntı bunun yerine *sabit* hâle getirilir)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "os-build.sh içindeki `sdk_build()`"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "sdkinfo \"Build Time\" = derleme tarihi"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "SDK'nın project/build.sh dosyası üzerindeki sed, bunu `$EPOCH` değerine sabitler"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest, configure sırasında `user @ host on $(date)` gömer"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "kardeş sed (SDK, önceden üretilmiş bu `configure` dosyasına zaten bir armv7a düzeltmesi için sed uygular) zaman damgasını sabitler; ana makine adı daha önceki `--hostname seedsigner-build` ile sabitlenmiştir"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize, her UBI silme sayacı başlığına rastgele bir `image_seq` gömer (+ CRC'si)"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "mkfs_ubi.sh'nin echo ile yazdığı fakeroot çağrısına `-Q $EPOCH` eklenir"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git kaynak mtime'larını + superblock `mkfs_time` değerini kaydeder; çok iş parçacıklı xz ve parça paketleme deterministik değildir (başlatılmamış kuyruk baytları xz akışına ulaşır)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "wrapper, paketlemeden önce tüm kaynak mtime'larını `$EPOCH` değerine normalleştirir, sonrasında superblock zamanının üzerine yazar; `-processors 1 -no-fragments` hem mkfs_squashfs.sh'de hem de mkfs_ubi.sh'nin gömülü çağrısında zorunlu kılınır (önce zaman bayrakları yoklanır; gelecekteki bir squashfs ≥4.4 `-all-time/-mkfs-time` alır)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs, superblock düğümüne rastgele bir UUID ve her inode düğümüne stat() kaynaklı atime/ctime/mtime gömer (ctime, touch ile değiştirilemez)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` her birimi düğüm düğüm dolaşır (magic+len+type+CRC doğrulanır), uuid'yi sıfırlar, zamanları `$EPOCH` değerine ayarlar, dokunulan her düğüm için mtd_crc32'yi yeniden hesaplar; mkfs_ubi.sh içinde mkfs.ubifs'in hemen ardına eklenir"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs, inode'ları `readdir()` sırasına göre numaralandırır** — ana makinenin dosya sistemine bağlıdır (ext4, overlayfs veya tmpfs); bu yüzden özdeş ağaçlar farklı inode numaraları alır → farklı anahtarlar, düğüm düzeni, sqnum'lar ve LPT girdileri"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "SDK'nın mtd-utils 2.0.1 mkfs.ubifs aracının `sort-dirents.patch` ile deterministik biçimde yeniden derlenmesi (`add_directory()` dirent'leri toplar ve ada göre qsort ile sıralar); `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` yoluna derlenir ve `MKUBIFS_TOOL=` geçersiz kılmasıyla mkfs_ubi.sh üzerinde zorunlu kılınır (PATH araması SDK'nın önceden derlenmiş statik kopyasını seçerdi)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "LDR/RKFW saat damgaları: önceden derlenmiş boot_merger/rkImageMaker, download.bin/update.img başlıklarına yerel saati + trailer sağlama toplamını basar (CRC-32 polinomu `0x04C10DB7` / MD5 hex)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg`, releaseTime'ı `$EPOCH` değerine sabitler ve trailer'ı yeniden hesaplar, magic denetimine bağlıdır; ÖNCE download.bin'i normalleştirin, mk-update-pack.sh'yi yeniden çalıştırın (update.img, download.bin'in birebir kopyasını gömer), ardından update.img'yi sabitleyin"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "`build.sh firmware` sonrasında os-build.sh / build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "Köken: git origin URL'si klondan klona değişir (sondaki eğik çizgi, `.git`) ve `/etc/seedsigner-os-release` içine sızar"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO tam olarak `https://github.com/<owner>/<repo>` biçimine getirilir; BRANCH/COMMIT/DATE ifadeleri CI'ın kaydettikleriyle eşleşir"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "Paket tarball'ları: girdi sırası, mtime'lar, uid/gid, gzip başlığı zaman damgası"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, çıktı `$EPOCH` değerine touch edilir"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` sürümü sabitlenmemişti ve `pyftsubset` aracının GPOS çıktısı sürümler arasında kararlı değildir (4.63.0 ile 4.64.0 karşılaştırması: JP +532, KR +538, SC +550 bayt; glyf/cmap/GSUB/hmtx bayt bayt aynı) — değişen `head` checkSumAdjustment değeri ardından rootfs.img, update.img ve SD imajlarına yayılır"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "`fonttools==4.64.0` her iki çağrı yerinde de sabitlenir; venv'in `pyftsubset` aracı mutlak yolla çağrılır ve önce `fontTools.version` değeri sabitlemeye göre doğrulanır, böylece `PATH` üzerindeki bir ana makine kopyası asla sessizce başka bir sürümle alt küme oluşturamaz"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**Yeniden kullanılan uygulama checkout'u son derlemenin çıktısını taşıyordu.** Yerel derlemeler `seedsigner` dizinini kalıcı `seedsigner-repos` Docker biriminde tutar; prepare-app-checkout.sh, HEAD istenen ref ile eşleştiğinde onu yeniden kullanıyordu. Bu, doğru *commit*'i kanıtlar ancak çalışma ağacı hakkında hiçbir şey söylemez. Derleme bu ağacı değiştirir (.mo dosyalarını derler, çeviriler alt modülündeki yazı tiplerini küçültür) ve zaten alt kümelenmiş bir yazı tipini yeniden alt kümelemek bir **sabit noktadır** (pyftsubset, budanmış bir GPOS'u yeniden genişletemez). Bu yüzden onları ilk küçülten fonttools sürümü hangisiyse sonraki her yerel derlemede donup kalıyordu. CI bunu hiç görmez: her iş yeni bir klon oluşturur"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "artık her yeniden kullanım yolu, ağacı derlemeye teslim etmeden önce `restore_pristine()` çalıştırır (`reset --hard` + `clean -fdx`, önce alt modüller — üst projenin clean işlemi, `.git` içeren dizinleri bilerek atlar)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**FIT imza düğümü (yalnızca imzalı derlemeler):** U-Boot 2017.09'un mkimage aracı `timestamp` özelliğine gerçek saati basar — `SOURCE_DATE_EPOCH` değerine UYMAZ; bu, zaman damgaları derleme aralığındaki saatler olan yayımlanmış CI imajlarında doğrulanmıştır — ve RSA-PSS salt'ını rastgele seçer; rk_sign_tool (loader katmanı) yamalayamadığımız, önceden derlenmiş bir ikili dosyadır"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "SDK imzaladıktan sonra dört önyükleme zinciri imajının tümü kendi araçlarımızla yeniden imzalanır: PSS salt'ı digest'ten türetilir (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` sıfırlanır — ikisi de imzalı bölgenin dışındadır, bu yüzden cihazdaki doğrulama etkilenmez (RFC 8017 salt'ı bloktan geri elde eder; rastgele salt'lı imzalar yine doğrulanır)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh, os-build.sh / build-local.sh tarafından çağrılır (yalnızca `SEEDSIGNER_FIT_SIGNATURE=1`)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**İmzalı FIT'lerde başlatılmamış heap (yalnızca imzalı derlemeler):** mkimage'ın libfdt'si, ana makinenin heap belleğini iki yere sızdırır: FDT hizalama dolgusu (imza düğümünü eklemek için yapı bloğunu büyütürken yeni bir `malloc()` alanına kopyalar — uboot.img içinde `hashed-nodes` sonrasında 3 rastgele bayt gözlemlendi) ve memreserve bölgesi (hem uboot.img hem de boot.img içinde 0x28 ofsetinde bir u64 işaretçi kalıntısı, her derlemede farklı; iki derleme arasında hangi baytların rastlantısal olarak çakıştığı değişir, bu yüzden bir imaj çifti temiz görünürken sonraki eşleşmeyebilir). İkisi de herhangi bir imzalı bölgenin içinde değildir"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()`, imzalamadan önce her FDT dolgu/NOP baytını VE memreserve bölgesinin tamamını (başlık→yapı bloğu) sıfırlar — belirtime göre dolgular tanımsızdır ve hiçbir FIT önyükleme yolu memreserve'i okumaz; hashed-node dolguları oluşturulurken zaten sıfırdır, bu yüzden imzalanan digest değişmez. Yeniden derleme diff'leri için `canonicalise` tarafından da uygulanır"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**Initramfs sembolik bağlantı mtime'ları (yalnızca imzalı derlemeler):** rootfs-verifier ramdisk'inin busybox applet bağlantıları derleme sırasında `ln -s` ile oluşturulur; yalın bir `touch` bağlantıları izleyip hedeflerine işlem yapar, bu yüzden her bağlantı cpio başlığında gerçek saat mtime'ını koruyordu ve her derlemede boot.img ramdisk'inin eşleşmesini bozuyordu"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h` (bağlantının kendisi üzerinde işlem yapar), `cpio --reproducible` paketlemeden önce bağlantılar dahil her girdiyi `$SOURCE_DATE_EPOCH` değerine sabitler"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio adımı"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**Flashhead iç imzası (yalnızca imzalı derlemeler):** download.bin'in 196 KiB'lik kuyruğu, RC4 ile gizlenmiş bir üretici \"flashhead\" loader'ıdır — şifre, rk_sign_tool içinde sabit kodlanmış 16 baytlık anahtarlı RC4'tür ve her 512 baytlık parçada yeniden başlatılır; düz metni, iç head'ini rk_sign_tool'un her derlemede rastgele bir salt ile imzaladığı idblock tarzı bir imajdır, bu yüzden 256 baytlık *şifreli metin* (tail+0x600..0x700) her derlemede farklıydı"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "SDK imzaladıktan sonra `rkloader.py sign_buf` bölgenin şifresini çözer (bölge sabit kodlanmamıştır, dış başlığın ikinci bileşen girdisinden türetilir), iç head'i digest'ten türetilen salt ile yeniden imzalar — PSS doğrulaması her salt'ı bloktan geri elde eder, bu yüzden cihazdaki denetim etkilenmez — yeniden şifreler ve LDR trailer'ını yeniler; `verify` onu denetler, `setkey` gömülü modulus kopyasının anahtarını değiştirir, `canonicalise` onu sıfırlar. Bu, paketteki download.bin/update.img dosyalarını (USB flash paketleri) etkiler; SD kart imajı asla download.bin içermez (`sd_update.txt` env/idblock/uboot/boot/userdata/rootfs listeler), bu yüzden yayımlanan `.img` etkilenmemiştir"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "deterministic-sign.sh üzerinden opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`)"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "Deterministik mkfs.ubifs araç zinciri (sabitleme 8)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "Son ve en ince Luckfox sızıntısı: stok `mkfs.ubifs`, inode numaralarını `readdir()` çağrısının dizin girdilerini döndürdüğü sırayla atar; bu sıra ağacın içeriğine değil, *ana makinenin dosya sistemine* (ext4, overlayfs veya tmpfs) bağlıdır. Bu nedenle özdeş bir `/oem` ağacının farklı makinelerdeki iki derlemesi, her dosyanın içeriği bayt bayt aynı olmasına rağmen farklı inode numaraları — ve bununla birlikte farklı INO/DATA/DENT anahtarları, fiziksel düğüm düzeni, sqnum'lar ve LPT girdileri — alıyordu. Sonradan yapılan bir normalleştirme (sabitleme 7) bunu düzeltemez, çünkü *düzenin kendisi* farklıdır; dolaşma sırası mkfs.ubifs'in içinde deterministik hâle getirilmelidir."
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "Düzeltme (`opt/luckfox/mkfs-ubifs-determinism/`, `patch-fs-determinism.sh` §6 tarafından uygulanır):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "SDK'nın mtd-utils 2.0.1 `mkfs.ubifs` aracını `sort-dirents.patch` ile kaynaktan yeniden derleyin: `add_directory()` önce tüm dirent'leri toplar ve strcmp ile sıralanmış ad sırasına göre işler; böylece dolaşma ve onun ardından gelen her şey yalnızca ağacın içeriğinin saf bir fonksiyonu olur."
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK, mtd-utils'i git ile izlenen bir tarball olarak sunar ve SDK'nın kendi araç derlemesi bunu bu adım çalıştıktan *sonra* açar; el değmemiş bir checkout'ta betik, tarball'ı bunun yerine geçici bir dizine açar (checkout asla değiştirilmez)."
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "lzo/uuid başlık dosyaları SHA-256 sabitlemeleriyle betiğin yanında tutulur (derleme imajı yalnızca çalışma zamanı `.so` dosyalarını taşır, geliştirme başlıklarını değil); bağlama, imajın kendi `liblzo2.so.2` / `libuuid.so.1` / zlib kitaplıklarına dinamik olarak yapılır, böylece araç tam olarak imajları üreten ortamda çalışır."
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "Sonuç `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` konumuna yerleşir ve `MKUBIFS_TOOL=` geçersiz kılmasıyla `mkfs_ubi.sh` üzerinde zorunlu kılınır; aksi hâlde PATH tabanlı arama SDK'nın önceden derlenmiş statik kopyasını seçerdi."
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "Köken (sabitleme 10)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "İmaj, nereden geldiğini `/etc/seedsigner-os-release` içinde kaydeder. Git origin URL'si klondan klona değişir (sondaki eğik çizgi, `.git` soneki); bu yüzden her iki yerel derleme betiği de REPO'yu tam olarak `https://github.com/<owner>/<repo>` biçimine getirir ve CI'ın kaydettiği BRANCH/COMMIT/DATE ifadelerinin aynısını kullanır; aksi hâlde remote'u eğik çizgiyle biten bir klon CI ile asla eşleşmezdi."
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: yeniden derlemeyin, diff alın"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "Aynı commit'in iki derlemesi uyuşmadığında [`tools/imgdiff.py`](../tools/imgdiff.py) çalıştırın (`python3 tools/imgdiff.py local.img ci.img`). Araç, \"özetler farklı\" sonucunu tek tek dosyalara, ELF ikili dosyalarında ise tek tek gömülü dizelere kadar daraltır. Yalnızca stdlib kullanır; Windows'ta çalışır. Çıktısının nasıl okunacağı için [docs/agents.md](agents.md#verifying-reproducibility) belgesine bakın; özellikle farkların **art arda yayıldığını** unutmayın: *içeriği* değişen en içteki dosya kök nedendir, ardından gelen her şey yalnızca kaymış ofsetlerdir."
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: sha256 manifestlerini karşılaştırın"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "Luckfox imajları SD imajları değil, NAND düzenleridir (env/idblock/uboot/boot/userdata/rootfs); imgdiff.py'nin MBR/FAT/squashfs aşamaları bunlara uygulanmaz. Bunun yerine CI çıktısı `seedsigner_luckfox_images_sha256` dosyasını yerel bir derlemenin `sha256sums.txt` dosyasıyla karşılaştırın: her çıktı ve son paket bayt bayt eşleşmelidir."
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "Çift derleme tarifi (her platform)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "Aynı commit'ten, aynı konteynerde iki kez derleyin (veya CI + yerel)."
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "Özetleri karşılaştırın; farklılarsa **yeniden derlemeden önce diff alın** — yeniden derleme iki tarafı birden değiştirir ve kanıtı yok eder."
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "Bunu ne bozar (bakım kontrol listesi)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "Değişiklik"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "Yapılması zorunlu takip"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "`SDK_COMMIT` sürümünü yükseltme (Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` uygulanamayabilir; patch-fs-determinism.sh içindeki sed/awk hedefleri yer değiştirmiş olabilir — *değişmiş* bir hedef sessizce hiçbir şey yapmayabilir, eksik olan ise açıkça başarısız olur"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "Derlemeyi yeniden çalıştırın, her \"pinned\" satırının yazdırıldığını doğrulayın, ardından çift derleme yapın ve sha256sums.txt dosyalarını karşılaştırın"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "Birlikte sunulan başlık dosyalarını düzenleme (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "SHA-256 sabitlemeleri bunları reddeder (derleme başarısız olur) — amaçlanan budur; ancak SDK'nın mtd-utils'i include'larını değiştirirse kopyayı *ve* özeti birlikte güncellemelisiniz"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "İkisini de güncelleyin, çift derleme yapın"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "`opt/luckfox/Dockerfile` dosyasını değiştirme"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "Önceki tüm özetleri geçersiz kılar; ayrıca `liblzo2-2` ve açık `COPY mkfs-ubifs-determinism/` satırı korunmalıdır (eksikse `assert_shared_build_files()` hemen başarısız olur)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "İmajı yeniden derleyin, çift derleme yapın, referans özetleri yenileyin"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "Herhangi bir non-dev betiğine indirme ekleme"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "Sabitlenmemiş indirmeler yeniden üretilebilirliği hemen bozar"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "`download_and_verify()` (veya eşdeğer bir sha256 denetimi) kullanın; özeti sabitleyin"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "Derleme meta verisi gömen bir paket ekleme"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "Ana makine uname'i/adı/yolu/zaman damgası imaja sızar (OpenCV türü hata)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "Bunu çıkarın veya derlemenin açık bir hatayla başarısız olmasını sağlayın; iki farklı ana makinede test edin"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "Uygulama ref'ini değiştirme (`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "Beklenen durum: imaj uygulama commit'ini gömer — özetler farklı *olmalıdır*"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "Gerileme değildir"
 

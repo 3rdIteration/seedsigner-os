@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:23+0000\n"
+"POT-Creation-Date: 2026-12-28 13:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: vi\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "Mục đích"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "Xác minh khả năng tái lập"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "Hồ sơ build"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS hỗ trợ nhiều nền tảng phần cứng, mỗi nền tảng có các biến thể cho những mục đích sử dụng khác nhau. Tài liệu này giải thích quy ước đặt tên hồ sơ, khác biệt giữa các loại hồ sơ và cách chúng được hiện thực ở từng cấp build."
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "Quy ước đặt tên hồ sơ"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "Các hồ sơ theo mẫu này: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "Thành phần"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "Giá trị"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "Mô tả"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "Nền tảng phần cứng đích"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "có / không có"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "Gồm đầu đọc NFC + bộ công cụ thẻ thông minh JavaCard"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "Bản build phát triển có mạng, SSH, công cụ gỡ lỗi"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**Các hồ sơ hiện tại:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "Profile"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "Phần cứng"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "Trạng thái"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "Sản xuất"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "Phát triển"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4` (và mỗi hồ sơ kèm `-dev`)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "Như trên"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "Cả hai"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "Không dùng cho ảnh phát hành"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "Khác biệt giữa dev và non-dev"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "Các bản build phát triển (`-dev`) có mạng, truy cập SSH và công cụ gỡ lỗi. Các bản build sản xuất (non-dev) được cách ly mạng, tối giản và tạo ra các ảnh tất định, tái lập được."
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Các gói Buildroot (defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "Tính năng"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "Máy chủ SSH (`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "Có"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "Đã loại bỏ"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "Trình quản lý gói (`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "Trình khách HTTP (`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "Công cụ WiFi (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "Trình khách DHCP"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "Bật (`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "Trình soạn thảo văn bản (`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "Chứng chỉ CA"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Các applet Busybox"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip` (bộ iproute2)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc` (trình khách DHCP)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "Tắt (dùng gói `wget` đầy đủ)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "Cấu hình kernel"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "Khác biệt đáng kể nhất giữa bản build dev và non-dev. Kernel non-dev loại bỏ ngăn xếp mạng và hạn chế đầu ra màn hình để giảm bề mặt tấn công và kích thước ảnh."
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**Mạng (tắt ở non-dev):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "Tùy chọn"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "Ngăn xếp giao thức IPv4"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "Ngăn xếp giao thức IPv6"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "Khung thiết bị mạng"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "Socket gói thô"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "Thư viện thiết bị PHY"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "Trình điều khiển WiFi (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "Bật (Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "Mạng không dây"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "Bộ điều khiển Ethernet (`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Ethernet tích hợp trên Pi"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "Trình điều khiển mạng USB (~30 tùy chọn)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "Bộ chuyển đổi USB ethernet"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**Màn hình/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "Tắt trên La Frite; tích hợp sẵn trong kernel trên Pi (xem bên dưới)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "Console văn bản trên framebuffer"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "Bật (Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "Thiết bị hiển thị phụ"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "Tắt trên `pi0-smartcard`; bật trên các hồ sơ smartcard Pi khác"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "DMA mà trình điều khiển framebuffer HDMI của Pi cần"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "Chia sẻ bộ đệm DMA cho HDMI"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite loại bỏ các trình điều khiển đồ họa. Kernel của Pi giữ chúng lại, nhưng không có `CONFIG_DMA_BCM2708` thì trình điều khiển framebuffer HDMI không thể khởi động, và đó là cách `pi0-smartcard` tắt HDMI. Mọi ảnh non-dev cũng gửi console của kernel đến `ttynull`, nên không có thông báo kernel nào xuất hiện trên màn hình."
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**Các khác biệt khác về kernel:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "Lý do"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` hoặc `m`, tùy bo mạch"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "Truy cập cấu hình kernel khi đang chạy (`m` cũng được tích hợp sẵn, vì module bị tắt)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Voluntary"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "Full preempt"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "Lập lịch tất định cho môi trường sản xuất"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "Nén initramfs"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4 (GZIP trên La Frite)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "Thời gian khởi động nhanh hơn ở bản sản xuất"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**Lưu ý:** `CONFIG_NET=y` và `CONFIG_UNIX=y` vẫn được bật ở cả hai chế độ của các hồ sơ smartcard. Initramfs của SeedSigner OS cần hạ tầng mạng cơ bản của kernel cho các hoạt động nội bộ, nhưng khi `INET`, `IPV6` và `NETDEVICES` bị tắt thì user-space không có ngăn xếp mạng hay quyền truy cập thiết bị mạng nào."
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**Các cách hiện thực:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Hồ sơ Pi**: Các tệp `kernel.config` đầy đủ. Cấu hình dev thêm các tùy chọn mạng/màn hình ở cuối một cấu hình nền giống hệt ở mọi phần còn lại."
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**Hồ sơ Lafrite**: Dùng `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (defconfig upstream của arm64) cùng một mảnh cấu hình kernel. Mảnh cấu hình non-dev tắt tường minh các tùy chọn mạng và màn hình mà mặc định của kiến trúc bật, đồng thời chỉ giữ lại các trình điều khiển tích hợp cần cho việc boot initramfs (console nối tiếp, MMC, SPI, RNG phần cứng, USB host và camera USB)."
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "Phương pháp tạo ảnh"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "Khía cạnh"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "Công cụ"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "Script tất định thủ công"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "Khả năng tái lập"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "Không (ví dụ ID đĩa ngẫu nhiên)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "Có (đầu ra tất định)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "Hệ thống tệp FAT32"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "`mkfs.vfat` tiêu chuẩn"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant` (không có UUID ngẫu nhiên, dấu thời gian cố định)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "ID nhãn phân vùng"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "Cố định (`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "Dấu thời gian của tệp"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "Được ghim qua `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "Chuẩn hóa thành `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "Mã băm bootloader"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "Tải xuống không xác minh (dev) / lưu đệm qua `wget -nc`"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "Xác minh bằng SHA-256 (`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "Các ảnh non-dev được thiết kế để **giống hệt nhau từng byte giữa các lần build** từ cùng một commit. Điều này cho phép:"
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "Checksum của ảnh phát hành mà người dùng cuối có thể xác minh"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "Phát hiện việc can thiệp vào chuỗi cung ứng"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "Kiểm thử A/B đáng tin cậy các thay đổi build bằng diff"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "Toàn bộ cơ chế tất định theo từng nền tảng (gồm cả các điểm ghim SDK Rockchip của Luckfox Pico) và cách xác minh chúng được mô tả trong [reproducibility.md](reproducibility.md)."
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "Cấu trúc overlay của rootfs"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "Thư mục"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "Nội dung"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "Chỉ La Frite: mdev.conf, reader.conf.d (cấu hình phần cứng)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "Được post-build.sh sao chép"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "Không có"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "Chỉ dev: script khởi động ghi đè mã nguồn từ MicroSD, thiết lập mạng và SSH"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "`post-build.sh` của các hồ sơ dev sao chép tệp từ thư mục dùng chung `rootfs-overlay-dev/` vào rootfs đích. Overlay này chứa một script khởi động cho phép ghi đè mã nguồn ứng dụng từ thư mục `seedsigner/src/` trên thẻ MicroSD — hữu ích cho việc phát triển lặp mà không cần build lại. Các bản build non-dev không có khả năng này."
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "Khác biệt giữa smartcard và non-smartcard"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "Các hồ sơ smartcard bổ sung khả năng đọc NFC và chuẩn bị (provisioning) thẻ thông minh JavaCard."
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "Non-Smartcard"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**Ngăn xếp NFC**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "Không có"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID (thẻ thông minh USB)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Mật mã Python**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "Tối thiểu (`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**Python cho thẻ thông minh**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "`diy-tools.squashfs` (Java JDK, Ant, mã nguồn Satochip) trên phân vùng boot"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses` (`pinentry-tty` trên `lafrite-smartcard`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**Chế độ headless**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "Không — dùng giao diện LCD của SeedSigner"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "Ngăn xếp thẻ thông minh cho phép thiết bị dùng thẻ thông minh qua đầu đọc NFC hoặc USB CCID, tương thích với các đầu đọc PC/SC tiêu chuẩn và GnuPG. Squashfs công cụ DIY chứa mọi thứ cần thiết để tự tay tạo và lập trình một JavaCard Satochip tại nhà. Xem [Công cụ DIY: nhật ký xác minh và mount](diy_tools.md) để biết squashfs được xác minh bằng mã băm và tự động mount khi chạy như thế nào, cùng cách đọc `/tmp/diy-mount.log`."
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "Các bản build non-dev hướng tới khả năng tái lập hoàn toàn: cùng một commit tạo ra các tệp `.img` giống hệt nhau từng byte, bất kể máy build hay thời điểm."
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**Các cơ chế chính:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "`BR2_REPRODUCIBLE=y` trong defconfig — loại bỏ dấu thời gian khỏi các gói Buildroot"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "`SOURCE_DATE_EPOCH=1` và `PYTHONHASHSEED=0` cho việc biên dịch bytecode python"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — loại bỏ UUID ngẫu nhiên và dấu thời gian lúc build khỏi FAT32"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "ID nhãn phân vùng cố định (`ba5eba11`) trên mọi hồ sơ"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "Mọi dấu thời gian của tệp trên phân vùng boot được chuẩn hóa thành `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "Các tệp tải từ bên ngoài được xác minh theo checksum SHA-256 (bootloader, squashfs công cụ DIY dựng sẵn, các ảnh microSD 0.8.6)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "Các tệp không tất định được xóa ở bước post-build (RECORD của cryptography, các tệp pyc python chứa đường dẫn của máy chủ build)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**Các bản build dev không tái lập được** — chúng dùng `genimage`, công cụ nhúng siêu dữ liệu thời điểm build, và gồm các gói có thể có thành phần build không tất định. Điều này chấp nhận được vì ảnh dev chỉ được dùng cho phát triển và thử nghiệm cục bộ."
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "Build ảnh thẻ SD cho SeedSigner"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "Kết hợp SeedSigner OS với mã ứng dụng SeedSigner thành một tệp ảnh có thể ghi vào thẻ SD và chạy trên SeedSigner của bạn. <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 Bắt đầu nhanh: build SeedSigner tái lập được! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "Cài đặt các phần phụ thuộc"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker (chọn một):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "Người dùng máy tính để bàn: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "Hoặc dòng lệnh Linux: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "Người dùng Windows PowerShell có thể cũng cần [cài đặt `git`](https://git-scm.com/download/win)"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "Clone kho SeedSigner OS"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "Trong cửa sổ terminal:"
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "Cấu hình và bắt đầu build"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "Đặt các biến môi trường"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "Buộc Docker build trong một container dành cho amd64 để có kết quả giống hệt, ngay cả khi CPU thực tế của bạn khác:"
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "Chọn loại bo mạch của bạn từ danh sách [Cấu hình bo mạch](#board-configs) bên dưới."
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "Nếu bạn không chắc, đa số mọi người nên chỉ định `pi0`."
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "Đặt tag phát hành của mã SeedSigner mà bạn muốn build (xem: https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "Checkout tag cùng tên trong kho này (mỗi bản phát hành dùng cùng một tên tag ở cả hai kho)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "Khởi tạo và cập nhật các submodule (buildroot) từ kho seedsigner-os"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "Bắt đầu build!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Điều kiện tiên quyết trên Windows (PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "Các thiết lập này phải được đặt **trước khi clone** kho. Nếu bạn đã clone rồi, hãy clone lại sau khi đặt chúng."
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "Bật **Developer Mode** trong Windows (Settings → System → For Developers → Developer Mode) để Git có thể tạo symlink."
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "Cấu hình Git để giữ nguyên ký tự kết thúc dòng LF và symlink:"
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "Tùy chọn: xác minh rằng tệp mã băm GCC là một symlink sau khi các submodule được khởi tạo:"
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "Việc build có thể mất từ 25 phút đến 2,5 giờ hoặc hơn tùy vào CPU của bạn và cần 20-30 GB dung lượng đĩa."
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "Kết quả build"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "Khi build xong, bạn sẽ thấy:"
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "Dòng thứ hai ở trên hiển thị mã băm SHA256 của tệp ảnh vừa được build. Mã băm này phải khớp với mã băm của ảnh phát hành [được công bố trên kho 3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner/releases) cho tổ hợp `RELEASE_TAG` + `BOARD_TYPE` đã chọn. (Trong tên tệp, mỗi `+` trong tag trở thành `_`, và có thêm một `_` theo sau tag.) Nếu các mã băm khớp nhau, bạn đã xác nhận thành công bản build tái lập được!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Lưu ý cho Windows (PowerShell):** Ngay cả khi đã bật kết thúc dòng LF và symlink, một số bản build trên Windows vẫn có thể cho ra mã băm ảnh khác với bản phát hành đã công bố. WSL2 vẫn là cách được khuyến nghị cho các bản build tái lập được."
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "Nếu các mã băm không khớp"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "Đừng build lại để điều tra — hãy so sánh trực tiếp hai ảnh:"
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py) báo cáo chính xác tệp nào trên phân vùng boot khác nhau và, với ảnh La Frite, tệp nào bên trong hệ thống tệp gốc (và với các tệp nhị phân chương trình thì chuỗi nhúng nào khác nhau). Công cụ chỉ cần Python 3 (không cần mtools, không cần mount loopback) và thoát với mã `0` khi các ảnh giống hệt nhau từng byte. Xem [agents.md](agents.md#verifying-reproducibility) để biết cách diễn giải kết quả."
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "Tệp ảnh hoàn chỉnh sẽ nằm trong thư mục con `images`."
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "Ảnh đó có thể được ghi vào thẻ SD và chạy trên SeedSigner của bạn."
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "Lỗi mạng tạm thời"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "Một lần build truy cập mạng ở ba chỗ — Buildroot tải mã nguồn các gói, `git clone` của ứng dụng SeedSigner, và `pip` — và nguyên nhân phổ biến nhất vượt trội khiến build thất bại là một trong số đó gặp trục trặc nhất thời, chứ không phải cây mã nguồn có gì sai. Một ví dụ điển hình là mirror dự phòng của Buildroot trả về lỗi `522` của Cloudflare:"
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` tự xử lý các lỗi này, nên một lần build thường vượt qua được chúng thay vì dừng hẳn:"
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**Việc tải xuống được thử lại khi có lỗi HTTP.** `wget -nd -t 3` mặc định của Buildroot *không* thử lại khi nhận phản hồi lỗi HTTP — `-t` chỉ áp dụng cho lỗi ở mức kết nối, nên một `5xx` sẽ làm việc tải thất bại ngay ở phản hồi đầu tiên. Bản build truyền `BR2_WGET` riêng của nó với `--retry-on-http-error` và `--waitretry`."
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**Bản thân việc build cũng được thử lại, nhưng chỉ khi lỗi có vẻ là tạm thời.** Buildroot tiếp tục từ các tệp `.stamp_*` của từng gói, nên lần thử lại bắt đầu từ gói đã thất bại. Lỗi biên dịch thực sự *không* được thử lại — nó thất bại ngay lập tức thay vì lặp lại hàng giờ."
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**Việc clone ứng dụng và cài đặt pip được thử lại**, với bản checkout dở dang được xóa trước mỗi lần thử."
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "Có thể điều chỉnh qua môi trường (giá trị mặc định như dưới đây):"
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "Biến"
+
+#: docs/building.md
+msgid "Default"
+msgstr "Mặc định"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "Số lần thử cho mỗi bước phụ thuộc vào mạng"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "Số giây giữa các lần thử"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "Lệnh tải xuống của Buildroot"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "Để thất bại ngay thay vì thử lại, đặt `NETWORK_MAX_ATTEMPTS=1`. Các biến này được `docker-compose.yml` chuyển tiếp vào container, nên chúng hoạt động giống nhau ở máy cục bộ và trong CI."
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "Build Luckfox là một pipeline riêng (SDK của nhà cung cấp Rockchip, với Buildroot riêng) và không chạy `opt/build.sh`, nên không thừa hưởng cơ chế thử lại ở trên. Thay vào đó, nó có cùng biện pháp gia cố việc tải xuống trong `opt/luckfox/configs/luckfox_pico_defconfig`, tệp mà mọi bản build Luckfox đều sao chép vào Buildroot của SDK:"
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` được xử lý `--retry-on-http-error` giống như vậy."
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` để trống. Trước đây nó trỏ đến cùng máy chủ với `BR2_PRIMARY_SITE`, nên 4 trong 5 URI ứng viên chỉ về một mirror — công việc trùng lặp mỗi khi có sự cố, và giờ còn nhiều hơn vì mỗi URI đều được thử lại."
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "Lưu ý `BR2_WGET` (lệnh tải xuống của *máy chủ build*, dùng trong khi build) không liên quan đến `BR2_PACKAGE_WGET` (wget *trên thiết bị*, bị loại bỏ ở bản non-dev)."
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "Các bước build SDK cũng được thử lại khi lỗi có vẻ là tạm thời (`opt/luckfox/retry-network.sh`; cùng hai biến `NETWORK_*`, nhưng mặc định là `5` lần thử và `120` giây). Các lệnh `git clone` cho SDK Luckfox và ứng dụng hiện chưa được thử lại — xem `opt/luckfox/prepare-sdk-checkout.sh` và `prepare-app-checkout.sh`."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Cấu hình bo mạch"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "Bo mạch"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "Tên ảnh"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "Tùy chọn của script build"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "Build tất cả các đích"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(tất cả các mục trên)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "Để biết chi tiết về khác biệt giữa bản build dev và non-dev, hồ sơ smartcard và non-smartcard, cùng cách cấu hình kernel theo từng nền tảng, xem [build_profiles.md](build_profiles.md)."
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "Entropy phần cứng trên các bo mạch được hỗ trợ"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "Cách tính ngẫu nhiên đến được ứng dụng SeedSigner khác nhau theo từng nền tảng, và các khác biệt không lộ rõ nếu chỉ nhìn cấu hình bo mạch. Trang này ghi lại trạng thái hiện tại, lý do từng bo mạch được cấu hình như vậy và cách xác minh trên một thiết bị đang chạy."
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "Entropy đến ứng dụng như thế nào"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "Ứng dụng không bao giờ đọc trực tiếp một RNG phần cứng. Mọi đường — tạo seed, entropy từ camera, salt cho PIN — đều đi qua `os.urandom()`, tức CSPRNG của kernel (`getrandom(2)`). **Điều này là đúng và không nên thay đổi:** CSPRNG của kernel là nơi đúng đắn để lấy vật liệu khóa."
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "Câu hỏi mà trang này trả lời lại khác: *RNG phần cứng có thực sự đến được pool đó của kernel không?* Một CSPRNG tạo ra đầu ra hoàn hảo về mặt thống kê dù có nguồn phần cứng nào nạp cho nó hay không, nên không thể xác định điều này bằng cách nhìn vào `/dev/urandom`."
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "Có hai cơ chế chuyển byte từ `/dev/hwrng` vào pool của kernel, và một bo mạch cần **ít nhất một** trong hai:"
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`, luồng nạp bên trong kernel.** `drivers/char/hw_random/core.c` chỉ khởi động nó khi trình điều khiển đã đăng ký báo cáo `quality` khác 0. Khi đó nó ghi nhận entropy ở mức `quality/1024` bit trên mỗi bit. Phần lớn trình điều khiển hoàn toàn không đặt quality, trong trường hợp đó luồng này **không bao giờ chạy**."
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd`, từ gói `rng-tools`.** Một daemon ở userspace đọc `/dev/hwrng`, chạy các phép thử liên tục FIPS 140-2 trên đó, và đưa kết quả vào kèm ghi nhận entropy qua `RNDADDENTROPY`. Được cài đặt tại `/etc/init.d/S21rngd`."
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "Trạng thái hiện tại theo từng bo mạch"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "Trình điều khiển RNG"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "`quality` của trình điều khiển"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "`khwrngd` có chạy không?"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "Entropy phần cứng đến được pool"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "có"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "qua cả hai"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — bản build smartcard"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "không"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "qua `rngd`"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — bản build thường"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "có *(đã thêm — xem bên dưới)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite (chỉ smartcard)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "không đặt, nên áp dụng mặc định của lõi là 1024 (kernel 6.6)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "TRNG trên RV1103/RV1106 là **TRNG v1, một khối IP riêng** (`rng@ff448000`, có clock `HCLK_TRNG_NS` riêng) — *không phải* RNG nằm bên trong khối mật mã trên phần cứng crypto v1/v2. Do đó việc bật `&crypto` **không** cho bạn `/dev/hwrng`; hai thứ này độc lập với nhau."
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi` đi kèm `&rng` với `status = \"disabled\"`, và nó chỉ được bật vì `rv1106-evb.dtsi` của upstream — được mọi tệp `.dts` của bo mạch Luckfox kéo vào — bật nó lên. Vì đó là một phụ thuộc upstream không kiểm soát được, `opt/luckfox/os-build.sh` tự ghim `&rng` thành `okay` (`apply_rng_dts_patch` → `enable_dts_node`) và khiến build thất bại nếu không xác minh được, thay vì thừa hưởng thiết lập đó nhờ may mắn. Việc nâng phiên bản SDK không còn có thể âm thầm loại bỏ nguồn entropy. (Node `&crypto` được cố ý để nguyên — xem ghi chú về mật mã phần cứng bên dưới.)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c` đặt `quality = 999`, nên `khwrngd` chạy và ghi nhận khoảng 7,8 bit trên mỗi byte. `rng-tools` cũng được cài đặt, tạo ra một đường thứ hai được kiểm thử độc lập."
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "Lưu ý: `BR2_PACKAGE_URANDOM_SCRIPTS=y` được chọn, nhưng rootfs của Luckfox là squashfs chỉ đọc với các overlay tmpfs, nên seed đã lưu **không** tồn tại qua một lần tắt bật nguồn. Mỗi lần khởi động đều bắt đầu từ một pool nguội và phụ thuộc vào TRNG. Kết hợp với việc không có RTC, điều này khiến TRNG trở thành thành phần trụ cột trên nền tảng này chứ không phải thứ có thì tốt."
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng` (Pi 0/02W/2) và `iproc-rng200` (Pi 4) **không đặt `.quality`**, và `default_quality` của lõi hwrng là 0. Do đó `khwrngd` không bao giờ khởi động, và việc đọc `/dev/hwrng` từ userspace không ghi nhận gì cả. Trên Pi, `rngd` là cơ chế *duy nhất* đưa entropy phần cứng vào pool."
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**Các bản build smartcard từ trước đến nay luôn có `BR2_PACKAGE_RNG_TOOLS=y`**. Các bản build thường thì không, nghĩa là `/dev/hwrng` tồn tại nhưng không có gì từng đọc nó và RNG phần cứng đóng góp 0 bit. `BR2_PACKAGE_RNG_TOOLS=y` đã được thêm vào tám defconfig của bo mạch thường (`pi0`, `pi02w`, `pi2`, `pi4` và các biến thể `-dev` của chúng) để mọi ảnh Pi hoạt động giống nhau."
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "Hai ghi chú liên quan:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` để `CONFIG_HW_RANDOM` ở dạng chú thích, trong khi mọi bo mạch Pi khác đều đặt nó tường minh. Vì `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` khiến tệp đó trở thành toàn bộ `.config` và `CONFIG_MODULES` bị tắt, `olddefconfig` đã nâng `default m` của Kconfig thành `y` và trình điều khiển vẫn được build — đúng, nhưng là do tình cờ. Giờ nó được đặt tường minh."
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "Mọi bo mạch Pi và La Frite chạy hoàn toàn từ một initramfs trong RAM, nên không có seed entropy nào được mang qua các lần khởi động lại trên bất kỳ nền tảng nào. Thay vào đó, `rngd` nạp lại pool khi khởi động."
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "Xác minh trên thiết bị"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "Dùng ảnh **dev** — UART của bản non-dev không có shell."
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "Nếu bước 4 thất bại trên một ảnh Pi, RNG phần cứng không đóng góp gì cả — đó chính là lỗi hồi quy mà việc bổ sung `rng-tools` ngăn chặn."
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**Đã xác nhận trên bàn thử với bản build NAND của SeedSigner Luckfox Pico Mini (RV1103, dev, 2026-09):** `rng_current` đọc ra `rockchip`, luồng nạp `[hwrng]` bên trong kernel **đang chạy** (pid 41), `/dev/hwrng` trả về byte mới ở mỗi lần đọc, nhật ký khởi động hiển thị `random: crng init done`, \"Seeding 256 bits and crediting\" và `Starting rngd` — vậy đường TRNG hoạt động đầy đủ, qua cả kthread lẫn `rngd`. Đây là bảo đảm entropy mà branch này hướng tới, và nó đúng trên phần cứng thật."
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**Bộ máy *mật mã* phần cứng được cố ý KHÔNG bật** (bước 5 ở trên không trả về gì — chỉ mang tính thông tin). SeedSigner dùng mật mã phần mềm và không bao giờ chạm đến bộ máy này. Một bản build trước đây đã ép bật tùy chọn bao trùm `CONFIG_CRYPTO_DEV_ROCKCHIP=y` và ghim `&crypto`, nhưng điều đó chưa bao giờ tạo ra một trình điều khiển hoạt động được: trên RV1106, mã thuật toán phụ thuộc vào `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, nên không có gì được biên dịch — đã xác nhận trên một bo mạch đã flash (`/proc/crypto` không có mục `rk` nào, `/sys/bus/platform/drivers/` không có trình điều khiển mật mã, `ff440000.crypto` chưa được gắn). Bước kiểm tra của build chỉ grep *văn bản defconfig*, nên nó in ra \"enabled\" bất kể thực tế. Việc bật vô tác dụng đó và điểm ghim DTS `&crypto` đã được **gỡ bỏ** — build giờ chỉ bật TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), thứ thực sự hoạt động. Việc thêm lại mật mã phần cứng sẽ cần `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` và một bước kiểm tra sau build đối chiếu với `.config`/`/proc/crypto` thực tế."
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "Hạn chế đã biết: bộ theo dõi tình trạng RNG của ứng dụng"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "`HardwareRngMonitorThread` trong kho ứng dụng (`src/seedsigner/hardware/rng_monitor.py`) lấy mẫu `os.urandom()` và chạy các phép kiểm tra tình trạng bằng thống kê trên đó — entropy Shannon, phát hiện mẫu bị kẹt và phát hiện chu kỳ ngắn."
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "Vì `os.urandom()` là đầu ra CSPRNG, **các phép kiểm tra đó không thể thất bại ngay cả khi RNG phần cứng đã chết từ lúc khởi động.** Bộ theo dõi là lớp bảo vệ hữu ích trước một `getrandom()` bị hỏng, nhưng bất chấp tên gọi, nó không cho biết gì về TRNG. Việc phát hiện một RNG phần cứng bị kẹt hoặc hỏng đòi hỏi phải đọc trực tiếp `/dev/hwrng`, và đó là điều mà các phép thử FIPS của `rngd` đã làm trên mọi bo mạch."
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "Bất kỳ thay đổi nào trong tương lai để lấy mẫu `/dev/hwrng` từ ứng dụng đều phải tính đến các khác biệt nền tảng ở trên: trên Pi, node thiết bị tồn tại và đọc được ngay cả trong tình huống lỗi mà không có gì nạp cho pool của kernel, nên chỉ mở được nó không phải là một phép kiểm tra tình trạng đầy đủ."
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "Xem thêm"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot và khối mật mã của RV1106"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) và §2.2.4 (xác minh)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "Tham khảo"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "Tổng quan"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "Tham khảo"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "Yêu cầu trước"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "Vị trí"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "Lưu ý:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "Câu hỏi"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "Rủi ro"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ Có"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "Khóa"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "Dung lượng"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "Thẻ thông minh"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — trang trung tâm: bối cảnh, ký một bản phát hành (cả bốn phương pháp), đốt fuse và khôi phục, công việc tương lai, các phát hiện. [§8 Liên kết và tài nguyên](secure-boot.md#8-links-and-resources) của trang này liệt kê mọi tài liệu, công cụ và tham khảo bên ngoài liên quan."
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "Cần có"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "Cách hoạt động"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "Kết quả"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "Công dụng"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "Xác minh ảnh SeedSigner Luckfox được phân phối"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "Hai câu hỏi độc lập, được trả lời bằng hai phép kiểm tra khác nhau. Hãy làm cả hai."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "Phép kiểm tra"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**Tính xác thực** — ảnh này có được ký bằng khóa mà tôi tin cậy không?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "các khóa công khai đã công bố"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**Khả năng tái lập** — ảnh này có tương ứng với mã nguồn đã công bố không?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + so sánh"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "một bản build lại từ commit đã ghim"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "Cả hai phép kiểm tra đều không cần khóa ký, công cụ của nhà cung cấp, SDK Rockchip hay cây build. Cả ba trình xác minh đều chỉ dùng stdlib Python thuần và chạy được ở bất cứ đâu, kể cả trên chính thiết bị:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader và idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**Bản build mặc định được ký bằng một khóa đã công bố.** CI mặc định là `signing: on` và dùng các dev key *công khai* đã được commit, nên một thành phẩm nguyên bản sẽ qua được xác minh nhưng **không được bảo vệ** — bất kỳ ai cũng có thể tạo ra một ảnh vượt qua kiểm tra. Hãy kiểm tra khóa *nào* đã ký nó (bên dưới), chứ không chỉ việc xác minh đã thành công."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. Tính xác thực"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "Các gói NAND và eMMC không có `rootfs.img.minisig` / `rootfs.img.size` bên cạnh rootfs, và trên NAND chữ ký bao phủ volume UBI logic, không phải tệp. Với các gói đó, hãy dùng `luckfox_release.py check` (bên dưới)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "Mã thoát là `0` với chữ ký hợp lệ và `2` với chữ ký không hợp lệ, nên các lệnh này có thể kết hợp trong một script."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "Để xem một ảnh được gắn với khóa *nào* mà hoàn toàn không cần khóa công khai:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "Lệnh in ra SHA-256 của modulus được nhúng. Hãy so sánh nó với khóa mà bạn mong đợi. Hai dev key đã công bố — **không mang lại sự bảo vệ nào** — là:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "Modulus RSA của FIT/loader (như `rkloader.py inspect` in ra: SHA-256 của modulus big-endian 256 byte)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "`dev.pubkey` minisign của rootfs (mã băm của tệp)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "ID khóa minisign của rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` thực hiện tất cả trong một lần: mọi chữ ký, những khóa nào đã được dùng (đánh dấu các dev key), rootfs có được xác minh theo khóa mà boot.img mang theo hay không, và script tự động flash từ MicroSD có ghi đầy đủ từng ảnh hay không."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "Thiết bị cũng cho bạn biết khi khởi động: màn hình trình xác minh hiển thị màu **vàng** thay vì xanh lục khi một trong hai khóa là dev key đã công bố, và dòng *SECURE BOOT not enabled* màu cam trên bo mạch chưa đốt fuse (hoặc, nếu bản phát hành bắt buộc kiểm tra rootfs trên các bo mạch chưa đốt fuse, dòng *PASSED … SECURE BOOT not enabled* màu cam)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "Mỗi chữ ký thực sự bao phủ những gì"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "Nên biết để không diễn giải quá mức kết quả kiểm tra:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — chữ ký chỉ bao phủ header 0x600 byte. SPL và DTB của SPL mang khóa công khai được bao phủ *một cách bắc cầu*, bởi hai mục sha256 bên trong header đó (`hdr+0x090` và `hdr+0x0e8`, trên các dải sector cho tại `hdr+0x078` / `hdr+0x0d0`, tính tương đối so với header). `verify` kiểm tra cả hai, và buộc phải như vậy: vì các mã băm đó nằm *bên trong* header được ký, một ảnh có mã băm cũ không còn khớp vẫn mang chữ ký hoàn toàn hợp lệ mà vẫn bị SPL từ chối khi khởi động."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — siêu dữ liệu FIT: toàn bộ *cấu trúc* device tree, cộng với các thuộc tính của những node được nêu trong `hashed-nodes`. Các payload bên ngoài (kernel, DTB, ramdisk, resource) được ràng buộc qua các node mã băm `sha256` của chúng, vốn được bao phủ. Để kiểm tra chính các payload:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — đúng `ROOTFS_SIGNED_SIZE` byte đầu tiên (một giá trị bên trong trình xác minh của `boot.img`; `rootfs.img.size` trong thư mục MicroSD), của volume UBI logic trên NAND, được băm bằng BLAKE2b-512. Phân vùng được đệm thêm sau điểm đó, và phần đệm được cố ý không bao phủ."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**Không được chữ ký nào bao phủ:** `userdata.img`, `env.img`. `userdata.img` (và mọi `.minisig` bên cạnh nó) được quá trình build tạo ra nhưng không có gì xác minh nó khi khởi động. `oem` không còn là một phân vùng: nội dung của nó được gộp vào rootfs đã ký, nên chữ ký rootfs bao phủ nó."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. Khả năng tái lập"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "Một ảnh đã ký chỉ khớp từng byte với bản build lại nếu cả hai được ký bằng cùng một khóa: các bản build hiện tại dẫn xuất salt RSA-PSS từ digest và đặt `timestamp` của FIT về 0. Các bản phát hành cũ hơn, và các ảnh được ký bằng công cụ của nhà cung cấp, còn mang salt ngẫu nhiên và `timestamp` theo đồng hồ thực. Tất cả những thứ này đều nằm *ngoài* vùng được ký, nên có thể đặt chúng về 0 để so sánh."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` đặt về 0 đúng các byte đó, cộng với khóa công khai được nhúng:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "Hãy làm như vậy với một bản build lại từ commit đã ghim và so sánh các mã băm. Hành vi đã được xác minh của dạng chuẩn tắc:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**Ổn định giữa các lần ký độc lập** — salt khác nhau, dấu thời gian khác nhau, byte chuẩn tắc giống hệt nhau. Cả bốn thành phẩm."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "**Không phụ thuộc vào khóa** với `download.bin`, `idblock.img` và `boot.img`: một ảnh được thay sang một khóa RSA hoàn toàn khác khi chuẩn hóa vẫn cho ra cùng các byte."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**Có phụ thuộc vào khóa với `uboot.img`**, do chính cấu trúc của nó — ảnh này nhúng khóa công khai mà U-Boot dùng để xác minh `boot.img`, bên trong payload `fdt` không nén, và mã băm của payload đó được chữ ký bao phủ. Hãy build lại với *cùng khóa công khai* (đã được công bố, nên ai cũng làm được) thì kết quả sẽ khớp."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "Với rootfs, hãy so sánh trực tiếp ảnh — nó không mang byte nào phụ thuộc vào khóa (trên NAND không có `rootfs.img.size`: hãy so sánh `sha256sum rootfs.img`):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "Để build lại, hãy làm theo [reproducibility.md](../reproducibility.md), dùng commit `seedsigner-os` và ref ứng dụng được ghi trong `/etc/seedsigner-os-release` bên trong ảnh. Build với `SEEDSIGNER_FIT_SIGNATURE=1` — so sánh một bản phát hành đã ký với một bản build lại *không ký* sẽ không được, vì các bản build có ký ghi cố định dòng lệnh kernel vào DTB (xem `apply_signed_nand_bootargs`)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "Giới hạn"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "Cách này xác minh các tệp, không xác minh một thiết bị đang chạy. Nó không thể cho bạn biết fuse của một bo mạch đã thực sự được đốt hay chưa, hoặc được đốt với khóa nào — Linux không thể đọc lại mã băm OTP (xem [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) để biết những cách làm được)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img` là bản đóng gói lại của các ảnh khác; hãy xác minh các thành phần, không phải gói."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "Các trình xác minh này đã được kiểm chứng với mọi thành phẩm có ký mà kho này từng tạo ra, và với RFC 8032 / các tệp nhị phân của nhà cung cấp ở những chỗ phù hợp. Chúng **chưa** từng được dùng làm điều kiện để cho phép một bản phát hành."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — các định dạng chữ ký được xác minh."
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "Build tái lập"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "Các ảnh non-dev (sản xuất) của SeedSigner OS là **tất định và tái lập được**: build cùng một commit của kho trong cùng một container build tạo ra các thành phẩm giống hệt nhau từng byte, trên bất kỳ máy nào. Trang này mô tả bảo đảm đó bao gồm những gì, từng nền tảng phần cứng đạt được nó ra sao và cách xác minh khi có gì đó bị hồi quy."
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "Các hồ sơ dev (`*-dev`) được nêu rõ là *không* tái lập được — chúng dùng `genimage`, công cụ nhúng siêu dữ liệu thời điểm build — nên không nội dung nào trên trang này áp dụng cho chúng."
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "Bảo đảm này bao gồm (và không bao gồm) những gì"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**Bao gồm:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "Cùng commit của kho + cùng ảnh Docker → các ảnh và gói giống hệt nhau từng byte, trên các máy và hệ điều hành chủ khác nhau (máy chủ WSL2/Ubuntu/macOS/Linux, runner CI)."
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "Mọi tài nguyên bên ngoài được tải theo URL và xác minh theo checksum SHA-256 ghi cố định trong mã trước khi sử dụng."
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**Không bao gồm (khác biệt đã dự kiến, không phải lỗi):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "Các commit khác nhau của kho hoặc các ref ứng dụng khác nhau (`--seedsigner-ref` / `seedsigner_branch`) — ảnh nhúng commit của ứng dụng."
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Dockerfile/container build đã thay đổi — khả năng tái lập chỉ được khẳng định trong phạm vi một phiên bản ảnh; hãy xác minh lại bằng build kép sau mọi thay đổi Dockerfile."
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "Các nguyên tắc chung"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**Ghim thời gian.** `SOURCE_DATE_EPOCH` (mặc định `0`) được export cho toàn bộ quá trình build và được mọi công cụ có ghi dấu thời gian sử dụng; các bản build kernel còn nhận thêm `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**Không có trạng thái máy chủ build trong ảnh.** Không dấu thời gian, dữ liệu ngẫu nhiên, tên máy, uname, đường dẫn build, `$USER`, số CPU hay locale nào được phép rò rỉ vào ảnh. Khi một công cụ bên thứ ba nhúng siêu dữ liệu build, hãy vá để loại bỏ hoặc khiến build thất bại một cách rõ ràng (xem ví dụ OpenCV ở phần La Frite)."
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**Ghim mã băm cho mọi tệp tải xuống** (`download_and_verify()` / `sha256sum -c`). Nếu upstream thay đổi một mã băm, hãy cập nhật hằng số — không bao giờ bỏ qua việc xác minh."
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**Nén đơn luồng khi công cụ không tất định.** Xz song song và việc đóng gói phân mảnh trong squashfs-tools cũ làm rò rỉ bộ nhớ chưa khởi tạo vào luồng nén; hãy ép dùng `-processors 1 -no-fragments`."
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**Thất bại rõ ràng, không bao giờ âm thầm không làm gì.** Mỗi bản vá sed/awk đều được theo sau bởi một bước kiểm tra grep rằng dấu hiệu mong đợi đã có mặt; nếu không, build thất bại."
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Các hồ sơ Raspberry Pi (smartcard pi0 / pi02w / pi2 / pi4)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "Buildroot từ submodule `opt/buildroot`; các ảnh non-dev được lắp ráp thủ công trong `post-image-seedsigner.sh` của từng hồ sơ:"
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "Cơ chế"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "Chi tiết"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Khả năng tái lập của Buildroot"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "`BR2_REPRODUCIBLE=y` trong mọi defconfig non-dev; `SOURCE_DATE_EPOCH=0` do `opt/build.sh` export"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Bytecode Python"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "được biên dịch ở post-build với `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; một số ít tệp `.pyc` của stdlib và `RECORD` trong dist-info của `cryptography` bị xóa vì chúng nhúng đường dẫn/thời gian build một cách không tất định"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "Bố cục đĩa"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk` với label-id cố định `ba5eba11`; FAT32 qua `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (không có ID volume ngẫu nhiên, không có dấu thời gian)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "mỗi tệp boot được `touch` về `disk_timestamp=\"2023/01/01T12:15:05\"` cố định trước khi `mcopy`; các thư mục được sao chép bằng glob shell đã sắp xếp vì việc đệ quy thư mục của mcopy không tất định"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "Tài nguyên bên ngoài"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "squashfs `diy-tools` dựng sẵn (mã băm ghim trong `opt/rootfs-overlay/etc/diy-tools.sha256`) và bốn ảnh microSD 0.8.6 dựng sẵn được ghim bằng SHA-256 và tải xuống qua `download_and_verify()`; rpi-firmware do Buildroot tải xuống"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "Siêu dữ liệu đầu ra"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "ảnh cuối cùng và mọi tarball rootfs gỡ lỗi đều nhận mtime cố định (`2025-07-01`); tarball dùng `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "Cùng nền Buildroot như các hồ sơ Pi, với hai lưu ý riêng cho nền tảng:"
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**Rootfs là một initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip được liên kết vào `Image` của kernel). Không có hệ thống tệp rootfs riêng — đó cũng là lý do [`tools/imgdiff.py`](../tools/imgdiff.py) có thể truy cập mọi tệp rootfs mà không cần build lại hay tarball gỡ lỗi."
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**OpenCV rò rỉ uname của máy chủ build (đã sửa 2026-08-22).** OpenCV biên dịch một khối thông tin build (`Host: Linux <uname -r> x86_64`) vào `libopencv_core.so`, và Docker không cách ly kernel của máy chủ — nên một laptop WSL2 và một runner Azure đã tạo ra các ảnh khác nhau. Bản sửa trong [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) loại bỏ dòng đó và **khiến build thất bại một cách rõ ràng** nếu OpenCV upstream di chuyển nó, thay vì âm thầm hồi quy. Khi thêm một gói có nhúng siêu dữ liệu build, hãy kiểm tra cùng loại rò rỉ này: uname của máy chủ, tên máy, đường dẫn build, dấu thời gian, `$USER`, số CPU, locale."
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico (Mini, Pro Max, Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "SDK Rockchip làm rò rỉ trạng thái máy chủ build theo những cách mà Buildroot không bao giờ làm, nên các điểm ghim nằm trong các script dùng chung `opt/luckfox/*.sh` mà cả ba đường build — CI (`build-luckfox.yml`), Docker cục bộ (`os-build.sh`) và `build-local.sh` cũ — đều chạy giống hệt nhau. **Hãy sửa script, đừng bao giờ chỉ sửa một nơi gọi.**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**Điều kiện tiên quyết:** CI và máy cục bộ phải dùng cùng một ảnh Docker (`opt/luckfox/Dockerfile`). Khả năng tái lập chỉ được khẳng định cho các bản build từ cùng commit của kho *và* cùng ảnh; một thay đổi Dockerfile làm các mã băm trước đó mất hiệu lực cho đến khi được xác minh lại bằng build kép."
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**Không phải rò rỉ, mà là có chủ đích:** `/etc/seedsigner-build-time` là một ngày thật được ghi cố định vào ảnh — giá trị mặc định dùng để đặt đồng hồ khi khởi động, vì RV1106 không có RTC. Nó lấy từ ngày committer của **commit ứng dụng đã ghim** (`git log -1 --format=%ct`, cùng biểu thức mà `opt/build.sh` dùng cho Pi), không bao giờ lấy từ đồng hồ thực lúc build, nên cùng commit OS và cùng `--seedsigner-ref` vẫn tạo ra cùng một byte. Tuyệt đối không được chuyển nó sang `SOURCE_DATE_EPOCH`, vốn bằng `0`: như vậy sẽ phát hành một thiết bị có đồng hồ chỉ năm 1970, đóng ngày tạo sai lên mọi khóa GPG được tạo ra. `opt/luckfox/install-build-time.sh` áp đặt mức sàn là năm 2020 để chỉnh sửa đó làm build thất bại thay vào đó."
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "Các điểm ghim"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "Rò rỉ"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "Ghim"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "Thời gian máy chủ build trong mọi công cụ gọi `date`/`time(NULL)`"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "`SOURCE_DATE_EPOCH=0` (mặc định) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` được export cho toàn bộ quá trình build"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "khối env trong `os-build.sh`"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: các công cụ tạo ảnh của SDK ghi bộ nhớ chưa khởi tạo của máy chủ vào `/memreserve/` của FIT trong uboot.img/boot.img"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "mọi giai đoạn SDK chạy dưới `setarch $(uname -m) -R` (tắt ASLR → các con trỏ bị rò rỉ trở thành hằng số; xóa các mục đó về 0 sẽ thay đổi ngữ nghĩa của ảnh, nên thay vào đó rò rỉ được làm cho *không đổi*)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "`sdk_build()` trong os-build.sh"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "\"Build Time\" của sdkinfo = ngày build"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "lệnh sed trên project/build.sh của SDK ghim nó về `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest nhúng `user @ host on $(date)` lúc configure"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "lệnh sed đi kèm (SDK vốn đã sed tệp `configure` tạo sẵn này cho một bản sửa armv7a) ghim dấu thời gian; tên máy được cố định bởi `--hostname seedsigner-build` trước đó"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize ghi cố định một `image_seq` ngẫu nhiên vào mọi header bộ đếm xóa UBI (+ CRC của nó)"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "`-Q $EPOCH` được chèn vào lệnh gọi fakeroot do mkfs_ubi.sh echo ra"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git ghi lại mtime của nguồn + `mkfs_time` của superblock; xz đa luồng và việc đóng gói phân mảnh không tất định (các byte đuôi chưa khởi tạo lọt vào luồng xz)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "wrapper chuẩn hóa mọi mtime của nguồn về `$EPOCH` trước khi đóng gói, rồi ghi đè thời gian superblock sau đó; `-processors 1 -no-fragments` được ép dùng ở cả mkfs_squashfs.sh lẫn lệnh gọi nhúng của mkfs_ubi.sh (các cờ thời gian được dò trước — một squashfs ≥4.4 trong tương lai sẽ nhận `-all-time/-mkfs-time`)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs ghi cố định một UUID ngẫu nhiên vào node superblock và atime/ctime/mtime từ stat() vào mọi node inode (ctime không thể thay đổi bằng touch)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` duyệt từng volume theo từng node (đã kiểm tra magic+len+type+CRC), xóa uuid về 0, đặt các thời gian về `$EPOCH`, tính lại mtd_crc32 cho mỗi node bị thay đổi; được chèn ngay sau mkfs.ubifs trong mkfs_ubi.sh"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs đánh số inode theo thứ tự `readdir()`** — phụ thuộc vào hệ thống tệp của máy chủ build (ext4, overlayfs hay tmpfs), nên các cây giống hệt nhau nhận cách đánh số inode khác nhau → khóa, bố cục node, sqnum và mục LPT khác nhau"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "build lại một cách tất định mkfs.ubifs của mtd-utils 2.0.1 trong SDK với `sort-dirents.patch` (`add_directory()` thu thập rồi dùng qsort sắp xếp các dirent theo tên); được build ra `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` và ép dùng trên mkfs_ubi.sh qua ghi đè `MKUBIFS_TOOL=` (việc tra cứu PATH sẽ chọn bản tĩnh dựng sẵn của SDK)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "Dấu đồng hồ LDR/RKFW: boot_merger/rkImageMaker dựng sẵn đóng giờ địa phương vào header của download.bin/update.img + checksum ở trailer (đa thức CRC-32 `0x04C10DB7` / hex MD5)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg` ghim releaseTime về `$EPOCH` và tính lại trailer, có kiểm tra magic; chuẩn hóa download.bin TRƯỚC, chạy lại mk-update-pack.sh (update.img nhúng một bản sao nguyên văn của download.bin), rồi ghim update.img"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh sau `build.sh firmware`"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "Nguồn gốc: URL origin của git khác nhau theo từng bản clone (dấu gạch chéo ở cuối, `.git`) và rò rỉ vào `/etc/seedsigner-os-release`"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO được chuẩn hóa thành chính xác `https://github.com/<owner>/<repo>`; các biểu thức BRANCH/COMMIT/DATE khớp với những gì CI ghi lại"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "Tarball của gói: thứ tự các mục, mtime, uid/gid, dấu thời gian trong header gzip"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, đầu ra được touch về `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` không được ghim phiên bản, và đầu ra GPOS của `pyftsubset` không ổn định giữa các bản phát hành (4.63.0 so với 4.64.0: JP +532, KR +538, SC +550 byte, với glyf/cmap/GSUB/hmtx giống hệt từng byte) — checkSumAdjustment của `head` bị thay đổi sau đó lan sang rootfs.img, update.img và các ảnh SD"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "`fonttools==4.64.0` được ghim ở cả hai nơi gọi; `pyftsubset` của venv được gọi bằng đường dẫn tuyệt đối và `fontTools.version` của nó được đối chiếu với điểm ghim trước, nên một bản của máy chủ trên `PATH` không bao giờ có thể âm thầm tạo subset bằng phiên bản khác"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**Bản checkout ứng dụng được tái sử dụng mang theo đầu ra của lần build trước.** Các bản build cục bộ giữ `seedsigner` trong volume Docker lâu dài `seedsigner-repos`; prepare-app-checkout.sh tái sử dụng nó mỗi khi HEAD khớp với ref được yêu cầu, điều này chứng minh đúng *commit* nhưng không nói gì về cây làm việc. Quá trình build làm thay đổi cây đó (biên dịch .mo, thu gọn phông chữ trong submodule bản dịch), và việc tạo subset lại từ một phông đã được subset là một **điểm bất động** — pyftsubset không thể khôi phục GPOS đã bị cắt bớt — nên phiên bản fonttools nào thu gọn chúng đầu tiên sẽ bị đóng băng vào mọi bản build cục bộ về sau. CI không bao giờ gặp điều này: mỗi job đều clone mới"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "mọi đường tái sử dụng giờ đều chạy `restore_pristine()` (`reset --hard` + `clean -fdx`, submodule trước — lệnh clean của superproject cố ý bỏ qua các thư mục chứa `.git`) trước khi trao cây cho quá trình build"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**Node chữ ký FIT (chỉ bản build có ký):** mkimage của U-Boot 2017.09 đóng giờ đồng hồ thực vào thuộc tính `timestamp` — nó KHÔNG tôn trọng `SOURCE_DATE_EPOCH`, đã được xác minh trên các ảnh CI đã phát hành, có dấu thời gian là thời điểm trong lúc build — và lấy salt RSA-PSS ngẫu nhiên; rk_sign_tool (tầng loader) là tệp nhị phân dựng sẵn mà chúng tôi không thể vá"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "sau khi SDK ký, cả bốn ảnh trong chuỗi boot được ký lại bằng công cụ của chính chúng tôi: salt PSS được dẫn xuất từ digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), `timestamp` của FIT được đặt về 0 — cả hai đều nằm ngoài vùng được ký, nên việc xác minh trên thiết bị không bị ảnh hưởng (RFC 8017 khôi phục salt từ khối; các chữ ký dùng salt ngẫu nhiên vẫn được xác minh)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh, được os-build.sh / build-local.sh gọi (chỉ khi `SEEDSIGNER_FIT_SIGNATURE=1`)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**Heap chưa khởi tạo trong các FIT đã ký (chỉ bản build có ký):** libfdt của mkimage làm rò rỉ bộ nhớ heap của máy chủ build vào hai chỗ: phần đệm căn chỉnh FDT (khi mở rộng khối cấu trúc để thêm node chữ ký, nó sao chép vào một `malloc()` mới — quan sát được 3 byte ngẫu nhiên sau `hashed-nodes` trong uboot.img) và vùng memreserve (một u64 chứa phần còn sót của con trỏ ở offset 0x28 của cả uboot.img lẫn boot.img, khác nhau ở mỗi lần build; byte nào tình cờ trùng nhau giữa hai bản build thì thay đổi, nên một cặp ảnh có thể trông sạch trong khi cặp tiếp theo bị lệch). Cả hai đều không nằm trong bất kỳ vùng được ký nào"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()` xóa về 0 mọi byte đệm/NOP của FDT VÀ toàn bộ vùng memreserve (header→khối cấu trúc) trước khi ký — theo đặc tả, phần đệm là không xác định và không đường boot FIT nào đọc memreserve; phần đệm của hashed-node vốn đã bằng 0 khi được tạo nên digest được ký không thay đổi. Cũng được `canonicalise` áp dụng cho diff của các bản build lại"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**Mtime của symlink trong initramfs (chỉ bản build có ký):** các liên kết applet busybox của ramdisk rootfs-verifier được tạo bằng `ln -s` lúc build; một lệnh `touch` trần sẽ đi theo liên kết đến đích, nên mỗi liên kết vẫn giữ mtime đồng hồ thực trong header cpio và làm ramdisk của boot.img bị lệch ở mọi lần build"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h` (tác động lên chính liên kết) ghim mọi mục — kể cả liên kết — về `$SOURCE_DATE_EPOCH` trước khi `cpio --reproducible` đóng gói"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "bước cpio `embed_rootfs_verifier()` trong os-build.sh / build-local.sh"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**Chữ ký bên trong flashhead (chỉ bản build có ký):** phần đuôi 196 KiB của download.bin là một loader \"flashhead\" của nhà cung cấp được làm rối bằng RC4 — mật mã là RC4 với khóa 16 byte ghi cố định bên trong rk_sign_tool, khởi tạo lại cho mỗi khối 512 byte; bản rõ của nó là một ảnh kiểu idblock có head nội bộ được rk_sign_tool ký với salt ngẫu nhiên ở mỗi lần build, nên 256 byte *bản mã* (tail+0x600..0x700) khác nhau ở mọi lần build"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "sau khi SDK ký, `rkloader.py sign_buf` giải mã vùng này (suy ra từ mục thành phần thứ hai của header ngoài, không ghi cố định), ký lại head bên trong với salt dẫn xuất từ digest — việc xác minh PSS khôi phục bất kỳ salt nào từ khối, nên việc kiểm tra trên thiết bị không bị ảnh hưởng — rồi mã hóa lại và làm mới trailer LDR; `verify` kiểm tra nó, `setkey` thay khóa trong bản sao modulus được nhúng của nó, `canonicalise` xóa nó về 0. Điều này ảnh hưởng đến download.bin/update.img trong gói (các gói flash qua USB); ảnh thẻ SD không bao giờ chứa download.bin (`sd_update.txt` liệt kê env/idblock/uboot/boot/userdata/rootfs), nên `.img` được phát hành không bị ảnh hưởng"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) qua deterministic-sign.sh"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "Toolchain mkfs.ubifs tất định (điểm ghim 8)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "Rò rỉ cuối cùng và tinh vi nhất của Luckfox: `mkfs.ubifs` nguyên bản gán số inode theo thứ tự `readdir()` trả về các mục thư mục, thứ tự này phụ thuộc vào *hệ thống tệp của máy chủ build* (ext4, overlayfs hay tmpfs), không phụ thuộc vào nội dung của cây. Vì vậy hai bản build của cùng một cây `/oem` giống hệt nhau trên các máy khác nhau nhận cách đánh số inode khác nhau — và kéo theo đó là các khóa INO/DATA/DENT, bố cục node vật lý, sqnum và mục LPT khác nhau — dù nội dung của mọi tệp giống hệt từng byte. Việc chuẩn hóa ở bước sau (điểm ghim 7) không thể sửa điều này, vì *chính bố cục* đã khác; thứ tự duyệt phải được làm cho tất định ngay bên trong mkfs.ubifs."
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "Cách sửa (`opt/luckfox/mkfs-ubifs-determinism/`, được `patch-fs-determinism.sh` §6 áp dụng):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "Build lại `mkfs.ubifs` của mtd-utils 2.0.1 trong SDK từ mã nguồn với `sort-dirents.patch`: `add_directory()` thu thập tất cả dirent trước rồi xử lý chúng theo thứ tự tên sắp xếp bằng strcmp, nên việc duyệt — và mọi thứ phía sau nó — là một hàm thuần túy của nội dung cây."
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK kèm mtd-utils dưới dạng một tarball được git theo dõi, mà chính quá trình build công cụ của SDK chỉ giải nén *sau khi* bước này chạy; trên một bản checkout nguyên sơ, script giải nén tarball vào một thư mục tạm (bản checkout không bao giờ bị sửa đổi)."
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "Các header lzo/uuid được đặt kèm bên cạnh script với các điểm ghim SHA-256 (ảnh build chỉ có các tệp `.so` runtime, không có header phát triển); việc liên kết là động với `liblzo2.so.2` / `libuuid.so.1` / zlib của chính ảnh đó, nên công cụ chạy trong đúng môi trường tạo ra các ảnh."
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "Kết quả nằm ở `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` và được ép dùng trên `mkfs_ubi.sh` qua ghi đè `MKUBIFS_TOOL=` — nếu không, việc tra cứu theo PATH sẽ chọn bản tĩnh dựng sẵn của SDK."
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "Nguồn gốc (điểm ghim 10)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "Ảnh ghi lại nó đến từ đâu trong `/etc/seedsigner-os-release`. URL origin của git khác nhau theo từng bản clone (dấu gạch chéo ở cuối, hậu tố `.git`), nên cả hai script build cục bộ đều chuẩn hóa REPO thành chính xác `https://github.com/<owner>/<repo>` và dùng cùng các biểu thức BRANCH/COMMIT/DATE mà CI ghi lại — nếu không, một bản clone có remote kết thúc bằng dấu gạch chéo sẽ không bao giờ khớp với CI."
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: hãy diff, đừng build lại"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "Khi hai bản build của cùng một commit không khớp, hãy chạy [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). Công cụ này thu hẹp từ \"các mã băm khác nhau\" xuống từng tệp cụ thể — và với các tệp nhị phân ELF thì xuống từng chuỗi nhúng cụ thể. Chỉ dùng stdlib; chạy được trên Windows. Xem [docs/agents.md](agents.md#verifying-reproducibility) để biết cách đọc kết quả, đặc biệt là các khác biệt sẽ **lan truyền**: tệp trong cùng có *nội dung* thay đổi là nguyên nhân gốc, mọi thứ phía sau chỉ là các offset bị dịch chuyển."
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: so sánh các manifest sha256"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "Ảnh Luckfox là các bố cục NAND (env/idblock/uboot/boot/userdata/rootfs), không phải ảnh SD — các giai đoạn MBR/FAT/squashfs của imgdiff.py không áp dụng. Thay vào đó, hãy so sánh thành phẩm CI `seedsigner_luckfox_images_sha256` với `sha256sums.txt` của một bản build cục bộ: mọi thành phẩm và gói cuối cùng phải khớp từng byte."
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "Quy trình build kép (mọi nền tảng)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "Build hai lần từ cùng một commit trong cùng một container (hoặc CI + cục bộ)."
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "So sánh các mã băm; nếu chúng khác nhau, **hãy diff trước khi build lại** — build lại sẽ thay đổi cả hai phía cùng lúc và hủy bằng chứng."
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "Điều gì làm hỏng khả năng tái lập (danh sách kiểm tra bảo trì)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "Thay đổi"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "Việc bắt buộc phải làm tiếp"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "Nâng `SDK_COMMIT` (Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` có thể không áp dụng được; các mục tiêu sed/awk trong patch-fs-determinism.sh có thể đã dịch chuyển — một mục tiêu *bị thay đổi* có thể âm thầm không làm gì, trong khi một mục tiêu bị thiếu sẽ thất bại rõ ràng"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "Chạy lại build, xác nhận mọi dòng \"pinned\" đều được in ra, rồi build kép và so sánh sha256sums.txt"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "Sửa các header đi kèm (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "Các điểm ghim SHA-256 sẽ từ chối chúng (build thất bại) — đúng như dự định; nhưng nếu mtd-utils của SDK thay đổi các include thì bạn phải cập nhật bản sao *và* mã băm cùng lúc"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "Cập nhật cả hai, build kép"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "Thay đổi `opt/luckfox/Dockerfile`"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "Làm mất hiệu lực mọi mã băm trước đó; cũng phải giữ `liblzo2-2` và dòng `COPY mkfs-ubifs-determinism/` tường minh (`assert_shared_build_files()` thất bại ngay nếu thiếu)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "Build lại ảnh, build kép, đặt lại các mã băm làm chuẩn"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "Thêm một lượt tải xuống vào bất kỳ script non-dev nào"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "Các tệp tải xuống không được ghim phá vỡ khả năng tái lập ngay lập tức"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "Dùng `download_and_verify()` (hoặc một bước kiểm tra sha256 tương đương); ghim mã băm"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "Thêm một gói có nhúng siêu dữ liệu build"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "Uname/tên máy/đường dẫn/dấu thời gian của máy chủ build rò rỉ vào ảnh (loại lỗi như OpenCV)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "Loại bỏ nó hoặc khiến build thất bại một cách rõ ràng; kiểm thử trên hai máy chủ khác nhau"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "Thay đổi ref ứng dụng (`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "Đã dự kiến: ảnh nhúng commit của ứng dụng — các mã băm *phải* khác nhau"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "Không phải hồi quy"
 

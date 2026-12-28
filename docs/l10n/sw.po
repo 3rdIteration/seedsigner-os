@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:23+0000\n"
+"POT-Creation-Date: 2026-12-28 13:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sw\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "Madhumuni"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "Kuthibitisha uwezo wa kurudiwa"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "Wasifu wa build"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS inakubali majukwaa mengi ya maunzi, kila moja likiwa na tofauti kwa matumizi mbalimbali. Waraka huu unaeleza kanuni za kutaja wasifu, tofauti kati ya aina za wasifu, na jinsi zinavyotekelezwa katika kila kiwango cha build."
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "Kanuni ya kutaja wasifu"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "Wasifu hufuata muundo huu: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "Sehemu"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "Thamani"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "Maelezo"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "Jukwaa la maunzi linalolengwa"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "ipo / haipo"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "Inajumuisha kisomaji cha NFC + zana za kadi mahiri za JavaCard"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "Build ya uundaji yenye mtandao, SSH, na zana za utatuzi"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**Wasifu wa sasa:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "Profaili"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "Maunzi"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "Hali"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "Uzalishaji"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "Uundaji"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4` (na kila moja ikiwa na `-dev`)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "Kama ilivyo hapo juu"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "Zote mbili"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "Haitumiki kwa picha za matoleo"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "Tofauti za dev dhidi ya non-dev"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "Build za uundaji (`-dev`) zinajumuisha mtandao, ufikiaji wa SSH, na zana za utatuzi. Build za uzalishaji (non-dev) zimetengwa na mtandao, ni ndogo iwezekanavyo, na hutoa picha bainifu zinazoweza kurudiwa."
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Vifurushi vya Buildroot (defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "Kipengele"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "Seva ya SSH (`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "Imejumuishwa"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "Imeondolewa"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "Visimamizi vya vifurushi (`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "Programu teja za HTTP (`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "Zana za WiFi (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "Programu teja ya DHCP"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "Imewashwa (`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "Vihariri vya maandishi (`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "Vyeti vya CA"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Applet za Busybox"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip` (mkusanyiko wa iproute2)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc` (programu teja ya DHCP)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "Imezimwa (kifurushi kamili cha `wget` hutumika)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "Usanidi wa kernel"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "Tofauti kubwa zaidi kati ya build za dev na non-dev. Kernel za non-dev huondoa rundo la mtandao na kuzuia utoaji wa onyesho ili kupunguza eneo la mashambulizi na ukubwa wa picha."
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**Mtandao (umezimwa kwenye non-dev):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "Chaguo"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "Rundo la itifaki ya IPv4"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "Rundo la itifaki ya IPv6"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "Mfumo wa vifaa vya mtandao"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "Soketi za pakiti ghafi"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "Maktaba ya vifaa vya PHY"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "Viendeshi vya WiFi (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "Imewashwa (Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "Mtandao usiotumia waya"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "Kidhibiti cha Ethernet (`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Ethernet iliyo kwenye bodi ya Pi"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "Viendeshi vya mtandao vya USB (chaguo ~30)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "Adapta za ethernet za USB"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**Onyesho/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "Imezimwa kwenye La Frite; imejengewa ndani ya kernel kwenye Pi (tazama hapa chini)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "Konsoli ya maandishi kwenye framebuffer"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "Imewashwa (Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "Vifaa saidizi vya onyesho"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "Imezimwa kwenye `pi0-smartcard`; imewashwa kwenye wasifu nyingine za smartcard za Pi"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "DMA ambayo kiendeshi cha framebuffer cha HDMI cha Pi kinahitaji"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "Kushiriki bafa za DMA kwa HDMI"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite huondoa viendeshi vya michoro. Kernel za Pi huvihifadhi, lakini bila `CONFIG_DMA_BCM2708` kiendeshi cha framebuffer cha HDMI hakiwezi kuanza, na hivyo ndivyo `pi0-smartcard` huzima HDMI. Picha zote za non-dev pia hutuma konsoli ya kernel kwa `ttynull`, kwa hiyo hakuna ujumbe wa kernel unaoonekana kwenye skrini."
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**Tofauti nyingine za kernel:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "Sababu"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` au `m`, kulingana na bodi"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "Kufikia usanidi wa kernel wakati wa kuendesha (`m` pia imejengewa ndani, kwa kuwa moduli zimezimwa)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Voluntary"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "Full preempt"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "Upangaji bainifu wa kazi kwa uzalishaji"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "Ubanaji wa initramfs"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4 (GZIP kwenye La Frite)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "Muda mfupi zaidi wa boot katika uzalishaji"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**Kumbuka:** `CONFIG_NET=y` na `CONFIG_UNIX=y` hubaki zimewashwa katika hali zote mbili za wasifu wa smartcard. Initramfs ya SeedSigner OS inahitaji miundombinu ya msingi ya mtandao ya kernel kwa shughuli za ndani, lakini `INET`, `IPV6`, na `NETDEVICES` zikiwa zimezimwa, hakuna rundo la mtandao wala ufikiaji wa vifaa vya mtandao unaopatikana kwa user-space."
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**Mbinu za utekelezaji:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Wasifu wa Pi**: Faili kamili za `kernel.config`. Usanidi wa dev huongeza chaguo za mtandao/onyesho mwishoni mwa usanidi wa msingi ambao vinginevyo unafanana kabisa."
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**Wasifu wa Lafrite**: Hutumia `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (defconfig ya upstream ya arm64) pamoja na kipande cha usanidi wa kernel. Kipande cha non-dev huzima waziwazi chaguo za mtandao na onyesho ambazo chaguo-msingi la arch huziwasha, huku kikihifadhi tu viendeshi vilivyojengewa ndani vinavyohitajika kwa boot ya initramfs (konsoli ya serial, MMC, SPI, RNG ya maunzi, USB host na kamera ya USB)."
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "Mbinu ya kuunda picha"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "Kipengele"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "Zana"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "Hati bainifu ya mikono"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "Uwezo wa kurudiwa"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "Hapana (k.m. kitambulisho cha diski cha nasibu)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "Ndiyo (matokeo bainifu)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "Mfumo wa faili wa FAT32"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "`mkfs.vfat` ya kawaida"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant` (bila UUID ya nasibu, muhuri wa muda usiobadilika)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "Kitambulisho cha lebo ya kizigeu"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "Nasibu"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "Hakibadiliki (`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "Mihuri ya muda ya faili"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "Imefungwa kupitia `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "Husawazishwa kuwa `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "Hash ya bootloader"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "Hupakuliwa bila uthibitishaji (dev) / huhifadhiwa kwenye akiba kupitia `wget -nc`"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "Huthibitishwa kwa SHA-256 (`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "Picha za non-dev zimeundwa ziwe **sawa baiti kwa baiti katika build zote** kutoka commit ileile. Hili huwezesha:"
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "Checksum za picha za matoleo ambazo watumiaji wa mwisho wanaweza kuzithibitisha"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "Kugundua uingiliaji katika mnyororo wa ugavi"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "Majaribio ya A/B ya kuaminika ya mabadiliko ya build kupitia diff"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "Mbinu kamili za kuhakikisha matokeo bainifu kwa kila jukwaa (pamoja na pin za SDK ya Rockchip za Luckfox Pico) na jinsi ya kuzithibitisha zimeelezwa katika [reproducibility.md](reproducibility.md)."
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "Muundo wa overlay ya rootfs"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "Saraka"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "Yaliyomo"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "La Frite pekee: mdev.conf, reader.conf.d (usanidi wa maunzi)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "Hunakiliwa na post-build.sh"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "Haipo"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "Dev pekee: hati ya kuanzisha inayobadilisha msimbo chanzo kutoka MicroSD, usanidi wa mtandao na SSH"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "`post-build.sh` ya wasifu wa dev hunakili faili kutoka saraka ya pamoja ya `rootfs-overlay-dev/` kwenda kwenye rootfs lengwa. Overlay hii ina hati ya kuanzisha inayoruhusu msimbo chanzo wa programu ubadilishwe na ule ulio kwenye saraka ya `seedsigner/src/` kwenye kadi ya MicroSD — ni muhimu kwa uundaji wa hatua kwa hatua bila kujenga upya. Build za non-dev hazina uwezo huu."
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "Tofauti za smartcard dhidi ya non-smartcard"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "Wasifu wa smartcard huongeza uwezo wa kusoma NFC na wa kuandaa (provisioning) kadi mahiri za JavaCard."
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "Non-Smartcard"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**Rundo la NFC**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "Haijajumuishwa"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID (kadi mahiri ya USB)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Kriptografia ya Python**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "Ya kiwango cha chini (`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**Python ya kadi mahiri**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "`diy-tools.squashfs` (Java JDK, Ant, msimbo chanzo wa Satochip) kwenye kizigeu cha boot"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses` (`pinentry-tty` kwenye `lafrite-smartcard`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**Hali ya headless**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "Hapana — hutumia kiolesura cha LCD cha SeedSigner"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "Rundo la kadi mahiri huwezesha kifaa kutumia kadi mahiri kupitia kisomaji cha NFC au USB CCID, na linaoana na visomaji vya kawaida vya PC/SC na GnuPG. Squashfs ya zana za DIY ina kila kitu kinachohitajika ili wewe mwenyewe utengeneze na upange programu ya Satochip JavaCard nyumbani. Tazama [Zana za DIY: kumbukumbu ya uthibitishaji na mount](diy_tools.md) kwa jinsi squashfs inavyothibitishwa kwa hash na kufanyiwa mount kiotomatiki wakati wa kuendesha, na jinsi ya kusoma `/tmp/diy-mount.log`."
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "Build za non-dev zinalenga uwezo kamili wa kurudiwa: commit ileile hutoa faili za `.img` zinazofanana baiti kwa baiti bila kujali mashine ya build au wakati."
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**Mbinu kuu:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "`BR2_REPRODUCIBLE=y` kwenye defconfig — huondoa mihuri ya muda kutoka vifurushi vya Buildroot"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "`SOURCE_DATE_EPOCH=1` na `PYTHONHASHSEED=0` kwa ukusanyaji wa bytecode ya python"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — huondoa UUID za nasibu na mihuri ya muda ya wakati wa build kutoka FAT32"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "Kitambulisho cha lebo ya kizigeu kisichobadilika (`ba5eba11`) katika wasifu zote"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "Mihuri yote ya muda ya faili kwenye kizigeu cha boot husawazishwa kuwa `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "Vipakuliwa vya nje huthibitishwa dhidi ya checksum za SHA-256 (bootloader, squashfs ya zana za DIY iliyojengwa tayari, picha za microSD za 0.8.6)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "Faili zisizo bainifu huondolewa katika post-build (RECORD ya cryptography, faili za pyc za python zenye njia za kompyuta mwenyeji)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**Build za dev haziwezi kurudiwa kwa matokeo yaleyale** — hutumia `genimage`, ambayo hupachika metadata ya wakati wa build, na hujumuisha vifurushi vinavyoweza kuwa na matokeo ya build yasiyo bainifu. Hili linakubalika kwa kuwa picha za dev hutumika tu kwa uundaji na majaribio ya ndani."
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "Kujenga picha ya kadi ya SD ya SeedSigner"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "Unganisha SeedSigner OS pamoja na msimbo wa programu ya SeedSigner kuwa faili moja ya picha inayoweza kuandikwa kwenye kadi ya SD na kuendeshwa kwenye SeedSigner yako. <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 Kuanza haraka: build ya SeedSigner inayoweza kurudiwa! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "Sakinisha vitegemezi"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker (chagua moja):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "Watumiaji wa kompyuta ya mezani: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "Au mstari wa amri wa Linux: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "Watumiaji wa Windows PowerShell wanaweza pia kuhitaji [kusakinisha `git`](https://git-scm.com/download/win)"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "Nakili (clone) hazina ya SeedSigner OS"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "Kwenye dirisha la terminal:"
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "Sanidi na uanze build"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "Weka vigezo vya mazingira"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "Lazimisha Docker ijenge kwenye kontena lililokusudiwa kuendeshwa kwenye amd64 ili kupata matokeo yanayofanana kabisa, hata kama CPU yako halisi ni tofauti:"
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "Chagua aina ya bodi yako kutoka orodha ya [Usanidi wa bodi](#board-configs) hapa chini."
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "Ikiwa huna uhakika, watu wengi wanapaswa kubainisha `pi0`."
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "Weka tagi ya toleo la msimbo wa SeedSigner unalolenga (tazama: https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "Fanya checkout ya tagi yenye jina lilelile katika hazina hii (kila toleo hutumia jina lilelile la tagi katika hazina zote mbili)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "Anzisha na usasishe submodule (buildroot) kutoka hazina ya seedsigner-os"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "Anza build!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Mahitaji ya awali ya Windows (PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "Haya lazima yawekwe **kabla ya kunakili (clone)** hazina. Ikiwa tayari umenakili, nakili upya baada ya kuyaweka."
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "Washa **Developer Mode** kwenye Windows (Settings → System → For Developers → Developer Mode) ili Git iweze kuunda symlink."
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "Sanidi Git ihifadhi miisho ya mistari ya LF na symlink:"
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "Hiari: thibitisha kwamba faili ya hash ya GCC ni symlink baada ya submodule kuanzishwa:"
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "Kujenga kunaweza kuchukua dakika 25 hadi saa 2.5 au zaidi kulingana na CPU yako, na kutahitaji nafasi ya diski ya GB 20-30."
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "Matokeo ya build"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "Build ikikamilika utaona:"
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "Mstari wa pili hapo juu utaonyesha hash ya SHA256 ya faili ya picha iliyojengwa. Hash hii inapaswa kulingana na hash ya picha ya toleo [iliyochapishwa kwenye hazina ya 3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner/releases) kwa mchanganyiko uliochaguliwa wa `RELEASE_TAG` + `BOARD_TYPE`. (Katika jina la faili, kila `+` kwenye tagi huwa `_`, na `_` nyingine hufuata tagi.) Ikiwa hash zinalingana, basi umefanikiwa kuthibitisha build inayoweza kurudiwa!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Dokezo la Windows (PowerShell):** Hata kama miisho ya mistari ya LF na symlink zimewashwa, baadhi ya build za Windows bado zinaweza kutoa hash ya picha iliyo tofauti na ya toleo lililochapishwa. WSL2 inabaki kuwa njia inayopendekezwa kwa build zinazoweza kurudiwa."
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "Ikiwa hash hazilingani"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "Usijenge upya ili kuchunguza — linganisha picha hizo mbili moja kwa moja:"
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py) huripoti hasa ni faili gani kwenye kizigeu cha boot iliyo tofauti na, kwa picha za La Frite, ni faili gani ndani ya mfumo wa faili wa root (na kwa binary za programu, ni string gani iliyopachikwa iliyo tofauti). Inahitaji Python 3 pekee (bila mtools, bila mount ya loopback) na humaliza kwa `0` wakati picha zinafanana baiti kwa baiti. Tazama [agents.md](agents.md#verifying-reproducibility) kwa jinsi ya kufasiri matokeo yake."
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "Faili ya picha iliyokamilika itakuwa kwenye saraka ndogo ya `images`."
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "Picha hiyo inaweza kuandikwa kwenye kadi ya SD na kuendeshwa kwenye SeedSigner yako."
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "Hitilafu za muda za mtandao"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "Build hutumia mtandao katika sehemu tatu — Buildroot ikipakua msimbo chanzo wa vifurushi, `git clone` ya programu ya SeedSigner, na `pip` — na sababu ya kawaida zaidi kwa mbali ya build kushindwa ni mojawapo ya hizo kupata tatizo la muda mfupi, si kosa lolote kwenye mti wa msimbo. Mfano wa kawaida ni kioo (mirror) cha akiba cha Buildroot kurudisha `522` ya Cloudflare:"
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` hushughulikia haya yenyewe, kwa hiyo build kwa kawaida huyavumilia badala ya kufa:"
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**Upakuaji hujaribiwa tena kunapotokea makosa ya HTTP.** `wget -nd -t 3` ya chaguo-msingi ya Buildroot *haijaribu* tena jibu la kosa la HTTP — `-t` hushughulikia hitilafu za kiwango cha muunganisho pekee, kwa hiyo `5xx` hufanya upakuaji ushindwe kwenye jibu la kwanza. Build hupitisha `BR2_WGET` yake yenyewe yenye `--retry-on-http-error` na `--waitretry`."
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**Build yenyewe hujaribiwa tena, lakini tu wakati hitilafu inaonekana kuwa ya muda.** Buildroot huendelea kutoka faili zake za `.stamp_*` za kila kifurushi, kwa hiyo jaribio jipya huanzia kwenye kifurushi kilichoshindwa. Kosa halisi la ukusanyaji (compile) *halijaribiwi* tena — hushindwa mara moja badala ya kurudia kwa saa nyingi."
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**Unakili (clone) wa programu na usakinishaji wa pip hujaribiwa tena**, huku checkout isiyokamilika ikifutwa kabla ya kila jaribio."
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "Inaweza kurekebishwa kupitia mazingira (thamani za chaguo-msingi zimeonyeshwa):"
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "Kigezo"
+
+#: docs/building.md
+msgid "Default"
+msgstr "Chaguo-msingi"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "Majaribio kwa kila hatua inayotegemea mtandao"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "Sekunde kati ya majaribio"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "Amri ya upakuaji ya Buildroot"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "Ili kushindwa haraka badala ya kujaribu tena, weka `NETWORK_MAX_ATTEMPTS=1`. Vigezo hivi hupitishwa ndani ya kontena na `docker-compose.yml`, kwa hiyo hufanya kazi kwa njia ileile kwenye kompyuta yako na kwenye CI."
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "Build ya Luckfox ni mfumo tofauti (SDK ya mtengenezaji Rockchip, yenye Buildroot yake yenyewe) na haiendeshi `opt/build.sh`, kwa hiyo hairithi majaribio ya upya yaliyo hapo juu. Badala yake ina uimarishaji uleule wa upakuaji katika `opt/luckfox/configs/luckfox_pico_defconfig`, ambayo kila build ya Luckfox huinakili kwenye Buildroot ya SDK:"
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` hupata `--retry-on-http-error` vilevile."
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` ni tupu. Awali ilitaja seva ileile na `BR2_PRIMARY_SITE`, kwa hiyo URI 4 kati ya 5 zinazoweza kutumika zilielekeza kwenye kioo kimoja — kazi iliyorudiwa kila seva ilipokosekana, na zaidi ya hiyo sasa kwa kuwa kila URI hujaribiwa tena."
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "Kumbuka kwamba `BR2_WGET` (amri ya upakuaji ya *kompyuta mwenyeji*, inayotumika wakati wa kujenga) haihusiani na `BR2_PACKAGE_WGET` (wget *kwenye kifaa*, ambayo non-dev huiondoa)."
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "Hatua za build za SDK pia hujaribiwa tena hitilafu inapoonekana kuwa ya muda (`opt/luckfox/retry-network.sh`; vigezo vilevile viwili vya `NETWORK_*`, lakini chaguo-msingi ni majaribio `5` na sekunde `120`). `git clone` za SDK ya Luckfox na za programu bado hazijaribiwi tena — tazama `opt/luckfox/prepare-sdk-checkout.sh` na `prepare-app-checkout.sh`."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Mipangilio ya bodi"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "Bodi"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "Jina la picha"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "Chaguo la hati ya build"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "Jenga malengo yote"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(yote yaliyo hapo juu)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "Kwa maelezo ya tofauti kati ya build za dev na non-dev, wasifu wa smartcard dhidi ya non-smartcard, na mbinu za usanidi wa kernel kwa kila jukwaa, tazama [build_profiles.md](build_profiles.md)."
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "Entropi ya maunzi katika bodi zinazokubaliwa"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "Jinsi unasibu unavyofika kwenye programu ya SeedSigner hutofautiana kwa kila jukwaa, na tofauti hizo hazionekani wazi kutoka usanidi wa bodi pekee. Ukurasa huu unarekodi hali ya sasa, kwa nini kila bodi imesanidiwa jinsi ilivyo, na jinsi ya kuithibitisha kwenye kifaa kinachoendeshwa."
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "Jinsi entropi inavyofika kwenye programu"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "Programu haisomi kamwe RNG ya maunzi moja kwa moja. Kila njia — utengenezaji wa seed, entropi ya kamera, salt za PIN — hupitia `os.urandom()`, yaani CSPRNG ya kernel (`getrandom(2)`). **Hili ni sahihi na halipaswi kubadilika:** CSPRNG ya kernel ndiyo mahali sahihi pa kuchukua nyenzo za ufunguo."
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "Swali linalojibiwa na ukurasa huu ni lingine: *je, RNG ya maunzi hufika kweli kwenye pool hiyo ya kernel?* CSPRNG hutoa matokeo yaliyo kamili kitakwimu iwe chanzo cha maunzi kinailisha au la, kwa hiyo hili haliwezi kuthibitishwa kwa kuangalia `/dev/urandom`."
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "Kuna njia mbili zinazohamisha baiti kutoka `/dev/hwrng` hadi kwenye pool ya kernel, na bodi inahitaji **angalau moja** kati yake:"
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`, thread ya kujaza iliyo ndani ya kernel.** `drivers/char/hw_random/core.c` huianzisha tu wakati kiendeshi kilichosajiliwa kinaripoti `quality` isiyo sifuri. Kisha huhesabu entropi kwa kiwango cha biti `quality/1024` kwa kila biti. Viendeshi vingi haviweki quality yoyote kabisa, na katika hali hiyo thread hii **haiendeshwi kamwe**."
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd`, kutoka kifurushi cha `rng-tools`.** Daemon ya userspace inayosoma `/dev/hwrng`, huendesha majaribio endelevu ya FIPS 140-2 juu yake, na kuingiza matokeo pamoja na hesabu ya entropi kupitia `RNDADDENTROPY`. Husakinishwa kama `/etc/init.d/S21rngd`."
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "Hali ya sasa kwa kila bodi"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "Kiendeshi cha RNG"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "`quality` ya kiendeshi"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "`khwrngd` inaendeshwa?"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "Entropi ya maunzi hufika kwenye pool"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "ndiyo"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "kupitia zote mbili"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — build za smartcard"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "hapana"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "kupitia `rngd`"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — build za kawaida"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "ndiyo *(imeongezwa — tazama hapa chini)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite (smartcard pekee)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "haijawekwa, kwa hiyo chaguo-msingi la core la 1024 hutumika (kernel 6.6)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "TRNG kwenye RV1103/RV1106 ni **TRNG v1, block tofauti ya IP** (`rng@ff448000`, yenye saa yake ya `HCLK_TRNG_NS`) — *si* RNG iliyokuwa ndani ya block ya crypto kwenye maunzi ya crypto v1/v2. Kwa hiyo kuwasha `&crypto` **hakukupi** `/dev/hwrng`; hizi mbili hazitegemeani."
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi` huja na `&rng` ikiwa na `status = \"disabled\"`, na imewashwa tu kwa sababu `rv1106-evb.dtsi` ya upstream — inayojumuishwa na kila `.dts` ya bodi ya Luckfox — huiwasha. Kwa kuwa hilo ni tegemezi la upstream lisilodhibitiwa nasi, `opt/luckfox/os-build.sh` yenyewe hufunga `&rng` kuwa `okay` (`apply_rng_dts_patch` → `enable_dts_node`) na hufanya build ishindwe ikiwa haiwezi kuthibitishwa, badala ya kurithi mpangilio huo kwa bahati. Kupandisha toleo la SDK hakuwezi tena kuondoa chanzo cha entropi kimyakimya. (Nodi ya `&crypto` imeachwa bila kuguswa kwa makusudi — tazama dokezo la crypto ya maunzi hapa chini.)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c` huweka `quality = 999`, kwa hiyo `khwrngd` huendeshwa na kuhesabu takriban biti 7.8 kwa kila baiti. `rng-tools` pia imesakinishwa, ikitoa njia ya pili inayojaribiwa kivyake."
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "Kumbuka: `BR2_PACKAGE_URANDOM_SCRIPTS=y` imechaguliwa, lakini rootfs ya Luckfox ni squashfs ya kusoma tu yenye overlay za tmpfs, kwa hiyo seed iliyohifadhiwa **haidumu** baada ya umeme kuzimwa na kuwashwa. Kila boot huanza na pool baridi na hutegemea TRNG. Pamoja na kutokuwepo kwa RTC, hili hufanya TRNG kuwa nguzo muhimu kwenye jukwaa hili badala ya kuwa nyongeza nzuri tu."
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng` (Pi 0/02W/2) na `iproc-rng200` (Pi 4) **haziweki `.quality`**, na `default_quality` ya core ya hwrng ni 0. Kwa hiyo `khwrngd` haianzi kamwe, na kusoma `/dev/hwrng` kutoka userspace hakuhesabu chochote. Kwenye Pi, `rngd` ndiyo njia *pekee* inayohamisha entropi ya maunzi hadi kwenye pool."
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**Build za smartcard zimekuwa na `BR2_PACKAGE_RNG_TOOLS=y` daima**. Build za kawaida hazikuwa nayo, kumaanisha kwamba `/dev/hwrng` ilikuwepo lakini hakuna kitu kilichowahi kuisoma na RNG ya maunzi ilichangia biti sifuri. `BR2_PACKAGE_RNG_TOOLS=y` imeongezwa kwenye defconfig nane za bodi za kawaida (`pi0`, `pi02w`, `pi2`, `pi4` na aina zake za `-dev`) ili kila picha ya Pi ifanye kazi kwa njia ileile."
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "Madokezo mawili yanayohusiana:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` ilikuwa na `CONFIG_HW_RANDOM` iliyofanywa kuwa maoni (comment) ilhali kila bodi nyingine ya Pi iliiweka waziwazi. Kwa kuwa `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` hufanya faili hiyo kuwa `.config` nzima na `CONFIG_MODULES` imezimwa, `olddefconfig` ilipandisha `default m` ya Kconfig kuwa `y` na kiendeshi kikajengwa hata hivyo — sahihi, lakini kwa bahati. Sasa imewekwa waziwazi."
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "Kila bodi ya Pi na La Frite huendeshwa kikamilifu kutoka initramfs iliyo kwenye RAM, kwa hiyo hakuna seed ya entropi inayobebwa kupitia reboot kwenye jukwaa lolote. Badala yake `rngd` hujaza pool upya wakati wa boot."
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "Kuthibitisha kwenye kifaa"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "Tumia picha ya **dev** — UART ya non-dev haina shell."
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "Hatua ya 4 ikishindwa kwenye picha ya Pi, RNG ya maunzi haichangii chochote — huko ndiko kurudi nyuma hasa ambako nyongeza ya `rng-tools` inazuia."
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**Imethibitishwa kwenye benchi kwa build ya NAND ya SeedSigner Luckfox Pico Mini (RV1103, dev, 2026-09):** `rng_current` inasoma `rockchip`, thread ya kujaza ya `[hwrng]` iliyo ndani ya kernel **inaendeshwa** (pid 41), `/dev/hwrng` hurudisha baiti mpya kila inaposomwa, kumbukumbu ya boot inaonyesha `random: crng init done`, \"Seeding 256 bits and crediting\" na `Starting rngd` — kwa hiyo njia ya TRNG inafanya kazi kikamilifu, kupitia kthread na pia `rngd`. Hii ndiyo dhamana ya entropi ambayo branch hii ilihusu, na inathibitika kwenye maunzi halisi."
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**Injini ya *crypto* ya maunzi HAIJAWASHWA kwa makusudi** (hatua ya 5 hapo juu hairudishi chochote — ni ya taarifa tu). SeedSigner hutumia crypto ya programu na haigusi injini hiyo kamwe. Build ya awali ililazimisha chaguo mwavuli `CONFIG_CRYPTO_DEV_ROCKCHIP=y` na kufunga `&crypto`, lakini hilo halikuwahi kutoa kiendeshi kinachofanya kazi: kwenye RV1106 msimbo wa algorithm unategemea `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, kwa hiyo hakuna kilichokusanywa — imethibitishwa kwenye bodi iliyoandikwa picha (`/proc/crypto` haina maingizo ya `rk`, `/sys/bus/platform/drivers/` haina kiendeshi cha crypto, `ff440000.crypto` haijaunganishwa na kiendeshi). Ukaguzi wa build ulifanya grep kwenye *maandishi ya defconfig* pekee, kwa hiyo ulichapisha \"enabled\" bila kujali hali halisi. Uwashaji huo usio na athari na pin ya DTS ya `&crypto` **vimeondolewa** — build sasa huwasha TRNG pekee (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), ambayo ndiyo inayofanya kazi kweli. Kuongeza tena crypto ya maunzi kungehitaji `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` na ukaguzi wa baada ya build dhidi ya `.config`/`/proc/crypto` halisi."
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "Kizuizi kinachojulikana: kifuatiliaji cha afya ya RNG cha programu"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "`HardwareRngMonitorThread` katika hazina ya programu (`src/seedsigner/hardware/rng_monitor.py`) huchukua sampuli za `os.urandom()` na kuendesha ukaguzi wa kitakwimu wa afya juu yake — entropi ya Shannon, ugunduzi wa sampuli iliyokwama na wa mzunguko mfupi."
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "Kwa kuwa `os.urandom()` ni matokeo ya CSPRNG, **ukaguzi huo hauwezi kushindwa hata kama RNG ya maunzi imekufa tangu boot.** Kifuatiliaji ni kinga yenye manufaa dhidi ya `getrandom()` iliyoharibika, lakini licha ya jina lake hakisemi chochote kuhusu TRNG. Kugundua RNG ya maunzi iliyokwama au kushindwa kunahitaji kusoma `/dev/hwrng` moja kwa moja, jambo ambalo majaribio ya FIPS ya `rngd` tayari hufanya kwenye kila bodi."
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "Badiliko lolote la baadaye la kuchukua sampuli za `/dev/hwrng` kutoka kwenye programu lazima lizingatie tofauti za majukwaa zilizo hapo juu: kwenye Pi nodi ya kifaa ipo na inasomeka hata katika hali ya hitilafu ambapo hakuna kinacholisha pool ya kernel, kwa hiyo kuifungua tu si ukaguzi wa afya unaotosha."
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "Tazama pia"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, na block ya crypto ya RV1106"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) na §2.2.4 (uthibitishaji)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "Marejeo"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "Muhtasari"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "Rejea"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "Mahitaji"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "Mahali"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "Maelezo"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "Maelezo:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "Swali"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "Hatari"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ Ndiyo"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "Ufunguo"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "Ukubwa"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "Kadi janja"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — kitovu: usuli, kutia sahihi toleo (mbinu zote nne), kuchoma fuse na urejeshaji, kazi za baadaye, matokeo ya uchunguzi. [§8 Viungo na rasilimali](secure-boot.md#8-links-and-resources) yake huorodhesha kila waraka, zana na rejeleo la nje linalohusiana."
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "Kinachohitajika"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "Jinsi inavyofanya kazi"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "Matokeo"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "Kinachofanya"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "Kuthibitisha picha ya SeedSigner Luckfox iliyosambazwa"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "Maswali mawili yasiyotegemeana, yanayojibiwa na ukaguzi wa aina mbili tofauti. Fanya wote."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "Ukaguzi"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**Uhalisi** — je, hii ilitiwa sahihi na ufunguo ninaouamini?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "funguo za umma zilizochapishwa"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**Uwezo wa kurudiwa** — je, inalingana na msimbo chanzo uliochapishwa?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + ulinganisho"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "build upya kutoka commit iliyobainishwa"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "Hakuna ukaguzi kati ya hizo mbili unaohitaji ufunguo wa kutia sahihi, zana za mtengenezaji, SDK ya Rockchip wala mti wa build. Vithibitishaji vyote vitatu hutumia stdlib ya Python pekee na huendeshwa popote, hata kwenye kifaa chenyewe:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader na idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**Build ya chaguo-msingi hutiwa sahihi kwa ufunguo uliochapishwa.** Chaguo-msingi la CI ni `signing: on` na hutumia dev key za *umma* zilizo kwenye hazina, kwa hiyo faili ya kawaida ya matokeo huthibitika lakini **hailindwi** — mtu yeyote anaweza kutoa picha inayopita. Kagua ni ufunguo *gani* ulioitia sahihi (hapa chini), si tu kwamba uthibitishaji ulifaulu."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. Uhalisi"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "Vifurushi vya NAND na eMMC havina `rootfs.img.minisig` / `rootfs.img.size` kando ya rootfs, na kwenye NAND sahihi inahusu volume ya kimantiki ya UBI, si faili. Kwa vifurushi hivyo, tumia `luckfox_release.py check` (hapa chini)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "Hali ya kutoka ni `0` kwa sahihi nzuri na `2` kwa mbaya, kwa hiyo amri hizi zinaweza kuunganishwa katika hati."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "Ili kuona ni ufunguo *gani* ambao picha imefungamanishwa nao, bila kuhitaji ufunguo wa umma kabisa:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "Huchapisha SHA-256 ya modulus iliyopachikwa. Linganisha hiyo na ufunguo unaoutarajia. Dev key mbili zilizochapishwa — **ambazo hazitoi ulinzi wowote** — ni:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "Modulus ya RSA ya FIT/loader (kama `rkloader.py inspect` inavyoichapisha: SHA-256 ya modulus ya big-endian ya baiti 256)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "`dev.pubkey` ya minisign ya rootfs (hash ya faili)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "kitambulisho cha ufunguo wa minisign wa rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` hufanya haya yote kwa mara moja: kila sahihi, ni funguo zipi zilizotumika (ikiziwekea alama dev key), kama rootfs inathibitika dhidi ya ufunguo ambao boot.img inaubeba, na kama hati ya flash ya kiotomatiki ya MicroSD ingeandika kila picha kikamilifu."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "Kifaa pia hukuambia wakati wa boot: skrini ya kithibitishaji huonyesha **njano** badala ya kijani wakati ufunguo wowote kati ya hizo mbili ni dev key iliyochapishwa, na *SECURE BOOT not enabled* ya rangi ya chungwa kwenye bodi ambayo fuse yake haijachomwa (au, ikiwa toleo linalazimisha ukaguzi wa rootfs kwenye bodi ambazo fuse zao hazijachomwa, *PASSED … SECURE BOOT not enabled* ya rangi ya chungwa)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "Kila sahihi inahusu nini hasa"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "Inafaa kujua ili ukaguzi usifasiriwe kupita kiasi:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — sahihi inahusu header ya baiti 0x600 pekee. SPL na DTB ya SPL inayobeba ufunguo wa umma zinahusishwa *kwa njia isiyo ya moja kwa moja*, na maingizo mawili ya sha256 ndani ya header hiyo (`hdr+0x090` na `hdr+0x0e8`, juu ya masafa ya sekta yaliyotolewa kwenye `hdr+0x078` / `hdr+0x0d0`, kulingana na mwanzo wa header). `verify` hukagua yote mawili, na ni lazima ifanye hivyo: kwa kuwa hash hizo ziko *ndani* ya header iliyotiwa sahihi, picha yenye hash iliyopitwa na wakati hubeba sahihi halali kabisa na bado hukataliwa na SPL wakati wa boot."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — metadata ya FIT: *muundo* mzima wa device tree, pamoja na sifa za nodi zilizotajwa katika `hashed-nodes`. Payload za nje (kernel, DTB, ramdisk, resource) hufungamanishwa kupitia nodi zake za hash za `sha256`, ambazo zinahusishwa na sahihi. Ili kukagua payload zenyewe:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — hasa baiti `ROOTFS_SIGNED_SIZE` za kwanza (thamani iliyo ndani ya kithibitishaji cha `boot.img`; `rootfs.img.size` katika folda ya MicroSD), za volume ya kimantiki ya UBI kwenye NAND, zikifanyiwa hash kwa BLAKE2b-512. Kizigeu kina padding baada ya hapo, na padding hiyo haihusishwi na sahihi kwa makusudi."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**Zisizohusishwa na sahihi yoyote:** `userdata.img`, `env.img`. `userdata.img` (na `.minisig` yoyote iliyo kando yake) hutolewa na build lakini hakuna kinachoithibitisha wakati wa boot. `oem` si kizigeu tena: yaliyomo yake yameunganishwa ndani ya rootfs iliyotiwa sahihi, kwa hiyo sahihi ya rootfs inaihusu."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. Uwezo wa kurudiwa"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "Picha iliyotiwa sahihi hulingana baiti kwa baiti na iliyojengwa upya ikiwa tu zote mbili zilitiwa sahihi kwa ufunguo uleule: build za sasa hutoa salt ya RSA-PSS kutokana na digest na kuweka `timestamp` ya FIT kuwa sifuri. Matoleo ya zamani, na picha zilizotiwa sahihi kwa zana za mtengenezaji, pia hubeba salt ya nasibu na `timestamp` ya saa halisi. Hivi vyote viko *nje* ya eneo lililotiwa sahihi, kwa hiyo vinaweza kuwekwa sifuri kwa ajili ya ulinganisho."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` huweka sifuri baiti hizo hasa, pamoja na ufunguo wa umma uliopachikwa:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "Fanya vivyo hivyo kwa build upya kutoka commit iliyobainishwa na ulinganishe hash. Tabia iliyothibitishwa ya umbo la kanuni (canonical):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**Thabiti katika uendeshaji huru wa kutia sahihi** — salt tofauti, muhuri wa muda tofauti, baiti za kanuni zinazofanana kabisa. Faili zote nne za matokeo."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "**Haitegemei ufunguo** kwa `download.bin`, `idblock.img` na `boot.img`: picha iliyobadilishiwa ufunguo kuwa ufunguo tofauti kabisa wa RSA hutoa baiti zilezile za kanuni."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**Hutegemea ufunguo kwa `uboot.img`**, kutokana na muundo wake — hupachika ufunguo wa umma ambao U-Boot hutumia kuthibitisha `boot.img`, ndani ya payload yake ya `fdt` isiyobanwa, na hash ya payload hiyo inahusishwa na sahihi. Jenga upya kwa *ufunguo uleule wa umma* (ambao umechapishwa, kwa hiyo mtu yeyote anaweza) nayo italingana."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "Kwa rootfs, linganisha picha moja kwa moja — haina baiti zozote zinazotegemea ufunguo (kwenye NAND hakuna `rootfs.img.size`: linganisha `sha256sum rootfs.img`):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "Ili kujenga upya, fuata [reproducibility.md](../reproducibility.md), ukitumia commit ya `seedsigner-os` na ref ya programu zilizorekodiwa katika `/etc/seedsigner-os-release` ndani ya picha. Jenga kwa `SEEDSIGNER_FIT_SIGNATURE=1` — kulinganisha toleo lililotiwa sahihi na build upya *isiyotiwa sahihi* hakutafanya kazi, kwa sababu build zilizotiwa sahihi huweka mstari wa amri wa kernel ndani ya DTB (tazama `apply_signed_nand_bootargs`)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "Mipaka"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "Hii huthibitisha faili, si kifaa kinachoendeshwa. Haiwezi kukuambia kama fuse ya bodi imechomwa kweli, au ilichomwa kwa ufunguo gani — Linux haiwezi kusoma tena hash ya OTP (tazama [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) kwa njia zinazofanya kazi)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img` ni ufungashaji upya wa picha nyingine; thibitisha sehemu zake, si kifurushi."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "Vithibitishaji hivi vimejaribiwa dhidi ya kila faili iliyotiwa sahihi ambayo hazina hii imewahi kutoa, na dhidi ya RFC 8032 / binary za mtengenezaji inapofaa. **Bado havijatumika** kama sharti la kuruhusu toleo."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — miundo ya sahihi inayothibitishwa."
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "Ujenzi unaorudiwa"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "Picha za non-dev (uzalishaji) za SeedSigner OS ni **bainifu na zinaweza kurudiwa**: kujenga commit ileile ya hazina katika kontena lilelile la build hutoa matokeo yanayofanana baiti kwa baiti, kwenye mashine yoyote. Ukurasa huu unaeleza dhamana hiyo inahusu nini, jinsi kila jukwaa la maunzi linavyoifikia, na jinsi ya kuithibitisha kitu kinaporudi nyuma."
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "Wasifu wa dev (`*-dev`) kwa uwazi *hauwezi* kurudiwa — hutumia `genimage`, ambayo hupachika metadata ya wakati wa build — kwa hiyo hakuna chochote kwenye ukurasa huu kinachouhusu."
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "Kile ambacho dhamana inahusu (na isichohusu)"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**Inahusu:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "Commit ileile ya hazina + picha ileile ya Docker → picha na vifurushi vinavyofanana baiti kwa baiti, katika mashine na mifumo ya uendeshaji mwenyeji tofauti (wenyeji wa WSL2/Ubuntu/macOS/Linux, runner za CI)."
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "Kila rasilimali ya nje hupakuliwa kwa URL na kuthibitishwa dhidi ya checksum ya SHA-256 iliyowekwa moja kwa moja kwenye msimbo kabla ya kutumika."
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**Haihusu (tofauti zinazotarajiwa, si hitilafu):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "Commit tofauti za hazina au ref tofauti za programu (`--seedsigner-ref` / `seedsigner_branch`) — picha hupachika commit ya programu."
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Dockerfile/kontena la build lililobadilishwa — uwezo wa kurudiwa unadaiwa tu ndani ya toleo moja la picha; thibitisha tena kwa build mbili baada ya mabadiliko yoyote ya Dockerfile."
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "Kanuni za pamoja"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**Funga muda.** `SOURCE_DATE_EPOCH` (chaguo-msingi `0`) husafirishwa (export) kwa build nzima na hutumiwa na kila zana inayorekodi muhuri wa muda; build za kernel hupata pia `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**Hakuna hali ya kompyuta mwenyeji ndani ya picha.** Hakuna mihuri ya muda, data ya nasibu, majina ya kompyuta mwenyeji, uname, njia za build, `$USER`, idadi ya CPU au locale inayoruhusiwa kuvuja ndani ya picha. Zana ya mtu wa tatu inapopachika metadata ya build, iondoe kwa patch au fanya build ishindwe kwa uwazi (tazama mfano wa OpenCV chini ya La Frite)."
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**Funga kila upakuaji kwa hash** (`download_and_verify()` / `sha256sum -c`). Upstream ikibadilisha hash, sasisha thamani isiyobadilika — kamwe usiruke uthibitishaji."
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**Ubanaji wa thread moja pale ambapo zana si bainifu.** Xz sambamba na upakiaji wa vipande katika squashfs-tools za zamani huvujisha kumbukumbu isiyoanzishwa kwenye mkondo uliobanwa; lazimisha `-processors 1 -no-fragments`."
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**Shindwa kwa uwazi, kamwe usikose kufanya kazi kimyakimya.** Kila patch ya sed/awk hufuatwa na ukaguzi wa grep kwamba alama inayotarajiwa imewekwa; ikiwa haijawekwa, build hushindwa."
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Wasifu wa Raspberry Pi (smartcard za pi0 / pi02w / pi2 / pi4)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "Buildroot kupitia submodule ya `opt/buildroot`; picha za non-dev huunganishwa kwa mikono katika `post-image-seedsigner.sh` ya kila wasifu:"
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "Mbinu"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "Maelezo"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Uwezo wa kurudiwa wa Buildroot"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "`BR2_REPRODUCIBLE=y` katika kila defconfig ya non-dev; `SOURCE_DATE_EPOCH=0` husafirishwa (export) na `opt/build.sh`"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Bytecode ya Python"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "hukusanywa katika post-build kwa `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; `.pyc` chache za stdlib na `RECORD` ya dist-info ya `cryptography` hufutwa kwa sababu hupachika njia/nyakati za build kwa njia isiyo bainifu"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "Mpangilio wa diski"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk` zenye label-id isiyobadilika `ba5eba11`; FAT32 kupitia `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (bila kitambulisho cha nasibu cha volume, bila muhuri wa muda)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "kila faili ya boot hufanyiwa `touch` iwe na `disk_timestamp=\"2023/01/01T12:15:05\"` isiyobadilika kabla ya `mcopy`; saraka hunakiliwa kwa glob za shell zilizopangwa kwa sababu upitiaji wa saraka wa mcopy si bainifu"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "Rasilimali za nje"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "squashfs ya `diy-tools` iliyojengwa tayari (hash imefungwa katika `opt/rootfs-overlay/etc/diy-tools.sha256`) na picha nne za microSD za 0.8.6 zilizojengwa tayari zimefungwa kwa SHA-256 na hupakuliwa kupitia `download_and_verify()`; rpi-firmware hupakuliwa na Buildroot"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "Metadata ya matokeo"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "picha ya mwisho na tarball yoyote ya rootfs ya utatuzi hupewa mtime isiyobadilika (`2025-07-01`); tarball hutumia `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "Msingi uleule wa Buildroot kama wasifu wa Pi, pamoja na madokezo mawili mahususi kwa jukwaa:"
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**Rootfs ni initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip iliyounganishwa ndani ya `Image` ya kernel). Hakuna mfumo tofauti wa faili wa rootfs — na hiyo ndiyo sababu pia [`tools/imgdiff.py`](../tools/imgdiff.py) inaweza kufikia kila faili ya rootfs bila kujenga upya au tarball ya utatuzi."
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**Uvujaji wa uname ya mwenyeji wa OpenCV (ulirekebishwa 2026-08-22).** OpenCV hukusanya kizuizi cha taarifa za build (`Host: Linux <uname -r> x86_64`) ndani ya `libopencv_core.so`, na Docker haitengi kernel ya kompyuta mwenyeji — kwa hiyo laptop ya WSL2 na runner ya Azure zilitoa picha tofauti. Marekebisho katika [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) huondoa mstari huo na **hufanya build ishindwe kwa uwazi** ikiwa OpenCV ya upstream itauhamisha, badala ya kurudi nyuma kimyakimya. Unapoongeza kifurushi kinachopachika metadata ya build, kagua aina ileile ya uvujaji: uname ya mwenyeji, jina la kompyuta mwenyeji, njia ya build, muhuri wa muda, `$USER`, idadi ya CPU, locale."
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico (Mini, Pro Max, Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "SDK ya Rockchip huvujisha hali ya kompyuta mwenyeji kwa njia ambazo Buildroot haifanyi kamwe, kwa hiyo pin zinakaa katika hati za pamoja za `opt/luckfox/*.sh` ambazo njia zote tatu za build — CI (`build-luckfox.yml`), Docker ya ndani (`os-build.sh`) na `build-local.sh` ya zamani — huziendesha kwa namna ileile. **Badilisha hati, kamwe usibadilishe mwitaji mmoja tu.**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**Sharti la awali:** CI na build ya ndani lazima zitumie picha ileile ya Docker (`opt/luckfox/Dockerfile`). Uwezo wa kurudiwa unadaiwa tu kwa build kutoka commit ileile ya hazina *na* picha ileile; mabadiliko ya Dockerfile hubatilisha hash za awali hadi zithibitishwe tena kwa build mbili."
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**Si uvujaji, ni kwa makusudi:** `/etc/seedsigner-build-time` ni tarehe halisi iliyowekwa ndani ya picha — chaguo-msingi ambalo saa ya boot huwekwa kutokana nalo, kwa sababu RV1106 haina RTC. Inatoka kwenye tarehe ya committer ya **commit ya programu iliyobainishwa** (`git log -1 --format=%ct`, usemi uleule ambao `opt/build.sh` hutumia kwa Pi), kamwe si kutoka saa halisi ya build, kwa hiyo commit ileile ya OS na `--seedsigner-ref` ileile bado hutoa baiti ileile. Haipaswi kamwe kubadilishwa kuwa `SOURCE_DATE_EPOCH`, ambayo ni `0`: hiyo ingesambaza kifaa ambacho saa yake inasoma 1970, na kuuwekea kila ufunguo wa GPG unaotengenezwa tarehe bandia ya kuundwa. `opt/luckfox/install-build-time.sh` hulazimisha mwaka wa chini kabisa wa 2020 ili badiliko hilo lifanye build ishindwe badala yake."
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "Pin zenyewe"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "Uvujaji"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "Pin"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "Muda wa kompyuta mwenyeji katika kila zana inayoita `date`/`time(NULL)`"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "`SOURCE_DATE_EPOCH=0` (chaguo-msingi) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` husafirishwa (export) kwa build nzima"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "kizuizi cha env cha `os-build.sh`"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: zana za picha za SDK huandika kumbukumbu isiyoanzishwa ya kompyuta mwenyeji kwenye `/memreserve/` ya FIT ya uboot.img/boot.img"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "kila hatua ya SDK huendeshwa chini ya `setarch $(uname -m) -R` (ASLR imezimwa → pointer zilizovuja huwa hazibadiliki; kuweka sifuri kwenye maingizo hayo kungebadilisha maana ya picha, kwa hiyo badala yake uvujaji hufanywa *usiobadilika*)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "`sdk_build()` katika os-build.sh"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "\"Build Time\" ya sdkinfo = tarehe ya build"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "sed kwenye project/build.sh ya SDK huifunga kuwa `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest hupachika `user @ host on $(date)` wakati wa configure"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "sed inayoambatana (SDK tayari hufanyia sed `configure` hii iliyotengenezwa awali kwa marekebisho ya armv7a) hufunga muhuri wa muda; jina la kompyuta mwenyeji limefungwa na `--hostname seedsigner-build` ya awali"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize huweka `image_seq` ya nasibu katika kila header ya kihesabu cha ufutaji cha UBI (+ CRC yake)"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "`-Q $EPOCH` huingizwa kwenye mwito wa fakeroot unaotolewa kwa echo na mkfs_ubi.sh"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git hurekodi mtime za chanzo + `mkfs_time` ya superblock; xz ya thread nyingi na upakiaji wa vipande si bainifu (baiti za mkia zisizoanzishwa hufika kwenye mkondo wa xz)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "wrapper husawazisha mtime zote za chanzo kuwa `$EPOCH` kabla ya kupakia, kisha huandika juu ya muda wa superblock baadaye; `-processors 1 -no-fragments` hulazimishwa katika mkfs_squashfs.sh na pia katika mwito uliopachikwa wa mkfs_ubi.sh (bendera za muda huchunguzwa kwanza — squashfs ≥4.4 ya baadaye itapata `-all-time/-mkfs-time`)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs huweka UUID ya nasibu kwenye nodi ya superblock na atime/ctime/mtime kutoka stat() kwenye kila nodi ya inode (ctime haiwezi kubadilishwa kwa touch)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` hupitia kila volume nodi kwa nodi (magic+len+type+CRC zikithibitishwa), huweka uuid kuwa sifuri, huweka nyakati kuwa `$EPOCH`, hukokotoa upya mtd_crc32 kwa kila nodi iliyoguswa; huingizwa mara tu baada ya mkfs.ubifs katika mkfs_ubi.sh"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs huzipa inode nambari kwa mpangilio wa `readdir()`** — unaotegemea mfumo wa faili wa kompyuta mwenyeji (ext4 dhidi ya overlayfs dhidi ya tmpfs), kwa hiyo miti inayofanana kabisa hupata nambari tofauti za inode → funguo, mpangilio wa nodi, sqnum na maingizo ya LPT tofauti"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "ujenzi upya bainifu wa mkfs.ubifs ya mtd-utils 2.0.1 ya SDK kwa `sort-dirents.patch` (`add_directory()` hukusanya dirent na kuzipanga kwa majina kwa qsort); hujengwa kwenda `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` na kulazimishwa kwenye mkfs_ubi.sh kupitia ubatilisho wa `MKUBIFS_TOOL=` (utafutaji wa PATH ungechagua nakala tuli iliyojengwa tayari ya SDK)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "Mihuri ya saa ya LDR/RKFW: boot_merger/rkImageMaker zilizojengwa tayari huweka saa ya eneo kwenye header za download.bin/update.img + checksum ya trailer (polynomial ya CRC-32 `0x04C10DB7` / hex ya MD5)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg` hufunga releaseTime kuwa `$EPOCH` na kukokotoa upya trailer, kwa masharti ya magic; sawazisha download.bin KWANZA, endesha tena mk-update-pack.sh (update.img hupachika nakala halisi ya download.bin), kisha funga update.img"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh baada ya `build.sh firmware`"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "Asili: URL ya git origin hutofautiana kwa kila clone (mkwaju wa mwisho, `.git`) na huvuja ndani ya `/etc/seedsigner-os-release`"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO hufanywa kuwa hasa `https://github.com/<owner>/<repo>`; semi za BRANCH/COMMIT/DATE zinalingana na kile CI inachorekodi"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "Tarball za kifurushi: mpangilio wa maingizo, mtime, uid/gid, muhuri wa muda wa header ya gzip"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, matokeo hufanyiwa touch kuwa `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` haikufungwa kwenye toleo mahususi, na matokeo ya GPOS ya `pyftsubset` si thabiti kati ya matoleo (4.63.0 dhidi ya 4.64.0: baiti za JP +532, KR +538, SC +550, huku glyf/cmap/GSUB/hmtx zikifanana baiti kwa baiti) — checkSumAdjustment ya `head` iliyobadilika kisha huenea hadi rootfs.img, update.img na picha za SD"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "`fonttools==4.64.0` imefungwa katika sehemu zote mbili za mwito; `pyftsubset` ya venv huitwa kwa njia kamili na `fontTools.version` yake huthibitishwa dhidi ya pin kwanza, kwa hiyo nakala ya kompyuta mwenyeji kwenye `PATH` haiwezi kamwe kuunda subset kimyakimya kwa toleo lingine"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**Checkout ya programu iliyotumiwa tena ilibeba matokeo ya build ya mwisho.** Build za ndani huweka `seedsigner` kwenye volume ya kudumu ya Docker ya `seedsigner-repos`; prepare-app-checkout.sh iliitumia tena kila HEAD ilipolingana na ref iliyoombwa, jambo linalothibitisha *commit* sahihi lakini halisemi chochote kuhusu mti wa kazi. Build hubadilisha mti huo (hukusanya .mo, hupunguza fonti katika submodule ya tafsiri), na kuunda tena subset ya fonti ambayo tayari ni subset ni **nukta isiyobadilika** — pyftsubset haiwezi kurudisha GPOS iliyopunguzwa — kwa hiyo toleo lolote la fonttools lililozipunguza kwanza lilibaki limeganda katika kila build ya ndani iliyofuata. CI haikumbani nalo kamwe: kila job hufanya clone mpya"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "kila njia ya kutumia tena sasa huendesha `restore_pristine()` (`reset --hard` + `clean -fdx`, submodule kwanza — clean ya superproject huruka kwa makusudi saraka zenye `.git`) kabla ya kukabidhi mti kwa build"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**Nodi ya sahihi ya FIT (build zilizotiwa sahihi pekee):** mkimage ya U-Boot 2017.09 huweka muda wa saa halisi kwenye sifa ya `timestamp` — HAIHESHIMU `SOURCE_DATE_EPOCH`, imethibitishwa dhidi ya picha za CI zilizosambazwa ambazo mihuri yake ya muda ilikuwa nyakati za kipindi cha build — na huchagua salt yake ya RSA-PSS kwa nasibu; rk_sign_tool (ngazi ya loader) ni binary iliyojengwa tayari ambayo hatuwezi kuifanyia patch"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "baada ya SDK kutia sahihi, picha zote nne za mnyororo wa boot hutiwa sahihi upya kwa zana zetu wenyewe: salt ya PSS hutokana na digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), `timestamp` ya FIT huwekwa sifuri — zote mbili ziko nje ya eneo lililotiwa sahihi, kwa hiyo uthibitishaji kwenye kifaa hauathiriki (RFC 8017 hurejesha salt kutoka kwenye block; sahihi za salt ya nasibu bado huthibitika)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh, huitwa na os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` pekee)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**Heap isiyoanzishwa katika FIT zilizotiwa sahihi (build zilizotiwa sahihi pekee):** libfdt ya mkimage huvujisha kumbukumbu ya heap ya kompyuta mwenyeji katika sehemu mbili: padding ya ulinganifu ya FDT (inapokuza block ya muundo ili kuongeza nodi ya sahihi hunakili kwenye `malloc()` mpya — baiti 3 za nasibu zilionekana baada ya `hashed-nodes` katika uboot.img) na eneo la memreserve (u64 ya mabaki ya pointer kwenye offset 0x28 ya uboot.img na boot.img zote mbili, tofauti katika kila build; baiti zipi zinatokea kulingana kati ya build mbili hubadilika, kwa hiyo jozi moja ya picha inaweza kuonekana safi huku inayofuata ikitofautiana). Hakuna kati ya hizo iliyo ndani ya eneo lolote lililotiwa sahihi"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()` huweka sifuri kila baiti ya pad/NOP ya FDT NA eneo zima la memreserve (header→block ya muundo) kabla ya kutia sahihi — pad hazijafafanuliwa kwa mujibu wa spec na hakuna njia ya boot ya FIT inayosoma memreserve; pad za hashed-node tayari ni sifuri wakati wa kuundwa, kwa hiyo digest iliyotiwa sahihi haibadiliki. Pia hutumiwa na `canonicalise` kwa diff za kujenga upya"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**Mtime za symlink za initramfs (build zilizotiwa sahihi pekee):** viungo vya applet za busybox vya ramdisk ya rootfs-verifier huundwa kwa `ln -s` wakati wa build; `touch` tupu hufuata viungo hadi kwenye lengo lake, kwa hiyo kila kiungo kilibaki na mtime yake ya saa halisi katika header ya cpio na kuifanya ramdisk ya boot.img itofautiane katika kila build"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h` (hufanya kazi kwenye kiungo chenyewe) hufunga kila ingizo — pamoja na viungo — kuwa `$SOURCE_DATE_EPOCH` kabla ya `cpio --reproducible` kuvipakia"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "hatua ya cpio ya `embed_rootfs_verifier()` katika os-build.sh / build-local.sh"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**Sahihi ya ndani ya flashhead (build zilizotiwa sahihi pekee):** mkia wa KiB 196 wa download.bin ni loader ya \"flashhead\" ya mtengenezaji iliyofichwa kwa RC4 — cipher ni RC4 yenye ufunguo wa baiti 16 uliowekwa moja kwa moja ndani ya rk_sign_tool, ikianzishwa upya kwa kila kipande cha baiti 512; maandishi yake wazi ni picha ya mtindo wa idblock ambayo head yake ya ndani hutiwa sahihi na rk_sign_tool kwa salt ya nasibu katika kila build, kwa hiyo baiti 256 za *ciphertext* (tail+0x600..0x700) zilitofautiana katika kila build"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "baada ya SDK kutia sahihi, `rkloader.py sign_buf` husimbua eneo hilo (linalotokana na ingizo la sehemu ya pili la header ya nje, halikuwekwa moja kwa moja kwenye msimbo), hutia sahihi upya head ya ndani kwa salt inayotokana na digest — uthibitishaji wa PSS hurejesha salt yoyote kutoka kwenye block, kwa hiyo ukaguzi kwenye kifaa hauathiriki — husimba upya na kusasisha trailer ya LDR; `verify` huikagua, `setkey` hubadilisha ufunguo wa nakala yake iliyopachikwa ya modulus, `canonicalise` huiweka sifuri. Inaathiri download.bin/update.img katika kifurushi (vifurushi vya flash ya USB); picha ya kadi ya SD haina download.bin kamwe (`sd_update.txt` huorodhesha env/idblock/uboot/boot/userdata/rootfs), kwa hiyo `.img` iliyosambazwa haikuathiriwa"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) kupitia deterministic-sign.sh"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "Toolchain bainifu ya mkfs.ubifs (pin 8)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "Uvujaji wa mwisho na wa hila zaidi wa Luckfox: `mkfs.ubifs` ya kawaida hugawa nambari za inode kwa mpangilio ambao `readdir()` hurudisha maingizo ya saraka, na mpangilio huo hutegemea *mfumo wa faili wa kompyuta mwenyeji* (ext4 dhidi ya overlayfs dhidi ya tmpfs), si yaliyomo kwenye mti. Kwa hiyo build mbili za mti uleule wa `/oem` kwenye mashine tofauti zilipata nambari tofauti za inode — na pamoja nazo funguo tofauti za INO/DATA/DENT, mpangilio wa nodi wa kimwili, sqnum na maingizo ya LPT — ingawa yaliyomo katika kila faili yalifanana baiti kwa baiti. Usawazishaji wa baadaye (pin 7) hauwezi kurekebisha hili, kwa sababu *mpangilio wenyewe* unatofautiana; mpangilio wa upitiaji lazima ufanywe bainifu ndani ya mkfs.ubifs."
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "Marekebisho (`opt/luckfox/mkfs-ubifs-determinism/`, hutumiwa na `patch-fs-determinism.sh` §6):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "Jenga upya `mkfs.ubifs` ya mtd-utils 2.0.1 ya SDK kutoka msimbo chanzo kwa `sort-dirents.patch`: `add_directory()` hukusanya dirent zote kwanza na kuzichakata kwa mpangilio wa majina uliopangwa kwa strcmp, kwa hiyo upitiaji — na kila kitu kinachoufuata — hutegemea yaliyomo kwenye mti pekee."
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK husambaza mtd-utils kama tarball inayofuatiliwa na git ambayo build ya zana ya SDK yenyewe huifungua *baada* ya hatua hii kuendeshwa; kwenye checkout ambayo haijaguswa, hati hufungua tarball kwenye saraka ya muda badala yake (checkout haibadilishwi kamwe)."
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "Header za lzo/uuid zimewekwa kando ya hati zikiwa na pin za SHA-256 (picha ya build ina faili za `.so` za wakati wa kuendesha pekee, bila header za uundaji); uunganishaji ni wa dynamic dhidi ya `liblzo2.so.2` / `libuuid.so.1` / zlib za picha yenyewe, kwa hiyo zana huendeshwa katika mazingira yaleyale hasa yanayotoa picha."
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "Matokeo huwekwa kwenye `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` na hulazimishwa kwenye `mkfs_ubi.sh` kupitia ubatilisho wa `MKUBIFS_TOOL=` — la sivyo utafutaji unaotegemea PATH ungechukua nakala tuli iliyojengwa tayari ya SDK."
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "Asili (pin 10)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "Picha hurekodi ilikotoka katika `/etc/seedsigner-os-release`. URL ya git origin hutofautiana kwa kila clone (mkwaju wa mwisho, kiambishi tamati `.git`), kwa hiyo hati zote mbili za build ya ndani hufanya REPO kuwa hasa `https://github.com/<owner>/<repo>` na hutumia semi zilezile za BRANCH/COMMIT/DATE ambazo CI hurekodi — vinginevyo clone yenye remote inayoishia na mkwaju isingelingana kamwe na CI."
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: fanya diff, usijenge upya"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "Build mbili za commit ileile zisipolingana, endesha [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). Hupunguza \"hash zinatofautiana\" hadi kwenye faili moja mahususi — na kwa binary za ELF hadi kwenye string moja mahususi iliyopachikwa. Hutumia stdlib pekee; huendeshwa kwenye Windows. Tazama [docs/agents.md](agents.md#verifying-reproducibility) kwa jinsi ya kusoma matokeo yake, hasa kwamba tofauti **huenea**: faili ya ndani kabisa ambayo *yaliyomo* yake yalibadilika ndiyo chanzo kikuu, na kila kitu kinachofuata ni offset zilizosogezwa."
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: linganisha manifest za sha256"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "Picha za Luckfox ni mipangilio ya NAND (env/idblock/uboot/boot/userdata/rootfs), si picha za SD — hatua za MBR/FAT/squashfs za imgdiff.py hazihusiki. Badala yake linganisha matokeo ya CI `seedsigner_luckfox_images_sha256` dhidi ya `sha256sums.txt` ya build ya ndani: kila faili ya matokeo na kifurushi cha mwisho lazima vilingane baiti kwa baiti."
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "Utaratibu wa build mbili (jukwaa lolote)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "Jenga mara mbili kutoka commit ileile katika kontena lilelile (au CI + ndani)."
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "Linganisha hash; zikitofautiana, **fanya diff kabla ya kujenga upya** — kujenga upya hubadilisha pande zote mbili kwa wakati mmoja na kuharibu ushahidi."
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "Kinachouvunja (orodha ya ukaguzi ya matengenezo)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "Badiliko"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "Hatua inayohitajika baadaye"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "Kupandisha `SDK_COMMIT` (Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` huenda isiweze kutumika; malengo ya sed/awk katika patch-fs-determinism.sh huenda yamehama — lengo *lililobadilika* linaweza kukosa kufanya kazi kimyakimya, ilhali lililokosekana hushindwa kwa uwazi"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "Endesha tena build, hakikisha kila mstari wa \"pinned\" umechapishwa, kisha fanya build mbili na ulinganishe sha256sums.txt"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "Kuhariri header zilizowekwa pamoja (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "Pin za SHA-256 huzikataa (build hushindwa) — ni kwa makusudi; lakini ikiwa mtd-utils ya SDK itabadilisha include zake lazima usasishe nakala *na* hash kwa pamoja"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "Sasisha zote mbili, fanya build mbili"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "Kubadilisha `opt/luckfox/Dockerfile`"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "Hubatilisha hash zote za awali; pia lazima ihifadhi `liblzo2-2` na mstari wa wazi wa `COPY mkfs-ubifs-determinism/` (`assert_shared_build_files()` hushindwa haraka zikikosekana)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "Jenga upya picha, fanya build mbili, weka upya hash za msingi"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "Kuongeza upakuaji kwenye hati yoyote ya non-dev"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "Vipakuliwa visivyofungwa huvunja uwezo wa kurudiwa mara moja"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "Tumia `download_and_verify()` (au ukaguzi sawa wa sha256); funga hash"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "Kuongeza kifurushi kinachopachika metadata ya build"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "Uname/jina la mwenyeji/njia/muhuri wa muda wa kompyuta mwenyeji huvuja ndani ya picha (aina ya hitilafu ya OpenCV)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "Iondoe au fanya build ishindwe kwa uwazi; jaribu kwenye kompyuta mwenyeji mbili tofauti"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "Kubadilisha ref ya programu (`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "Inatarajiwa: picha hupachika commit ya programu — hash *zinapaswa* kutofautiana"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "Si kurudi nyuma"
 
