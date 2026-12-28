@@ -46,7 +46,7 @@ SEEDSIGNER_FIT_SIGNATURE="${SEEDSIGNER_FIT_SIGNATURE:-0}"
 export SEEDSIGNER_FIT_SIGNATURE
 # IRREVERSIBLE: when 1, the built loader burns the FIT pubkey hash to OTP on
 # first boot and turns secure boot on permanently. Never set in CI or a normal
-# build; see arm_fit_burn_key_hash below.
+# build; asks for confirmation, see confirm_fit_burn and arm_fit_burn_key_hash.
 SEEDSIGNER_FIT_BURN_KEY_HASH="${SEEDSIGNER_FIT_BURN_KEY_HASH:-0}"
 export SEEDSIGNER_FIT_BURN_KEY_HASH
 # Dir holding a real dev.{key,pubkey,crt} FIT signing triple; default: the
@@ -1107,8 +1107,12 @@ apply_otp_size_patch() {
 #       --build-tree <that dir>. The build itself never signs and never burns.
 # See docs/luckfox/secure-boot-bench-procedure.md.
 apply_fit_signature_config() {
-    [ "${SEEDSIGNER_FIT_SIGNATURE:-0}" = "1" ] || return 0
     local ubootdir="$WORK_DIR/luckfox-pico/sysdrv/source/uboot/u-boot"
+    if [ "${SEEDSIGNER_FIT_SIGNATURE:-0}" != "1" ]; then
+        # The checkout may still be armed, and its defconfig signed, by an earlier build
+        SEEDSIGNER_FIT_BURN_KEY_HASH=0 arm_fit_burn_key_hash "$ubootdir"
+        return 0
+    fi
     local cfgdir="$ubootdir/configs"
     print_step "Enabling FIT signature enforcement in U-Boot defconfig (SEEDSIGNER_FIT_SIGNATURE=1)"
     local f found=0 sym
@@ -1130,7 +1134,66 @@ apply_fit_signature_config() {
     # with "ERROR: No keys/dev.key" unless the dev.{key,pubkey,crt} triple is
     # present in the u-boot tree. Provide one so the build completes.
     provision_fit_build_keys "$ubootdir/keys"
-    arm_fit_burn_key_hash "$ubootdir"   # opt-in: SEEDSIGNER_FIT_BURN_KEY_HASH=1 (IRREVERSIBLE fuse)
+    arm_fit_burn_key_hash "$ubootdir"   # opt-in: SEEDSIGNER_FIT_BURN_KEY_HASH=1 (IRREVERSIBLE fuse); else disarms
+}
+
+# The same token as os-build.sh, sign-secure-boot.sh and rkloader.py.
+FIT_BURN_TOKEN="I-UNDERSTAND-THIS-BURNS-A-FUSE"
+
+# Make sure whoever runs an arming build means it, and knows which key it burns.
+# Asks on a terminal; without one, SEEDSIGNER_SB_CONFIRM has to hold the token.
+# Called before the hours-long build starts, and again just before arming.
+confirm_fit_burn() {
+    [ "${SEEDSIGNER_FIT_SIGNATURE:-0}" = "1" ] || return 0
+    [ "${SEEDSIGNER_FIT_BURN_KEY_HASH:-0}" = "1" ] || return 0
+    local public_key="$SCRIPT_DIR/secure-boot/dev-keys/dev.key"
+    local kept_key="$WORK_DIR/luckfox-pico/sysdrv/source/uboot/u-boot/keys/dev.key"
+    local own_key="" key="$public_key" answer=""
+    [ -z "${SEEDSIGNER_FIT_KEY_DIR:-}" ] || own_key="$SEEDSIGNER_FIT_KEY_DIR/dev.key"
+
+    # provision_fit_build_keys reuses a key that is already in the SDK checkout, even
+    # over SEEDSIGNER_FIT_KEY_DIR. The fuse can't be re-keyed, so don't go on with that.
+    if [ -f "$kept_key" ]; then
+        if [ -n "$own_key" ] && ! cmp -s "$own_key" "$kept_key"; then
+            print_error "refusing to arm the OTP burn: the SDK checkout holds a different key from an earlier build,"
+            print_error "  and that one would be burned instead of SEEDSIGNER_FIT_KEY_DIR=$SEEDSIGNER_FIT_KEY_DIR"
+            print_error "  Start from a pristine SDK checkout (delete $WORK_DIR/luckfox-pico) and build again."
+            exit 1
+        fi
+        key="$kept_key"
+    elif [ -n "$own_key" ]; then
+        [ -f "$own_key" ] || { print_error "SEEDSIGNER_FIT_KEY_DIR has no dev.key: $own_key"; exit 1; }
+        key="$own_key"
+    fi
+
+    [ "${SEEDSIGNER_SB_CONFIRM:-}" != "$FIT_BURN_TOKEN" ] || [ -z "${FIT_BURN_CONFIRMED:-}" ] || return 0
+
+    print_warning "================= IRREVERSIBLE ================="
+    print_warning "SEEDSIGNER_FIT_BURN_KEY_HASH=1: the first boot of this image burns a one-time fuse."
+    print_warning "The board will then ONLY boot firmware signed with this key. There is no undo:"
+    print_warning "  $key"
+    if cmp -s "$key" "$public_key"; then
+        print_error "That is the committed PUBLIC dev key. It gives NO protection, and the board can"
+        print_error "NEVER move to a key of your own. Only do this to a sacrificial test board."
+        print_error "To burn your own key, set SEEDSIGNER_FIT_KEY_DIR."
+    else
+        print_warning "If you lose this key, the board can never be updated again."
+    fi
+    print_warning "================================================"
+
+    if [ "${SEEDSIGNER_SB_CONFIRM:-}" != "$FIT_BURN_TOKEN" ]; then
+        if [ -t 0 ]; then
+            printf 'Type %s to continue: ' "$FIT_BURN_TOKEN"
+            read -r answer || true
+        fi
+        if [ "$answer" != "$FIT_BURN_TOKEN" ]; then
+            print_error "refusing to arm the OTP burn: not confirmed."
+            print_error "  To build without a terminal, set SEEDSIGNER_SB_CONFIRM=$FIT_BURN_TOKEN"
+            exit 1
+        fi
+        SEEDSIGNER_SB_CONFIRM="$answer"
+    fi
+    FIT_BURN_CONFIRMED=1
 }
 
 # IRREVERSIBLE. Arm the OTP key-hash burn. The build's u-boot make.sh never
@@ -1143,10 +1206,22 @@ apply_fit_signature_config() {
 # permanently. The pubkey burned is whatever signed this build (the committed
 # PUBLIC dev key unless SEEDSIGNER_FIT_KEY_DIR gave a real one). Off by default;
 # never set in CI or a normal build.
+#
+# The SDK checkout outlives the build here, and so does the patched make.sh: a
+# normal build must take the flag out again, or it would silently be armed too.
 arm_fit_burn_key_hash() {
-    [ "${SEEDSIGNER_FIT_BURN_KEY_HASH:-0}" = "1" ] || return 0
     local ubootdir="$1"
     local mk="$ubootdir/make.sh"
+    if [ "${SEEDSIGNER_FIT_BURN_KEY_HASH:-0}" != "1" ]; then
+        if [ -f "$mk" ] && grep -q -- '--burn-key-hash' "$mk"; then
+            sed -i 's/ --burn-key-hash//g' "$mk"
+            ! grep -q -- '--burn-key-hash' "$mk" \
+                || { print_error "could not disarm $mk, left armed by an earlier build"; exit 1; }
+            print_warning "an earlier build left the OTP burn armed in this SDK checkout; disarmed it"
+        fi
+        return 0
+    fi
+    confirm_fit_burn    # asked at the start of the build; this only re-checks
     print_step "ARMING OTP BURN — SEEDSIGNER_FIT_BURN_KEY_HASH=1 (IRREVERSIBLE)"
     print_success "  the built loader will write the FIT pubkey hash to OTP on first boot and"
     print_success "  turn on secure boot PERMANENTLY. Flash it only on a board you mean to fuse."
@@ -3013,6 +3088,9 @@ main() {
         check_and_install_dependencies "check"
     fi
     
+    # Ask now, not hours into the build
+    [ "$clone_only" == "true" ] || confirm_fit_burn
+
     # Clone repositories
     clone_repositories
     

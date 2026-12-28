@@ -262,7 +262,7 @@ This is what every build already does with the dev keys. Point it at your own ke
 | `SEEDSIGNER_FIT_KEY_DIR` | Directory holding `dev.key` + `dev.pubkey` + `dev.crt` for the RSA key (make them with `secure-boot/make-dev-keys.sh`, or `--from <pem>` for a BIP85 export). Default: the committed public dev key. **Only `build-local.sh` honours it: the Docker wrapper `build.sh` does not pass it into the container, so a Docker build silently signs with the public dev key.** |
 | `SEEDSIGNER_ROOTFS_KEY_DIR` / `SEEDSIGNER_ROOTFS_KEY_PASSPHRASE` | Minisign `dev.key`/`dev.pubkey` for the rootfs, and its passphrase (required for a real key; the committed dev key uses the public passphrase `seedsigner-dev`). |
 | `SEEDSIGNER_ROOTFS_VERIFY_UNFUSED=1` | Also verify the rootfs on unfused boards (CI input `rootfs_verify_unfused`; [§5.2](#52-rootfs-verification-implementation)). |
-| `SEEDSIGNER_FIT_BURN_KEY_HASH=1` | **Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. `os-build.sh` (Docker) also demands `SEEDSIGNER_SB_CONFIRM=I-UNDERSTAND-THIS-BURNS-A-FUSE`; **`build-local.sh` asks for no confirmation, and without `SEEDSIGNER_FIT_KEY_DIR` it arms a burn to the public dev key.** |
+| `SEEDSIGNER_FIT_BURN_KEY_HASH=1` | **Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. Both build scripts demand the token `I-UNDERSTAND-THIS-BURNS-A-FUSE`: `build-local.sh` asks you to type it, or takes it from `SEEDSIGNER_SB_CONFIRM` as `os-build.sh` (Docker) does. **Without `SEEDSIGNER_FIT_KEY_DIR` the build arms a burn to the public dev key.** |
 
 What the build signs, and in what order:
 

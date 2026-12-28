@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:26+0000\n"
+"POT-Creation-Date: 2026-12-28 16:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9644,7 +9644,7 @@ msgstr ""
 
 #. cell
 #: docs/luckfox/secure-boot.md
-msgid "**Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. `os-build.sh` (Docker) also demands `SEEDSIGNER_SB_CONFIRM=I-UNDERSTAND-THIS-BURNS-A-FUSE`; **`build-local.sh` asks for no confirmation, and without `SEEDSIGNER_FIT_KEY_DIR` it arms a burn to the public dev key.**"
+msgid "**Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. Both build scripts demand the token `I-UNDERSTAND-THIS-BURNS-A-FUSE`: `build-local.sh` asks you to type it, or takes it from `SEEDSIGNER_SB_CONFIRM` as `os-build.sh` (Docker) does. **Without `SEEDSIGNER_FIT_KEY_DIR` the build arms a burn to the public dev key.**"
 msgstr ""
 
 #: docs/luckfox/secure-boot.md

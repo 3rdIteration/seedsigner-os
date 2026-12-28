@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:26+0000\n"
+"POT-Creation-Date: 2026-12-28 16:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -8797,8 +8797,8 @@ msgid "Also verify the rootfs on unfused boards (CI input `rootfs_verify_unfused
 msgstr "Verificar el rootfs también en placas sin el fusible quemado (entrada de CI `rootfs_verify_unfused`; [§5.2](#52-rootfs-verification-implementation))."
 
 #: docs/luckfox/secure-boot.md
-msgid "**Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. `os-build.sh` (Docker) also demands `SEEDSIGNER_SB_CONFIRM=I-UNDERSTAND-THIS-BURNS-A-FUSE`; **`build-local.sh` asks for no confirmation, and without `SEEDSIGNER_FIT_KEY_DIR` it arms a burn to the public dev key.**"
-msgstr "**Armar el fusible** en el loader compilado ([§3.2](#32-ways-to-arm)). CI nunca lo establece. `os-build.sh` (Docker) exige además `SEEDSIGNER_SB_CONFIRM=I-UNDERSTAND-THIS-BURNS-A-FUSE`; **`build-local.sh` no pide ninguna confirmación y, sin `SEEDSIGNER_FIT_KEY_DIR`, arma un quemado con la dev key pública.**"
+msgid "**Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. Both build scripts demand the token `I-UNDERSTAND-THIS-BURNS-A-FUSE`: `build-local.sh` asks you to type it, or takes it from `SEEDSIGNER_SB_CONFIRM` as `os-build.sh` (Docker) does. **Without `SEEDSIGNER_FIT_KEY_DIR` the build arms a burn to the public dev key.**"
+msgstr "**Armar el fusible** en el loader compilado ([§3.2](#32-ways-to-arm)). CI nunca lo establece. Los dos scripts de compilación exigen el token `I-UNDERSTAND-THIS-BURNS-A-FUSE`: `build-local.sh` te pide que lo escribas, o lo toma de `SEEDSIGNER_SB_CONFIRM` como hace `os-build.sh` (Docker). **Sin `SEEDSIGNER_FIT_KEY_DIR`, la compilación arma un quemado con la dev key pública.**"
 
 #: docs/luckfox/secure-boot.md
 msgid "What the build signs, and in what order:"
