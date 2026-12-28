@@ -207,7 +207,7 @@ BR2_ARM_FPU_VFPV4D16=y
 - ✅ All features work
 - ✅ Lower cost
 
-If you still want to explore building a custom toolchain despite these downsides, I can provide detailed implementation steps. However, **I strongly recommend against it** for this project.
+Building a custom toolchain is possible despite these downsides, but it is **strongly discouraged** for this project.
 
 ## References
 - [Buildroot Manual: Toolchain](https://buildroot.org/downloads/manual/manual.html#_cross_compilation_toolchain)

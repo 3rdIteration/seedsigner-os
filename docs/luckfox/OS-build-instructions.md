@@ -499,7 +499,7 @@ Start the build:
 
 
 This commands sets the build targets:
-Select, Pico Pro Max, buildroot, and SPI.
+select Pico Pro Max, buildroot, and SPI.
 ```bash
 # set build configuration
 ./build.sh lunch
@@ -593,7 +593,7 @@ Final Piece of Sanity Checking:
 dbg='yes' ./tools/linux/Linux_Upgrade_Tool/rkdownload.sh -d output/image/
 ```
 
-Package into single flashable ISO image:
+Package into a single flashable image:
 ```bash
 cd /mnt/host/output/image
 /mnt/cfg/buildroot/blkenvflash seedsigner-luckfox-pico.img
@@ -618,7 +618,7 @@ Put MicroSD Card into Luckfox Pico Device.
 adb shell
 ```
 
-TODO: Link to next steup in the install/setup process
+TODO: Link to next step in the install/setup process
 
 ## Official resources
 

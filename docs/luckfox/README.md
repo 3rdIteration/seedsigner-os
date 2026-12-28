@@ -216,7 +216,7 @@ can't silently ship a camera with no tuning data. The fold itself is done by the
 
 There are three ways to build: `.github/workflows/build-luckfox.yml` (CI, which now runs `os-build.sh` in
 Docker), `opt/luckfox/os-build.sh` (Docker), and `opt/luckfox/build-local.sh` (no Docker). **Shared logic lives in
-`opt/luckfox/*.sh`; change the script, never one caller.** Every one of these is invoked by all three:
+`opt/luckfox/*.sh`; change the script, never one caller.** Every one of these is invoked by both scripts:
 
 | Script | Does |
 |---|---|
