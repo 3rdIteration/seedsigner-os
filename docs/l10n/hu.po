@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:22+0000\n"
+"POT-Creation-Date: 2026-12-28 13:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hu\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "Cél"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "A reprodukálhatóság ellenőrzése"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "Buildprofilok"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "A SeedSigner OS több hardverplatformot támogat, mindegyiket különböző felhasználási célú változatokkal. Ez a dokumentum elmagyarázza a profilok elnevezési szabályait, a profiltípusok közötti különbségeket, és azt, hogyan valósulnak meg az egyes buildszinteken."
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "A profilok elnevezési szabálya"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "A profilok ezt a mintát követik: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "Összetevő"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "Értékek"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "Leírás"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "Célhardver-platform"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "van / nincs"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "NFC-olvasót és JavaCard-okoskártyás eszközöket tartalmaz"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "Fejlesztői build hálózattal, SSH-val, hibakereső eszközökkel"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**Jelenlegi profilok:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "Profil"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "Hardver"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "Állapot"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "Éles"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "Fejlesztés"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4` (és mindegyik ezzel is: `-dev`)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "Mint fent"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "Mindkettő"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "Kiadási lemezképekhez nem használatos"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "A dev és a non-dev különbségei"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "A fejlesztői buildek (`-dev`) hálózatot, SSH-hozzáférést és hibakereső eszközöket tartalmaznak. Az éles buildek (non-dev) légréssel elszigeteltek, minimálisak, és determinisztikus, reprodukálható lemezképeket állítanak elő."
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Buildroot-csomagok (defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "Funkció"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "SSH-kiszolgáló (`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "Benne van"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "Eltávolítva"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "Csomagkezelők (`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "HTTP-kliensek (`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "WiFi-eszközök (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "DHCP-kliens"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "Engedélyezve (`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "Szövegszerkesztők (`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "CA-tanúsítványok"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Busybox-appletek"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip` (iproute2 csomag)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc` (DHCP-kliens)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "Letiltva (a teljes `wget` csomag használatos)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "Kernelkonfiguráció"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "Ez a legjelentősebb különbség a dev és a non-dev buildek között. A non-dev kernelekből kimarad a hálózati verem, és korlátozott a képernyőkimenet, hogy kisebb legyen a támadási felület és a lemezkép."
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**Hálózat (a non-dev buildben letiltva):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "Beállítás"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "IPv4-protokollverem"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "IPv6-protokollverem"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "Hálózati eszközök keretrendszere"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "Nyers csomagokat kezelő socketek"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "PHY-eszközök könyvtára"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "WiFi-illesztőprogramok (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "Engedélyezve (Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "Vezeték nélküli hálózat"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "Ethernet-vezérlő (`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "A Pi beépített Ethernete"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "USB-s hálózati illesztőprogramok (~30 beállítás)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "USB–Ethernet-adapterek"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**Kijelző/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "La Frite-on letiltva; Pi-n beépítve (lásd lentebb)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "Szöveges konzol framebufferen"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "Engedélyezve (Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "Kiegészítő kijelzőeszközök"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "Letiltva ennél: `pi0-smartcard`; a többi okoskártyás Pi-profilban engedélyezve"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "A Pi HDMI-framebuffer illesztőprogramjához szükséges DMA"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "DMA-pufferek megosztása a HDMI-hez"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "A La Frite eltávolítja a grafikus illesztőprogramokat. A Pi-kernelek megtartják őket, de `CONFIG_DMA_BCM2708` nélkül a HDMI-framebuffer illesztőprogramja nem tud elindulni; a `pi0-smartcard` így kapcsolja ki a HDMI-t. Emellett minden non-dev lemezkép ide küldi a kernelkonzolt: `ttynull`, így a képernyőn nem jelennek meg kernelüzenetek."
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**További kernelkülönbségek:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "Indok"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` vagy `m`, a laptól függően"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "Hozzáférés a kernelkonfigurációhoz futásidőben (az `m` is beépül, mert a modulok ki vannak kapcsolva)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Önkéntes (voluntary)"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "Teljes preempció"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "Determinisztikus ütemezés éles használatra"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "Initramfs-tömörítés"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4 (La Frite-on GZIP)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "Gyorsabb indulás éles használatban"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**Megjegyzés:** A `CONFIG_NET=y` és a `CONFIG_UNIX=y` az okoskártyás profilok mindkét módjában engedélyezve marad. A SeedSigner OS initramfs-ének a belső műveletekhez alapvető kernelhálózati infrastruktúrára van szüksége, de mivel az `INET`, az `IPV6` és a `NETDEVICES` le van tiltva, a felhasználói térből sem hálózati verem, sem eszközhozzáférés nem érhető el."
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**Megvalósítási módok:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Pi-profilok**: Teljes `kernel.config` fájlok. A dev konfigurációk egy egyébként azonos alapkonfiguráció végéhez adják hozzá a hálózati és kijelzőbeállításokat."
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**La Frite-profil**: A `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` beállítást (arm64 upstream defconfig) használja egy kerneltöredékkel. A non-dev töredék kifejezetten letiltja az architektúra alapértelmezésében engedélyezett hálózati és kijelzőbeállításokat, és csak az initramfs indításához szükséges beépített illesztőprogramokat tartja meg (soros konzol, MMC, SPI, hardveres RNG, USB-gazda és USB-kamera)."
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "A lemezkép létrehozásának módja"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "Szempont"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "Eszköz"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "Kézi, determinisztikus szkript"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "Reprodukálhatóság"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "Nem (pl. véletlenszerű lemezazonosító)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "Igen (determinisztikus kimenet)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "FAT32 fájlrendszer"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "Szokásos `mkfs.vfat`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant` (nincs véletlenszerű UUID, rögzített időbélyeg)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "Partíciócímke-azonosító"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "Véletlenszerű"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "Rögzített (`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "Fájlok időbélyegei"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "Rögzítve ezzel: `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "Egységesítve erre: `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "Bootloader-hash"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "Ellenőrzés nélkül letöltve (dev) / gyorsítótárazva ezzel: `wget -nc`"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "SHA-256-tal ellenőrizve (`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "A non-dev lemezképek úgy készülnek, hogy ugyanabból a commitból **minden build bájtra azonos** legyen. Ez a következőket teszi lehetővé:"
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "A kiadási lemezképek ellenőrzőösszegeit a végfelhasználók is ellenőrizhetik"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "Az ellátási láncba való illetéktelen beavatkozás észlelése"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "A buildváltoztatások megbízható A/B tesztelése diff segítségével"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "A determinizmus teljes, platformonkénti mechanizmusait (köztük a Luckfox Pico Rockchip SDK-jának rögzítéseit) és azok ellenőrzését lásd itt: [reproducibility.md](reproducibility.md)."
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "A rootfs-overlay felépítése"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "Könyvtár"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "Tartalom"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "Csak La Frite: mdev.conf, reader.conf.d (hardverkonfiguráció)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "A post-build.sh másolja be"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "Nincs jelen"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "Csak dev: a forrást a MicroSD-ről felülbíráló indítószkript, valamint a hálózat és az SSH beállítása"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "A dev profilok `post-build.sh` szkriptje a közös `rootfs-overlay-dev/` könyvtárból másol fájlokat a cél-rootfsbe. Ez az overlay egy indítószkriptet tartalmaz, amellyel az alkalmazás forrása felülbírálható a MicroSD-kártya `seedsigner/src/` könyvtárából — ez hasznos az újrafordítás nélküli, iteratív fejlesztéshez. A non-dev buildek nem tartalmazzák ezt a lehetőséget."
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "Az okoskártyás és az okoskártya nélküli változat különbségei"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "Az okoskártyás profilok NFC-olvasással és JavaCard-okoskártyák előkészítésével bővítik a képességeket."
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "Okoskártya nélkül"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**NFC-verem**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "Nincs benne"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID (USB-s okoskártya)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Python-kriptográfia**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "Minimális (`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**Python az okoskártyákhoz**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "`diy-tools.squashfs` (Java JDK, Ant, Satochip-forrás) a boot partíción"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses` (`pinentry-tty` ennél: `lafrite-smartcard`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**Kijelző nélküli (headless) mód**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "Nem — a SeedSigner LCD-felületét használja"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "Az okoskártyás verem révén az eszköz NFC- vagy USB CCID-olvasón keresztül használhat okoskártyákat, a szabványos PC/SC-olvasókkal és a GnuPG-vel kompatibilis módon. A DIY-eszközök squashfs-e mindent tartalmaz, ami egy Satochip JavaCard otthoni elkészítéséhez és programozásához kell. A [DIY-eszközök: ellenőrzés és csatolási napló](diy_tools.md) oldal leírja, hogyan történik a squashfs hashének ellenőrzése és futásidejű automatikus csatolása, és hogyan olvasható a `/tmp/diy-mount.log`."
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "A non-dev buildek célja a teljes reprodukálhatóság: ugyanaz a commit a fordító géptől és az időponttól függetlenül bájtra azonos `.img` fájlokat eredményez."
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**Fő mechanizmusok:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "`BR2_REPRODUCIBLE=y` a defconfigban — eltávolítja az időbélyegeket a Buildroot-csomagokból"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "`SOURCE_DATE_EPOCH=1` és `PYTHONHASHSEED=0` a Python-bájtkód fordításához"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — kiküszöböli a véletlenszerű UUID-ket és a buildidőbélyegeket a FAT32-ből"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "Rögzített partíciócímke-azonosító (`ba5eba11`) minden profilban"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "A boot partíció összes fájljának időbélyege egységesen `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "A külső letöltések SHA-256-ellenőrzőösszeggel ellenőrizve (bootloader, előre elkészített DIY-eszközök squashfs-e, 0.8.6-os microSD-lemezképek)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "A nem determinisztikus fájlokat a post-build eltávolítja (a cryptography RECORD fájlja, gazdagépi útvonalakat tartalmazó Python pyc fájlok)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**A dev buildek nem reprodukálhatók** — a `genimage` eszközt használják, amely buildidőben keletkező metaadatokat ágyaz be, és olyan csomagokat tartalmaznak, amelyeknek nem determinisztikus buildtermékei lehetnek. Ez elfogadható, mivel a dev lemezképek csak helyi fejlesztésre és tesztelésre szolgálnak."
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "SeedSigner SD-kártya-lemezkép készítése"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "Állítsa össze a SeedSigner OS-t a SeedSigner alkalmazáskódjával együtt egy lemezképfájlba, amely SD-kártyára írható és futtatható a SeedSigneren. <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 Gyors kezdés: reprodukálható SeedSigner-build! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "A függőségek telepítése"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker (válasszon egyet):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "Asztali felhasználóknak: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "Vagy linuxos parancssorhoz: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "A Windows PowerShell felhasználóinak a [`git` telepítésére](https://git-scm.com/download/win) is szükségük lehet"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "A SeedSigner OS tárolójának klónozása"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "Egy terminálablakban:"
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "A build beállítása és indítása"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "Környezeti változók beállítása"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "Kényszerítse a Dockert, hogy amd64-en futó konténerben fordítson, így akkor is azonos eredményt kap, ha a tényleges processzora eltérő:"
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "Válassza ki a lap típusát az alábbi [lapkonfigurációk](#board-configs) listájából."
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "Ha nem biztos benne, a legtöbb esetben ezt kell megadni: `pi0`."
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "Állítsa be a SeedSigner kódjának kívánt kiadási tagjét (lásd: https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "Váltson ebben a tárolóban az azonos nevű tagre (minden kiadás ugyanazt a tagnevet használja mindkét tárolóban)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "Inicializálja és frissítse a submodule-okat (buildroot) a seedsigner-os tárolóból"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "Indítsa el a buildet!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Windowsos előfeltételek (PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "Ezeket a tároló **klónozása előtt** kell beállítani. Ha már klónozta, a beállításuk után klónozza újra."
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "Kapcsolja be a **Developer Mode** (fejlesztői mód) lehetőséget a Windowsban (Settings → System → For Developers → Developer Mode), hogy a Git létrehozhasson szimbolikus linkeket."
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "Állítsa be a Gitet az LF sorvégek és a szimbolikus linkek megőrzésére:"
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "Nem kötelező: a submodule-ok inicializálása után ellenőrizze, hogy a GCC hashfájlja szimbolikus link-e:"
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "A build a processzortól függően 25 perctől 2,5 óráig vagy még tovább tarthat, és 20-30 GB lemezterületet igényel."
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "A build eredménye"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "Amikor a build elkészült, ezt látja:"
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "A fenti második sor az elkészült lemezképfájl SHA256-hashét mutatja. Ennek a hashnek egyeznie kell a választott `RELEASE_TAG` + `BOARD_TYPE` kombinációhoz tartozó, [a 3rdIteration/seedsigner tárolóban közzétett](https://github.com/3rdIteration/seedsigner/releases) kiadási lemezkép hashével. (A fájlnévben a tag minden `+` jeléből `_` lesz, és a tag után még egy `_` következik.) Ha a hashek egyeznek, sikeresen igazolta a reprodukálható buildet!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Megjegyzés Windowshoz (PowerShell):** Egyes windowsos buildek LF sorvégekkel és engedélyezett szimbolikus linkekkel is a közzétett kiadásétól eltérő hasht adhatnak. Reprodukálható buildekhez továbbra is a WSL2 az ajánlott út."
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "Ha a hashek nem egyeznek"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "Ne fordítson újra a hiba kivizsgálásához — hasonlítsa össze közvetlenül a két lemezképet:"
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "A [`tools/imgdiff.py`](../tools/imgdiff.py) pontosan megmutatja, melyik fájl tér el a boot partíción, La Frite lemezképeknél pedig azt is, melyik fájl a gyökérfájlrendszeren belül (programbinárisoknál azt is, melyik beágyazott karakterlánc). Csak Python 3 kell hozzá (sem mtools, sem loopback-csatolás), és `0` kóddal lép ki, ha a lemezképek bájtra azonosak. A kimenet értelmezését lásd: [agents.md](agents.md#verifying-reproducibility)."
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "A kész lemezképfájl az `images` alkönyvtárban lesz."
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "Ez a lemezkép SD-kártyára írható és futtatható a SeedSigneren."
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "Átmeneti hálózati hibák"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "A build három ponton nyúl ki a hálózatra — amikor a Buildroot letölti a csomagok forrásait, a SeedSigner alkalmazás `git clone` műveleténél és a `pip` futásakor —, és a sikertelen buildek messze leggyakoribb oka az, hogy ezek valamelyike éppen rossz percét éli, nem pedig a forrásfa hibája. Tipikus példa, amikor a Buildroot tartalék tükörszervere Cloudflare-féle `522` hibát ad vissza:"
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "Az `opt/build.sh` ezeket maga kezeli, így a build általában átvészeli őket, és nem áll le:"
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**A letöltések HTTP-hiba esetén újrapróbálkoznak.** A Buildroot alapértelmezett `wget -nd -t 3` parancsa *nem* próbálja újra a HTTP-hibaválaszt — a `-t` csak a kapcsolati szintű hibákra vonatkozik, így egy `5xx` már az első válasznál meghiúsítja a letöltést. A build saját `BR2_WGET` értéket ad át, `--retry-on-http-error` és `--waitretry` kapcsolóval."
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**Maga a build is újrapróbálkozik, de csak akkor, ha a hiba átmenetinek tűnik.** A Buildroot a csomagonkénti `.stamp_*` fájlok alapján folytatja, így az újrapróbálkozás a hibás csomagnál veszi fel a fonalat. A valódi fordítási hibát *nem* próbálja újra — azonnal leáll, ahelyett hogy órákig ismételné."
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**Az alkalmazás klónozása és a pip-telepítések újrapróbálkoznak**, és minden kísérlet előtt törlődik a részleges checkout."
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "A környezeten keresztül hangolható (az alapértékekkel):"
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "Változó"
+
+#: docs/building.md
+msgid "Default"
+msgstr "Alapérték"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "Kísérletek száma minden hálózatfüggő lépésnél"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "A kísérletek közötti másodpercek"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "A Buildroot letöltési parancsa"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "Ha újrapróbálkozás helyett gyors leállást szeretne, állítsa be ezt: `NETWORK_MAX_ATTEMPTS=1`. Ezeket a `docker-compose.yml` továbbítja a konténerbe, így helyben és a CI-ben ugyanúgy működnek."
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "A Luckfox-build külön pipeline (a Rockchip gyártói SDK-ja, saját Buildroottal), és nem futtatja az `opt/build.sh` szkriptet, ezért a fenti újrapróbálkozásokat sem örökli. Ugyanezt a letöltési megerősítést ehelyett az `opt/luckfox/configs/luckfox_pico_defconfig` tartalmazza, amelyet minden Luckfox-build az SDK Buildrootjába másol:"
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "A `BR2_WGET` ugyanazt a `--retry-on-http-error` kezelést kapja."
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "A `BR2_BACKUP_SITE` üres. Korábban ugyanazt a kiszolgálót nevezte meg, mint a `BR2_PRIMARY_SITE`, így az 5 lehetséges URI-ból 4 egyetlen tükörszerverre mutatott — ez bármilyen kiesésnél megkettőzött munka, és még több, mióta minden URI újrapróbálkozik."
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "Megjegyzés: a `BR2_WGET` (a *gazdagép* letöltési parancsa, amelyet a build használ) nem áll kapcsolatban ezzel: `BR2_PACKAGE_WGET` (wget *az eszközön*, amelyet a non-dev eltávolít)."
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "Az SDK buildlépései is újrapróbálkoznak, ha egy hiba átmenetinek tűnik (`opt/luckfox/retry-network.sh`; ugyanaz a két `NETWORK_*` változó, de az alapérték `5` kísérlet és `120` másodperc). A Luckfox SDK és az alkalmazás `git clone` műveletei egyelőre nem próbálkoznak újra — lásd: `opt/luckfox/prepare-sdk-checkout.sh` és `prepare-app-checkout.sh`."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Lapkonfigurációk"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "Lap"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "Lemezkép neve"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "A buildszkript kapcsolója"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "Minden cél buildelése"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(a fentiek mindegyike)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "A dev és non-dev buildek különbségeit, az okoskártyás és okoskártya nélküli profilokat, valamint a kernel platformonkénti konfigurálásának módjait lásd itt: [build_profiles.md](build_profiles.md)."
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "Hardveres entrópia a támogatott lapokon"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "Platformonként eltér, hogyan jut el a véletlenszerűség a SeedSigner alkalmazáshoz, és az eltérések pusztán a lapkonfigurációkból nem nyilvánvalók. Ez az oldal rögzíti a jelenlegi állapotot, azt, hogy az egyes lapok miért így vannak beállítva, és hogy ez hogyan ellenőrizhető egy működő eszközön."
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "Hogyan jut el az entrópia az alkalmazásig"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "Az alkalmazás soha nem olvas közvetlenül hardveres RNG-t. Minden útvonal — a seed generálása, a kamera entrópiája, a PIN-saltok — az `os.urandom()` híváson, vagyis a kernel CSPRNG-jén (`getrandom(2)`) keresztül halad. **Ez így helyes, és nem szabad megváltoztatni:** kulcsanyagot a kernel CSPRNG-jéből helyes venni."
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "Ez az oldal más kérdésre válaszol: *valóban eljut-e a hardveres RNG ebbe a kernelpoolba?* Egy CSPRNG akkor is statisztikailag tökéletes kimenetet ad, ha semmilyen hardveres forrás nem táplálja, ezért ez a `/dev/urandom` vizsgálatával nem állapítható meg."
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "Két mechanizmus továbbít bájtokat a `/dev/hwrng` eszközből a kernelpoolba, és egy lapnak **legalább az egyikre** szüksége van:"
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`, a kernelen belüli feltöltő szál.** A `drivers/char/hw_random/core.c` csak akkor indítja el, ha a regisztrált illesztőprogram nem nulla `quality` értéket jelent. Ezután bitenként `quality/1024` bit entrópiát ír jóvá. A legtöbb illesztőprogram egyáltalán nem állít be quality értéket; ilyenkor ez a szál **soha nem fut**."
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd`, az `rng-tools` csomagból.** Felhasználói térben futó démon, amely a `/dev/hwrng` eszközt olvassa, FIPS 140-2 szerinti folyamatos teszteket futtat rajta, és az eredményt entrópia-jóváírással juttatja be ezen keresztül: `RNDADDENTROPY`. Így van telepítve: `/etc/init.d/S21rngd`."
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "A lapok jelenlegi állapota"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "RNG-illesztőprogram"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "Az illesztőprogram `quality` értéke"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "Fut a `khwrngd`?"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "A hardveres entrópia eljut a poolba"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "igen"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "mindkettőn keresztül"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — okoskártyás buildek"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "nem"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "ezen keresztül: `rngd`"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — sima buildek"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "igen *(hozzáadva — lásd lentebb)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite (csak okoskártyás)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "nincs beállítva, így a core 1024-es alapértéke érvényes (6.6-os kernel)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "Az RV1103/RV1106 TRNG-je **TRNG v1, különálló IP-blokk** (`rng@ff448000`, saját `HCLK_TRNG_NS` órajellel) — *nem* az az RNG, amely a crypto v1/v2 hardveren a kriptoblokkon belül volt. A `&crypto` engedélyezése ezért **nem** ad `/dev/hwrng` eszközt; a kettő független egymástól."
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "Az `rv1106.dtsi` fájlban az `&rng` `status = \"disabled\"` állapotú, és csak azért van engedélyezve, mert az upstream `rv1106-evb.dtsi` — amelyet minden Luckfox-lap `.dts` fájlja behúz — bekapcsolja. Mivel ez egy nem általunk felügyelt upstream-függőség, az `opt/luckfox/os-build.sh` maga rögzíti az `&rng` állapotát `okay` értékre (`apply_rng_dts_patch` → `enable_dts_node`), és hibával leállítja a buildet, ha ez nem ellenőrizhető, ahelyett hogy a szerencsére bízva örökölné a beállítást. Egy SDK-léptetés így többé nem távolíthatja el észrevétlenül az entrópiaforrást. (A `&crypto` csomópontot szándékosan nem bántjuk — lásd lentebb a hardveres kriptográfiáról szóló megjegyzést.)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "A `rockchip-rng.c` beállítása `quality = 999`, így a `khwrngd` fut, és bájtonként nagyjából 7,8 bitet ír jóvá. Az `rng-tools` is telepítve van, ami egy második, függetlenül tesztelt útvonalat ad."
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "Megjegyzés: a `BR2_PACKAGE_URANDOM_SCRIPTS=y` be van állítva, de a Luckfox rootfs-e csak olvasható squashfs tmpfs-overlayekkel, ezért az elmentett seed **nem** éli túl a ki- és bekapcsolást. Minden indulás üres poolról kezdődik, és a TRNG-re támaszkodik. Mivel RTC sincs, ezen a platformon a TRNG nélkülözhetetlen, nem pusztán kellemes ráadás."
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "A `bcm2835-rng` (Pi 0/02W/2) és az `iproc-rng200` (Pi 4) **nem állít be `.quality` értéket**, és a hwrng core `default_quality` értéke 0. A `khwrngd` ezért soha nem indul el, és a `/dev/hwrng` felhasználói térből való olvasása semmit sem ír jóvá. A Pi-n az `rngd` az *egyetlen* mechanizmus, amely hardveres entrópiát juttat a poolba."
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "Az **okoskártyás buildekben mindig is be volt állítva a `BR2_PACKAGE_RNG_TOOLS=y`**. A sima buildekben nem, vagyis a `/dev/hwrng` létezett, de soha semmi nem olvasta, és a hardveres RNG nulla bittel járult hozzá. A `BR2_PACKAGE_RNG_TOOLS=y` bekerült a nyolc sima lap-defconfigba (`pi0`, `pi02w`, `pi2`, `pi4` és ezek `-dev` változatai), így minden Pi-lemezkép azonosan viselkedik."
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "Két kapcsolódó megjegyzés:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "Az `opt/pi0/board/kernel.config` fájlban a `CONFIG_HW_RANDOM` ki volt kommentezve, míg minden más Pi-lap kifejezetten beállította. Mivel a `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` miatt ez a fájl alkotja a teljes `.config` fájlt, és a `CONFIG_MODULES` ki van kapcsolva, az `olddefconfig` a Kconfig `default m` értékét `y` értékre emelte, így az illesztőprogram mégis belefordult — helyesen, de véletlenül. Most már kifejezetten be van állítva."
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "Minden Pi- és La Frite-lap teljes egészében a RAM-ban lévő initramfsből fut, így egyik platformon sem marad meg entrópiaseed az újraindítások között. A poolt induláskor ehelyett az `rngd` tölti fel újra."
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "Ellenőrzés az eszközön"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "Használjon **dev** lemezképet — a non-dev UART-on nincs shell."
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "Ha a 4. lépés egy Pi-lemezképen sikertelen, a hardveres RNG semmivel sem járul hozzá — pontosan ezt a regressziót előzi meg az `rng-tools` hozzáadása."
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**Munkaasztali teszttel igazolva egy SeedSigner Luckfox Pico Mini NAND-builden (RV1103, dev, 2026-09):** az `rng_current` értéke `rockchip`, a kernelen belüli `[hwrng]` feltöltő szál **fut** (pid 41), a `/dev/hwrng` minden olvasáskor új bájtokat ad, a bootnaplóban szerepel a `random: crng init done`, a „Seeding 256 bits and crediting” és a `Starting rngd` — a TRNG-útvonal tehát teljesen működik, a kthreaden és az `rngd` démonon keresztül is. Ez az az entrópiagarancia, amelyről ez a branch szólt, és valódi hardveren is teljesül."
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**A hardveres *kripto*motor szándékosan NINCS engedélyezve** (a fenti 5. lépés semmit sem ad vissza — ez tájékoztató jellegű). A SeedSigner szoftveres kriptográfiát használ, és soha nem nyúl a motorhoz. Egy korábbi build kikényszerítette a gyűjtő `CONFIG_CRYPTO_DEV_ROCKCHIP=y` beállítást, és rögzítette a `&crypto` csomópontot, de ebből soha nem lett működő illesztőprogram: az RV1106-on az algoritmusok kódja a `CONFIG_CRYPTO_DEV_ROCKCHIP_V3` feltételhez van kötve, így semmi sem fordult le — ezt egy felírt lap igazolta (a `/proc/crypto` nem tartalmaz `rk` bejegyzést, a `/sys/bus/platform/drivers/` alatt nincs kripto-illesztőprogram, a `ff440000.crypto` nincs illesztőprogramhoz kötve). A build ellenőrzése csak a *defconfig szövegét* vizsgálta greppel, ezért ettől függetlenül „enabled” üzenetet írt ki. Ezt a hatástalan engedélyezést és a `&crypto` DTS-rögzítését **eltávolítottuk** — a build most csak a TRNG-t engedélyezi (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), és valójában ez működik. A hardveres kriptográfia visszaállításához `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` és a tényleges `.config`/`/proc/crypto` tartalmát vizsgáló, build utáni ellenőrzés kellene."
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "Ismert korlát: az alkalmazás RNG-állapotfigyelője"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "Az alkalmazás tárolójában lévő `HardwareRngMonitorThread` (`src/seedsigner/hardware/rng_monitor.py`) az `os.urandom()` kimenetéből vesz mintát, és statisztikai állapotellenőrzéseket futtat rajta — Shannon-entrópia, beragadt minta és rövid ciklus észlelése."
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "Mivel az `os.urandom()` CSPRNG-kimenet, **ezek az ellenőrzések akkor sem bukhatnak el, ha a hardveres RNG indulás óta halott.** A figyelő hasznos védelem a hibás `getrandom()` ellen, de a neve ellenére semmit sem mond a TRNG-ről. A beragadt vagy meghibásodott hardveres RNG észleléséhez közvetlenül a `/dev/hwrng` eszközt kell olvasni, amit az `rngd` FIPS-tesztjei már most is megtesznek minden lapon."
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "Ha egy jövőbeli módosítás az alkalmazásból mintavételezné a `/dev/hwrng` eszközt, figyelembe kell vennie a fenti platformkülönbségeket: a Pi-n az eszközcsomópont abban a hibaállapotban is létezik és olvasható, amikor semmi sem táplálja a kernelpoolt, ezért a puszta megnyitása nem elegendő állapotellenőrzés."
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "Lásd még"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot és az RV1106 kriptoblokkja"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) és §2.2.4 (ellenőrzés)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "Hivatkozások"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "Áttekintés"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "Hivatkozás"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "Előfeltételek"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "Hol"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "Megjegyzés"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "Megjegyzések:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "Kérdés"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "Kockázat"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ Igen"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "Kulcs"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "Méret"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "Okoskártyák"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — a központi oldal: háttér, kiadás aláírása (mind a négy módszer), a fuse égetése és helyreállítás, jövőbeli munka, megállapítások. A [§8 Hivatkozások és források](secure-boot.md#8-links-and-resources) szakasz felsorol minden kapcsolódó dokumentumot, eszközt és külső hivatkozást."
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "Szükséges hozzá"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "Hogyan működik"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "Eredmény"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "Mit csinál"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "Egy terjesztett SeedSigner Luckfox-lemezkép ellenőrzése"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "Két független kérdés, amelyekre két különböző ellenőrzés ad választ. Mindkettőt végezze el."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "Ellenőrzés"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**Hitelesség** — azzal a kulccsal írták alá, amelyben megbízom?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "a közzétett nyilvános kulcsok"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**Reprodukálhatóság** — megfelel a közzétett forrásnak?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + összehasonlítás"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "újrafordítás a rögzített commitból"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "Egyik ellenőrzéshez sem kell az aláírókulcs, a gyártói eszközök, a Rockchip SDK vagy buildfa. Mindhárom ellenőrző tisztán Python, csak a standard könyvtárat használja, és bárhol fut, magán az eszközön is:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — a loader és az idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — a rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**Az alapértelmezett buildet közzétett kulccsal írják alá.** A CI alapértéke `signing: on`, és a tárolóba commitolt *nyilvános* dev key-eket használja, így egy szokásos artifact átmegy az ellenőrzésen, de **nem védett** — bárki készíthet olyan lemezképet, amely átmegy. Azt ellenőrizze, *melyik* kulccsal írták alá (lásd lentebb), ne csupán azt, hogy az ellenőrzés sikerült-e."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. Hitelesség"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "A NAND- és eMMC-csomagokban nincs `rootfs.img.minisig` / `rootfs.img.size` a rootfs mellett, és NAND esetén az aláírás a logikai UBI-kötetre vonatkozik, nem a fájlra. Ezekhez használja ezt: `luckfox_release.py check` (lásd lentebb)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "A kilépési kód jó aláírásnál `0`, rossznál `2`, így ezek szkriptben összefűzhetők."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "Ha azt szeretné látni, *melyik* kulcshoz van kötve egy lemezkép, a nyilvános kulcs nélkül is megteheti:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "Kiírja a beágyazott modulus SHA-256-értékét. Ezt vesse össze a várt kulccsal. A két közzétett dev key — **amelyek nem nyújtanak védelmet** — a következő:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "FIT/loader RSA-modulus (ahogyan az `rkloader.py inspect` kiírja: a 256 bájtos big-endian modulus SHA-256-értéke)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "rootfs minisign `dev.pubkey` (a fájl hashe)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "rootfs minisign kulcsazonosító"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "A `python3 $SB/luckfox_release.py check <folder>` mindezt egyszerre elvégzi: minden aláírást, a használt kulcsokat (megjelölve a dev key-eket), azt, hogy a rootfs átmegy-e az ellenőrzésen a boot.img-ben lévő kulccsal, és azt, hogy a MicroSD automatikus flashelőszkript minden lemezképet teljes egészében kiírna-e."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "Ezt az eszköz is jelzi induláskor: az ellenőrző képernyő zöld helyett **sárga**, ha bármelyik kulcs közzétett dev key, és narancssárga *SECURE BOOT not enabled* feliratú egy unfused lapon (vagy ha a kiadás unfused lapokon is kikényszeríti a rootfs ellenőrzését, narancssárga *PASSED … SECURE BOOT not enabled*)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "Mire vonatkoznak valójában az egyes aláírások"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "Ezt érdemes tudni, hogy senki ne olvasson ki többet az ellenőrzésekből:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — az aláírás csak a 0x600 bájtos fejlécre vonatkozik. Az SPL-t és a nyilvános kulcsot tartalmazó SPL DTB-t *közvetetten*, a fejlécen belüli két sha256-bejegyzés fedi le (`hdr+0x090` és `hdr+0x0e8`, a `hdr+0x078` / `hdr+0x0d0` helyen megadott, a fejléchez viszonyított szektortartományokra). A `verify` mindkettőt ellenőrzi, és ezt meg is kell tennie: mivel ezek a hashek az aláírt fejlécen *belül* vannak, egy elavult hasht tartalmazó lemezkép aláírása tökéletesen érvényes, az SPL induláskor mégis elutasítja."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — a FIT-metaadatok: a teljes eszközfa-*struktúra*, valamint a `hashed-nodes` által megnevezett csomópontok tulajdonságai. A külső payloadokat (kernel, DTB, ramdisk, resource) a `sha256` hashcsomópontjaik kötik be, amelyekre az aláírás kiterjed. Maguknak a payloadoknak az ellenőrzése:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — pontosan az első `ROOTFS_SIGNED_SIZE` bájt (a `boot.img` ellenőrzőjében lévő érték; MicroSD-mappában a `rootfs.img.size`), NAND esetén a logikai UBI-köteté, BLAKE2b-512-vel hashelve. A partíció ezen túl ki van töltve, és a kitöltésre az aláírás szándékosan nem terjed ki."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**Egyik aláírás sem terjed ki ezekre:** `userdata.img`, `env.img`. A `userdata.img` fájlt (és az esetleg mellette lévő `.minisig` fájlt) a build állítja elő, de induláskor semmi sem ellenőrzi. Az `oem` már nem külön partíció: tartalma beolvadt az aláírt rootfsbe, így a rootfs aláírása kiterjed rá."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. Reprodukálhatóság"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "Egy aláírt lemezkép csak akkor egyezik bájtra egy újrafordítással, ha mindkettőt ugyanazzal a kulccsal írták alá: a jelenlegi buildek az RSA-PSS saltot a digestből származtatják, és nullázzák a FIT `timestamp` értékét. A régebbi kiadások és a gyártói eszközökkel aláírt lemezképek véletlen saltot és valós idejű `timestamp` értéket is tartalmaznak. Ezek mind az aláírt területen *kívül* vannak, így az összehasonlításhoz nullázhatók."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "A `canonicalise` pontosan ezeket a bájtokat nullázza, valamint a beágyazott nyilvános kulcsot:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "Tegye meg ugyanezt a rögzített commitból készült újrafordítással, és hasonlítsa össze a hasheket. A kanonikus alak ellenőrzött viselkedése:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**Független aláírási futások között állandó** — eltérő salt, eltérő időbélyeg, azonos kanonikus bájtok. Mind a négy artifactnál."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "**Kulcsfüggetlen** a `download.bin`, az `idblock.img` és a `boot.img` esetén: egy teljesen más RSA-kulcsra átállított lemezkép ugyanazokra a bájtokra kanonizálódik."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**Az `uboot.img` esetén nem kulcsfüggetlen**, felépítéséből adódóan — beágyazza azt a nyilvános kulcsot, amellyel az U-Boot a `boot.img` fájlt ellenőrzi, mégpedig a tömörítetlen `fdt` payloadjában, és az aláírás ennek a payloadnak a hashére is kiterjed. Fordítsa újra *ugyanazzal a nyilvános kulccsal* (amely közzé van téve, így bárki megteheti), és egyezni fog."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "A rootfsnél közvetlenül a lemezképet hasonlítsa össze — nem tartalmaz kulcsfüggő bájtokat (NAND esetén nincs `rootfs.img.size`: ezt hasonlítsa össze: `sha256sum rootfs.img`):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "Az újrafordításhoz kövesse ezt: [reproducibility.md](../reproducibility.md), a lemezképen belüli `/etc/seedsigner-os-release` fájlban rögzített `seedsigner-os` committal és alkalmazásreffel. A buildhez használja ezt: `SEEDSIGNER_FIT_SIGNATURE=1` — egy aláírt kiadást egy *aláíratlan* újrafordítással összehasonlítani nem fog működni, mert az aláírt buildek a kernel parancssorát a DTB-be építik (lásd: `apply_signed_nand_bootargs`)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "Korlátok"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "Ez fájlokat ellenőriz, nem működő eszközt. Nem tudja megmondani, hogy egy lap valóban fused-e, és azt sem, milyen kulcsra égették — a Linux nem tudja visszaolvasni az OTP-hasht (a működő módszereket lásd: [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting))."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "Az `update.img` a többi lemezkép újracsomagolása; az összetevőket ellenőrizze, ne a csomagot."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "Ezeket az ellenőrzőket minden olyan aláírt artifacton validáltuk, amelyet ez a tároló előállított, továbbá az RFC 8032 és — ahol alkalmazható — a gyártói binárisok alapján. Kiadás engedélyezésének feltételeként **még nem** használtuk őket."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — az ellenőrzött aláírásformátumok."
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "Reprodukálható fordítások"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "A SeedSigner OS non-dev (éles) lemezképei **determinisztikusak és reprodukálhatók**: ha ugyanazt a tárolócommitot ugyanabban a buildkonténerben fordítják, a kimenet bármely gépen bájtra azonos. Ez az oldal leírja, mire terjed ki ez a garancia, hogyan valósítják meg az egyes hardverplatformok, és hogyan ellenőrizhető, ha valami elromlik."
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "A dev profilok (`*-dev`) kifejezetten *nem* reprodukálhatók — a `genimage` eszközt használják, amely buildidőben keletkező metaadatokat ágyaz be —, így ezen az oldalon semmi sem vonatkozik rájuk."
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "Mire terjed ki a garancia (és mire nem)"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**Kiterjed:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "Ugyanaz a tárolócommit + ugyanaz a Docker-image → bájtra azonos lemezképek és csomagok, géptől és gazda operációs rendszertől függetlenül (WSL2/Ubuntu/macOS/Linux gazdagépek, CI-futtatók)."
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "Minden külső fájl URL alapján töltődik le, és használat előtt egy a kódban rögzített SHA-256-ellenőrzőösszeggel ellenőrződik."
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**Nem terjed ki (várt eltérések, nem hibák):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "Eltérő tárolócommitok vagy eltérő alkalmazásrefek (`--seedsigner-ref` / `seedsigner_branch`) — a lemezkép beágyazza az alkalmazás commitját."
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Megváltozott Dockerfile/buildkonténer — a reprodukálhatóság csak egy image-verzión belül garantált; a Dockerfile minden módosítása után dupla builddel ellenőrizze újra."
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "Közös alapelvek"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**Rögzítse az időt.** A `SOURCE_DATE_EPOCH` (alapértéke `0`) a teljes buildre exportálva van, és minden időbélyeget rögzítő eszköz ezt használja; a kernelbuildek emellett ezt is megkapják: `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**A gazdagép állapota nem kerülhet a lemezképbe.** Sem időbélyeg, véletlen adat, gépnév, uname, buildútvonal, `$USER`, CPU-szám, sem területi beállítás nem szivároghat a lemezképbe. Ha egy külső eszköz buildmetaadatokat ágyaz be, foltozza ki belőle, vagy gondoskodjon róla, hogy a build jól látható hibával leálljon (lásd az OpenCV-példát a La Frite résznél)."
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**Rögzítse minden letöltés hashét** (`download_and_verify()` / `sha256sum -c`). Ha az upstream megváltoztat egy hasht, frissítse a konstanst — az ellenőrzést soha ne hagyja ki."
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**Egyszálú tömörítés ott, ahol az eszközök nem determinisztikusak.** A régi squashfs-tools párhuzamos xz-tömörítése és töredékcsomagolása inicializálatlan memóriát szivárogtat a tömörített adatfolyamba; kényszerítse ki ezt: `-processors 1 -no-fragments`."
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**Jól látható hiba, soha nem néma hatástalanság.** Minden sed/awk-módosítást egy grep-ellenőrzés követ arra, hogy a várt jelölő bekerült-e; ha nem, a build hibával leáll."
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Raspberry Pi-profilok (pi0 / pi02w / pi2 / pi4 smartcard)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "Buildroot az `opt/buildroot` submodule-lal; a non-dev lemezképeket az egyes profilok `post-image-seedsigner.sh` szkriptje kézi lépésekkel állítja össze:"
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "Mechanizmus"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "Részletek"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Buildroot-reprodukálhatóság"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "`BR2_REPRODUCIBLE=y` minden non-dev defconfigban; a `SOURCE_DATE_EPOCH=0` értéket az `opt/build.sh` exportálja"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Python-bájtkód"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "a post-build során fordítva ezzel: `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; néhány standard könyvtárbeli `.pyc` fájl és a `cryptography` dist-info `RECORD` fájlja törlődik, mert nemdeterminisztikusan buildútvonalakat/-időpontokat ágyaznak be"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "Lemezelrendezés"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk` rögzített `ba5eba11` label-id-vel; FAT32 ezzel: `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (nincs véletlenszerű kötetazonosító, nincs időbélyeg)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "minden bootfájl időbélyegét a `touch` a rögzített `disk_timestamp=\"2023/01/01T12:15:05\"` értékre állítja a `mcopy` előtt; a könyvtárak rendezett shell-mintaillesztéssel másolódnak, mert az mcopy könyvtárrekurziója nem determinisztikus"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "Külső fájlok"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "az előre elkészített `diy-tools` squashfs (hashe itt rögzítve: `opt/rootfs-overlay/etc/diy-tools.sha256`) és a négy előre elkészített 0.8.6-os microSD-lemezkép SHA-256-tal rögzített, és ezzel töltődik le: `download_and_verify()`; az rpi-firmware-t a Buildroot tölti le"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "A kimenet metaadatai"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "a végleges lemezkép és az esetleges hibakereső rootfs-tarball rögzített mtime-ot kap (`2025-07-01`); a tarball ezt használja: `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "Ugyanaz a Buildroot-alap, mint a Pi-profiloknál, két platformspecifikus megjegyzéssel:"
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**A rootfs egy initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, a `Image` kernelbe linkelt cpio-gzip). Nincs külön rootfs-fájlrendszer — ezért is ér el a [`tools/imgdiff.py`](../tools/imgdiff.py) minden rootfs-fájlt újrafordítás vagy hibakereső tarball nélkül."
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**A gazdagép uname-jének szivárgása az OpenCV-ben (javítva: 2026-08-22).** Az OpenCV egy buildinformációs blokkot (`Host: Linux <uname -r> x86_64`) fordít a `libopencv_core.so` fájlba, a Docker pedig nem szigeteli el a gazdagép kernelét — így egy WSL2-es laptop és egy Azure-futtató eltérő lemezképet állított elő. Az [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) fájlban lévő javítás eltávolítja a sort, és **jól látható hibával leállítja a buildet**, ha az upstream OpenCV áthelyezi, ahelyett hogy némán visszatérne a hiba. Ha buildmetaadatokat beágyazó csomagot ad hozzá, ellenőrizze az ugyanilyen típusú szivárgásokat: a gazdagép uname-je, gépnév, buildútvonal, időbélyeg, `$USER`, CPU-szám, területi beállítás."
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico (Mini, Pro Max és Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "A Rockchip SDK olyan módokon szivárogtatja a gazdagép állapotát, ahogyan a Buildroot soha, ezért a rögzítések közös `opt/luckfox/*.sh` szkriptekben vannak, amelyeket mindhárom buildútvonal — a CI (`build-luckfox.yml`), a helyi Docker (`os-build.sh`) és a régi `build-local.sh` — azonos módon futtat. **A szkriptet módosítsa, soha ne csak az egyik hívóját.**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**Előfeltétel:** A CI-nek és a helyi buildnek ugyanazt a Docker-image-et kell használnia (`opt/luckfox/Dockerfile`). A reprodukálhatóság csak az ugyanabból a tárolócommitból *és* ugyanazzal az image-dzsel készült buildekre garantált; a Dockerfile módosítása érvényteleníti a korábbi hasheket, amíg dupla builddel újra nem ellenőrzik őket."
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**Szándékosan nem szivárgás:** Az `/etc/seedsigner-build-time` egy valódi, a lemezképbe épített dátum — ez az alapérték, amelyre a rendszeróra induláskor beáll, mert az RV1106-ban nincs RTC. A **rögzített alkalmazáscommit** committer-dátumából származik (`git log -1 --format=%ct`, ugyanaz a kifejezés, amelyet az `opt/build.sh` a Pi-hez használ), soha nem a build valós idejű órájából, így ugyanaz az OS-commit és ugyanaz a `--seedsigner-ref` továbbra is ugyanazt a bájtot eredményezi. Soha nem szabad átállítani erre: `SOURCE_DATE_EPOCH`, amelynek értéke `0`: így olyan eszköz kerülne kiadásra, amelynek órája 1970-et mutat, és minden generált GPG-kulcsra hamis létrehozási dátumot tenne. Az `opt/luckfox/install-build-time.sh` 2020-as alsó évhatárt kényszerít ki, így egy ilyen módosítás ehelyett a build hibáját okozza."
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "A rögzítések"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "Szivárgás"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "Rögzítés"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "A gazdagép ideje minden olyan eszközben, amely ezt hívja: `date`/`time(NULL)`"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "`SOURCE_DATE_EPOCH=0` (alapérték) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exportálva a teljes buildre"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "az `os-build.sh` env blokkja"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: az SDK lemezképkészítő eszközei inicializálatlan gazdagépmemóriát írnak az uboot.img/boot.img FIT `/memreserve/` részébe"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "minden SDK-szakasz `setarch $(uname -m) -R` alatt fut (ASLR kikapcsolva → a kiszivárgott mutatók állandók; a bejegyzések nullázása megváltoztatná a lemezkép szemantikáját, ezért a szivárgás inkább *állandóvá* válik)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "`sdk_build()` az os-build.sh-ban"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "sdkinfo „Build Time” = a build dátuma"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "sed az SDK project/build.sh fájlján, amely erre rögzíti: `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "a stressapptest a konfiguráláskor beágyazza ezt: `user @ host on $(date)`"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "egy testvér-sed (az SDK egy armv7a-javítás miatt már eleve seddel módosítja ezt az előre generált `configure` fájlt) rögzíti az időbélyeget; a gépnevet a korábbi `--hostname seedsigner-build` rögzíti"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "az ubinize véletlenszerű `image_seq` értéket éget minden UBI törlésszámláló-fejlécbe (+ annak CRC-jébe)"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "`-Q $EPOCH` beillesztve az mkfs_ubi.sh echóval kiírt fakeroot-hívásába"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "az mksquashfs 4.3-git rögzíti a források mtime-jait + a szuperblokk `mkfs_time` értékét; a többszálú xz és a töredékcsomagolás nem determinisztikus (inicializálatlan záróbájtok kerülnek az xz-adatfolyamba)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "egy burkolószkript csomagolás előtt minden forrás mtime-ját `$EPOCH` értékre egységesíti, utána pedig felülírja a szuperblokk idejét; `-processors 1 -no-fragments` kikényszerítve az mkfs_squashfs.sh-ban és az mkfs_ubi.sh beágyazott hívásában is (előbb megvizsgálja az időkapcsolókat — egy jövőbeli squashfs ≥4.4 ezt kapja: `-all-time/-mkfs-time`)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "az mkfs.ubifs véletlenszerű UUID-t éget a szuperblokk-csomópontba, és a stat() szerinti atime/ctime/mtime értékeket minden inode-csomópontba (a ctime a touch paranccsal nem állítható)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "az `ss-fs-normalise.sh ubifs` csomópontonként végigjárja az egyes köteteket (magic+len+type+CRC ellenőrzésével), nullázza az uuid-t, az időket erre állítja: `$EPOCH`, és minden érintett csomópontnál újraszámolja az mtd_crc32-t; közvetlenül az mkfs.ubifs után van beillesztve az mkfs_ubi.sh-ba"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**az mkfs.ubifs `readdir()` szerinti sorrendben számozza az inode-okat** — ez a gazdagép fájlrendszerétől függ (ext4, overlayfs vagy tmpfs), így azonos fák eltérő inode-számozást kapnak → eltérő kulcsok, csomópont-elrendezés, sqnum- és LPT-bejegyzések"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "az SDK mtd-utils 2.0.1 mkfs.ubifs eszközének determinisztikus újrafordítása a `sort-dirents.patch` folttal (az `add_directory()` összegyűjti a dirent bejegyzéseket, és qsorttal név szerint rendezi őket); ide készül: `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs`, és `MKUBIFS_TOOL=` felülbírálás kényszeríti rá az mkfs_ubi.sh-ra (a PATH szerinti keresés az SDK előre elkészített statikus példányát választaná)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "LDR/RKFW-időbélyegek: az előre elkészített boot_merger/rkImageMaker a helyi időt írja a download.bin/update.img fejlécébe + a záró ellenőrzőösszegbe (CRC-32, polinom: `0x04C10DB7` / MD5 hex)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "az `ss-fs-normalise.sh bootimg` a releaseTime értékét erre rögzíti: `$EPOCH`, és újraszámolja a zárórészt, a magic érték ellenőrzéséhez kötve; ELŐSZÖR a download.bin egységesítendő, majd újra kell futtatni az mk-update-pack.sh-t (az update.img a download.bin szó szerinti másolatát tartalmazza), végül az update.img rögzítendő"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh a `build.sh firmware` után"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "Eredet: a git origin URL klónonként eltér (záró perjel, `.git`), és ide szivárog: `/etc/seedsigner-os-release`"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "a REPO kanonikus alakja pontosan `https://github.com/<owner>/<repo>`; a BRANCH/COMMIT/DATE kifejezések egyeznek a CI által rögzítettekkel"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "Csomag-tarballok: bejegyzések sorrendje, mtime-ok, uid/gid, a gzip-fejléc időbélyege"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, a kimenet időbélyege touch-csal erre állítva: `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "a `pip install fonttools` nem volt rögzített verziójú, és a `pyftsubset` GPOS-kimenete nem állandó a kiadások között (4.63.0, illetve 4.64.0: JP +532, KR +538, SC +550 bájt, bájtra azonos glyf/cmap/GSUB/hmtx mellett) — a megváltozott `head` checkSumAdjustment azután továbbgyűrűzik a rootfs.img, az update.img és az SD-lemezképek tartalmába"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "`fonttools==4.64.0` mindkét hívási helyen rögzítve; a venv `pyftsubset` programja abszolút útvonallal hívódik meg, és a `fontTools.version` értéke előbb összevetődik a rögzített verzióval, így a gazdagép `PATH` útvonalán lévő példány soha nem készíthet észrevétlenül más verzióval részkészletet"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**Az újrahasznált alkalmazás-checkout az előző build kimenetét hordozta.** A helyi buildek a `seedsigner` könyvtárat a tartós `seedsigner-repos` Docker-kötetben tartják; a prepare-app-checkout.sh újrahasznált minden olyan példányt, amelynek HEAD-je egyezett a kért reffel, ami a helyes *commitot* igazolja, de a munkafáról semmit sem mond. A build módosítja ezt a fát (.mo fájlokat fordít, karcsúsítja a fordítások submodule-jának betűkészleteit), a már csökkentett betűkészlet újbóli csökkentése pedig **fixpont** — a pyftsubset nem tudja visszabővíteni a megnyirbált GPOS-t —, így az a fonttools-verzió, amelyik először karcsúsította őket, minden későbbi helyi buildbe belefagyott. A CI ezt soha nem látja: minden job frissen klónoz"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "most már minden újrahasznosítási útvonal lefuttatja a `restore_pristine()` függvényt (`reset --hard` + `clean -fdx`, először a submodule-okon — a főprojekt clean művelete szándékosan kihagyja azokat a könyvtárakat, amelyekben `.git` van), mielőtt átadná a fát a buildnek"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**FIT-aláírási csomópont (csak aláírt buildek):** az U-Boot 2017.09 mkimage eszköze valós időt ír a `timestamp` tulajdonságba — NEM veszi figyelembe ezt: `SOURCE_DATE_EPOCH`, amit olyan kiadott CI-lemezképek igazoltak, amelyek időbélyegei a build idejébe estek —, és az RSA-PSS saltját véletlenszerűen választja; az rk_sign_tool (loader-szint) előre elkészített bináris, amelyet nem tudunk foltozni"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "miután az SDK aláírt, a bootlánc mind a négy lemezképét saját eszközeinkkel újra aláírjuk: a PSS-salt a digestből származik (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), a FIT `timestamp` nullázva — mindkettő az aláírt területen kívül van, így az eszközön végzett ellenőrzést nem érinti (az RFC 8017 a saltot a blokkból nyeri vissza; a véletlen saltú aláírások továbbra is érvényesnek bizonyulnak)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh, amelyet az os-build.sh / build-local.sh hív (csak `SEEDSIGNER_FIT_SIGNATURE=1` esetén)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**Inicializálatlan heap az aláírt FIT-ekben (csak aláírt buildek):** az mkimage libfdt-je két helyre szivárogtat a gazdagép heapmemóriájából: az FDT igazítási kitöltésébe (amikor az aláírási csomópont hozzáfűzéséhez megnöveli a struktúrablokkot, egy friss `malloc()` területre másol — az uboot.img-ben a `hashed-nodes` után 3 véletlen bájtot figyeltünk meg) és a memreserve-területre (egy u64 mutatómaradvány az uboot.img és a boot.img 0x28-as eltolásán, minden buildben más; változó, hogy két build között mely bájtok esnek véletlenül egybe, így az egyik lemezképpár tisztának tűnhet, míg a következő már eltér). Egyik sem esik semmilyen aláírt területbe"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "az `fitsign.zero_fdt_padding()` aláírás előtt nullázza az összes FDT-kitöltő/NOP bájtot ÉS a teljes memreserve-területet (fejléc→struktúrablokk) — a kitöltések a specifikáció szerint meghatározatlanok, és egyetlen FIT-bootútvonal sem olvassa a memreserve-et; a hashelt csomópontok kitöltései már létrehozáskor nullák, így az aláírt digest nem változik. Az újrafordítások összehasonlításához a `canonicalise` is alkalmazza"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**Szimbolikus linkek mtime-ja az initramfsben (csak aláírt buildek):** a rootfs-ellenőrző ramdisk busybox-applet linkjei buildidőben jönnek létre ezzel: `ln -s`; az egyszerű `touch` követi a linkeket, így minden link megőrizte valós idejű mtime-ját a cpio-fejlécben, és ez minden buildnél eltérővé tette a boot.img ramdiskjét"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "a `touch -h` (magán a linken dolgozik) minden bejegyzést — a linkeket is — erre rögzít: `$SOURCE_DATE_EPOCH`, mielőtt a `cpio --reproducible` becsomagolja"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "az os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio-lépése"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**A flashhead belső aláírása (csak aláírt buildek):** a download.bin 196 KiB-os vége egy RC4-gyel elfedett gyártói „flashhead” loader — a titkosítás RC4, az rk_sign_tool-ban rögzített 16 bájtos kulccsal, 512 bájtos darabonként újrainicializálva; a nyílt szövege idblock-jellegű lemezkép, amelynek belső fejlécét az rk_sign_tool buildenként véletlen salttal írja alá, így 256 bájtnyi *titkosított szöveg* (tail+0x600..0x700) minden buildnél eltért"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "miután az SDK aláírt, a `rkloader.py sign_buf` visszafejti a területet (a külső fejléc második komponensbejegyzéséből származtatva, nem a kódban rögzítve), a digestből származtatott salttal újra aláírja a belső fejlécet — a PSS-ellenőrzés bármilyen saltot visszanyer a blokkból, így az eszközön végzett ellenőrzést ez nem érinti —, majd újra titkosítja, és frissíti az LDR-zárórészt; a `verify` ellenőrzi, a `setkey` lecseréli a beágyazott modulusmásolatát, a `canonicalise` nullázza. Ez a csomag download.bin/update.img fájljait érinti (USB-s flashelő csomagok); az SD-kártya-lemezkép soha nem tartalmaz download.bin-t (az `sd_update.txt` az env/idblock/uboot/boot/userdata/rootfs elemeket sorolja fel), így a kiadott `.img` nem volt érintett"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) a deterministic-sign.sh-n keresztül"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "A determinisztikus mkfs.ubifs eszközlánc (8. rögzítés)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "Az utolsó és legalattomosabb Luckfox-szivárgás: a gyári `mkfs.ubifs` abban a sorrendben osztja ki az inode-számokat, amelyben a `readdir()` a könyvtárbejegyzéseket visszaadja, ez pedig a *gazdagép fájlrendszerétől* függ (ext4, overlayfs vagy tmpfs), nem a fa tartalmától. Ezért egy azonos `/oem` fa két, különböző gépen készült buildje eltérő inode-számozást kapott — és ezzel együtt eltérő INO/DATA/DENT kulcsokat, fizikai csomópont-elrendezést, sqnum- és LPT-bejegyzéseket —, noha minden fájl tartalma bájtra azonos volt. Utólagos egységesítés (7. rögzítés) ezen nem segíthet, mert *maga az elrendezés* tér el; a bejárási sorrendet az mkfs.ubifs-en belül kell determinisztikussá tenni."
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "A javítás (`opt/luckfox/mkfs-ubifs-determinism/`, amelyet a `patch-fs-determinism.sh` §6 alkalmaz):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "Fordítsa újra forrásból az SDK mtd-utils 2.0.1 `mkfs.ubifs` eszközét a `sort-dirents.patch` folttal: az `add_directory()` először összegyűjti az összes dirent bejegyzést, és strcmp szerint rendezett névsorrendben dolgozza fel őket, így a bejárás — és minden, ami abból következik — kizárólag a fa tartalmának függvénye."
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "Az SDK az mtd-utilst gitben követett tarballként szállítja, amelyet a saját eszközbuildje csak e lépés lefutása *után* csomagol ki; érintetlen checkout esetén a szkript ehelyett egy ideiglenes könyvtárba bontja ki a tarballt (a checkout soha nem módosul)."
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "Az lzo/uuid fejlécfájlok SHA-256-rögzítéssel a szkript mellé vannak mellékelve (a build-image csak futásidejű `.so` fájlokat tartalmaz, fejlesztői fejléceket nem); a linkelés dinamikus, az image saját `liblzo2.so.2` / `libuuid.so.1` / zlib könyvtáraihoz, így az eszköz pontosan abban a környezetben fut, amely a lemezképeket előállítja."
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "Az eredmény ide kerül: `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs`, a `mkfs_ubi.sh` számára pedig egy `MKUBIFS_TOOL=` felülbírálás teszi kötelezővé — a PATH-alapú keresés egyébként az SDK előre elkészített statikus példányát találná meg."
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "Eredet (10. rögzítés)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "A lemezkép itt rögzíti, honnan származik: `/etc/seedsigner-os-release`. A git origin URL klónonként eltér (záró perjel, `.git` utótag), ezért mindkét helyi buildszkript pontosan erre a kanonikus alakra hozza a REPO-t: `https://github.com/<owner>/<repo>`, és ugyanazokat a BRANCH/COMMIT/DATE kifejezéseket használja, amelyeket a CI rögzít — különben egy záró perjeles remote-tal rendelkező klón soha nem egyezne a CI-vel."
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: hasonlítson össze, ne fordítson újra"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "Ha ugyanannak a commitnak két buildje eltér, futtassa ezt: [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). A „hashek eltérnek” megállapítást egészen az egyes fájlig szűkíti — ELF-binárisoknál az egyes beágyazott karakterláncokig. Csak a standard könyvtár kell hozzá; Windowson is fut. A kimenet olvasását lásd: [docs/agents.md](agents.md#verifying-reproducibility); különösen azt, hogy az eltérések **továbbgyűrűznek**: a kiváltó ok a legbelső olyan fájl, amelynek a *tartalma* megváltozott, minden további csak eltolódott offset."
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: az sha256-listák összehasonlítása"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "A Luckfox-lemezképek NAND-elrendezések (env/idblock/uboot/boot/userdata/rootfs), nem SD-lemezképek — az imgdiff.py MBR/FAT/squashfs szakaszai itt nem alkalmazhatók. Ehelyett vesse össze a CI `seedsigner_luckfox_images_sha256` artifactját egy helyi build `sha256sums.txt` fájljával: minden artifactnak és a végső csomagnak is bájtra egyeznie kell."
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "A dupla build receptje (bármely platform)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "Fordítson kétszer ugyanabból a commitból ugyanabban a konténerben (vagy CI-ben + helyben)."
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "Hasonlítsa össze a hasheket; ha eltérnek, **az újrafordítás előtt keresse meg az eltérést** — az újrafordítás egyszerre mindkét oldalt megváltoztatja, és megsemmisíti a bizonyítékot."
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "Mi rontja el (karbantartási ellenőrzőlista)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "Változtatás"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "Szükséges további teendő"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "A `SDK_COMMIT` léptetése (Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "Előfordulhat, hogy a `sort-dirents.patch` nem alkalmazható; a patch-fs-determinism.sh sed/awk céljai elmozdulhattak — egy *megváltozott* cél némán hatástalan maradhat, míg a hiányzó jól látható hibát ad"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "Futtassa újra a buildet, győződjön meg róla, hogy minden „pinned” sor kiíródott, majd készítsen dupla buildet, és hasonlítsa össze a sha256sums.txt fájlokat"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "A mellékelt fejlécfájlok szerkesztése (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "Az SHA-256-rögzítések elutasítják őket (a build hibával leáll) — ez szándékos; de ha az SDK mtd-utilsének include-jai megváltoznak, a másolatot *és* a hasht együtt kell frissíteni"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "Frissítse mindkettőt, majd készítsen dupla buildet"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "Az `opt/luckfox/Dockerfile` módosítása"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "Minden korábbi hasht érvénytelenít; emellett meg kell tartani a `liblzo2-2` csomagot és a kifejezett `COPY mkfs-ubifs-determinism/` sort (ha hiányzik, az `assert_shared_build_files()` azonnal hibával leáll)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "Fordítsa újra az image-et, készítsen dupla buildet, és vegye fel újra az alaphasheket"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "Letöltés hozzáadása bármelyik non-dev szkripthez"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "A rögzítetlen letöltések azonnal megszüntetik a reprodukálhatóságot"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "Használja ezt: `download_and_verify()` (vagy egyenértékű sha256-ellenőrzést); rögzítse a hasht"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "Buildmetaadatokat beágyazó csomag hozzáadása"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "A gazdagép uname-je, gépneve, útvonala vagy időbélyege kiszivárog egy lemezképbe (az OpenCV-féle hibatípus)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "Távolítsa el, vagy állítsa le a buildet jól látható hibával; tesztelje két különböző gazdagépen"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "Az alkalmazás refjének módosítása (`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "Várt viselkedés: a lemezkép beágyazza az alkalmazás commitját — a hasheknek *el kell* térniük"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "Nem regresszió"
 

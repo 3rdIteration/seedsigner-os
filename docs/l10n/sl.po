@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 13:22+0000\n"
+"POT-Creation-Date: 2026-12-28 13:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sl\n"
@@ -18,4 +18,1823 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
+
+#: docs/agents.md docs/build_profiles.md docs/building.md
+#: docs/luckfox/secure-boot.md
+msgid "Purpose"
+msgstr "Namen"
+
+#: docs/agents.md docs/reproducibility.md
+msgid "Verifying reproducibility"
+msgstr "Preverjanje ponovljivosti"
+
+#: docs/build_profiles.md
+msgid "Build Profiles"
+msgstr "Profili gradnje"
+
+#: docs/build_profiles.md
+msgid "SeedSigner OS supports multiple hardware platforms, each with variations for different use cases. This document explains the profile naming conventions, the differences between profile types, and how they're implemented at each build level."
+msgstr "SeedSigner OS podpira več strojnih platform, vsako z različicami za različne namene uporabe. Ta dokument pojasnjuje pravila poimenovanja profilov, razlike med vrstami profilov in kako so izvedeni na posamezni ravni gradnje."
+
+#: docs/build_profiles.md
+msgid "Profile Naming Convention"
+msgstr "Pravila poimenovanja profilov"
+
+#: docs/build_profiles.md
+msgid "Profiles follow this pattern: `{board}[-smartcard][-dev]`"
+msgstr "Profili sledijo temu vzorcu: `{board}[-smartcard][-dev]`"
+
+#: docs/build_profiles.md
+msgid "Component"
+msgstr "Sestavni del"
+
+#: docs/build_profiles.md
+msgid "Values"
+msgstr "Vrednosti"
+
+#: docs/build_profiles.md
+msgid "Description"
+msgstr "Opis"
+
+#: docs/build_profiles.md
+msgid "Target hardware platform"
+msgstr "Ciljna strojna platforma"
+
+#: docs/build_profiles.md
+msgid "present / absent"
+msgstr "prisotno / odsotno"
+
+#: docs/build_profiles.md
+msgid "Includes NFC reader + JavaCard smartcard tooling"
+msgstr "Vključuje čitalnik NFC in orodja za pametne kartice JavaCard"
+
+#: docs/build_profiles.md
+msgid "Development build with networking, SSH, debug tools"
+msgstr "Razvojna gradnja z omrežjem, SSH in orodji za razhroščevanje"
+
+#: docs/build_profiles.md
+msgid "**Current profiles:**"
+msgstr "**Trenutni profili:**"
+
+#: docs/build_profiles.md docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Profile"
+msgstr "Profil"
+
+#: docs/build_profiles.md
+msgid "Hardware"
+msgstr "Strojna oprema"
+
+#: docs/build_profiles.md
+msgid "Dev"
+msgstr "Dev"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+#: docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Status"
+msgstr "Stanje"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero W"
+msgstr "Raspberry Pi Zero W"
+
+#: docs/build_profiles.md
+msgid "Production"
+msgstr "Produkcija"
+
+#: docs/build_profiles.md docs/building.md
+msgid "Raspberry Pi Zero 2 W"
+msgstr "Raspberry Pi Zero 2 W"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 2"
+msgstr "Raspberry Pi 2"
+
+#: docs/build_profiles.md
+msgid "Raspberry Pi 4"
+msgstr "Raspberry Pi 4"
+
+#: docs/build_profiles.md
+msgid "Development"
+msgstr "Razvoj"
+
+#: docs/build_profiles.md docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/build_profiles.md
+msgid "`pi0`, `pi02w`, `pi2`, `pi4` (and each with `-dev`)"
+msgstr "`pi0`, `pi02w`, `pi2`, `pi4` (in vsak tudi z `-dev`)"
+
+#: docs/build_profiles.md
+msgid "As above"
+msgstr "Kot zgoraj"
+
+#: docs/build_profiles.md
+msgid "Both"
+msgstr "Oboje"
+
+#: docs/build_profiles.md
+msgid "Not used for release images"
+msgstr "Ne uporablja se za slike izdaj"
+
+#: docs/build_profiles.md
+msgid "Dev vs Non-Dev Differences"
+msgstr "Razlike med dev in non-dev"
+
+#: docs/build_profiles.md
+msgid "Development builds (`-dev`) include networking, SSH access, and debugging tools. Production builds (non-dev) are air-gapped, minimal, and produce deterministic reproducible output images."
+msgstr "Razvojne gradnje (`-dev`) vključujejo omrežje, dostop SSH in orodja za razhroščevanje. Produkcijske gradnje (non-dev) so fizično ločene od omrežja, minimalne in dajejo deterministične, ponovljive slike."
+
+#: docs/build_profiles.md
+msgid "Buildroot Packages (defconfig)"
+msgstr "Paketi Buildroot (defconfig)"
+
+#: docs/build_profiles.md
+msgid "Feature"
+msgstr "Funkcija"
+
+#: docs/build_profiles.md
+msgid "Non-Dev"
+msgstr "Non-Dev"
+
+#: docs/build_profiles.md
+msgid "SSH server (`dropbear`)"
+msgstr "Strežnik SSH (`dropbear`)"
+
+#: docs/build_profiles.md
+msgid "Included"
+msgstr "Vključeno"
+
+#: docs/build_profiles.md
+msgid "Removed"
+msgstr "Odstranjeno"
+
+#: docs/build_profiles.md
+msgid "Package managers (`git`, `pip`, `setuptools`, `wheel`)"
+msgstr "Upravitelji paketov (`git`, `pip`, `setuptools`, `wheel`)"
+
+#: docs/build_profiles.md
+msgid "HTTP clients (`curl`, `wget`, `libcurl`, `nghttp2`)"
+msgstr "Odjemalci HTTP (`curl`, `wget`, `libcurl`, `nghttp2`)"
+
+#: docs/build_profiles.md
+msgid "WiFi tools (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+msgstr "Orodja WiFi (`wpa_supplicant`, `iw`, `wireless-tools`, `wireless-regdb`)"
+
+#: docs/build_profiles.md
+msgid "DHCP client"
+msgstr "Odjemalec DHCP"
+
+#: docs/build_profiles.md
+msgid "Enabled (`eth0 wlan0`)"
+msgstr "Omogočeno (`eth0 wlan0`)"
+
+#: docs/build_profiles.md
+msgid "Text editors (`nano`, `mc`)"
+msgstr "Urejevalniki besedila (`nano`, `mc`)"
+
+#: docs/build_profiles.md
+msgid "CA certificates"
+msgstr "Potrdila CA"
+
+#: docs/build_profiles.md
+msgid "Busybox Applets"
+msgstr "Apleti Busybox"
+
+#: docs/build_profiles.md
+msgid "`ip` (iproute2 suite)"
+msgstr "`ip` (zbirka iproute2)"
+
+#: docs/build_profiles.md
+msgid "`udhcpc` (DHCP client)"
+msgstr "`udhcpc` (odjemalec DHCP)"
+
+#: docs/build_profiles.md
+msgid "Disabled (the full `wget` package is used)"
+msgstr "Onemogočeno (uporablja se celoten paket `wget`)"
+
+#: docs/build_profiles.md
+msgid "Kernel Configuration"
+msgstr "Konfiguracija jedra"
+
+#: docs/build_profiles.md
+msgid "The most significant difference between dev and non-dev builds. Non-dev kernels strip the networking stack and restrict display output to reduce attack surface and image size."
+msgstr "Najpomembnejša razlika med gradnjami dev in non-dev. Jedra non-dev nimajo omrežnega sklada in imajo omejen izhod na zaslon, da se zmanjšata napadalna površina in velikost slike."
+
+#: docs/build_profiles.md
+msgid "**Networking (disabled in non-dev):**"
+msgstr "**Omrežje (onemogočeno v non-dev):**"
+
+#: docs/build_profiles.md
+msgid "Option"
+msgstr "Možnost"
+
+#: docs/build_profiles.md
+msgid "IPv4 protocol stack"
+msgstr "Protokolni sklad IPv4"
+
+#: docs/build_profiles.md
+msgid "IPv6 protocol stack"
+msgstr "Protokolni sklad IPv6"
+
+#: docs/build_profiles.md
+msgid "Network device framework"
+msgstr "Ogrodje za omrežne naprave"
+
+#: docs/build_profiles.md
+msgid "Raw packet sockets"
+msgstr "Vtičnice za surove pakete"
+
+#: docs/build_profiles.md
+msgid "PHY device library"
+msgstr "Knjižnica za naprave PHY"
+
+#: docs/build_profiles.md
+msgid "WiFi drivers (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+msgstr "Gonilniki WiFi (`CFG80211`, `MAC80211`, `BRCMFMAC`)"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi)"
+msgstr "Omogočeno (Pi)"
+
+#: docs/build_profiles.md
+msgid "Wireless networking"
+msgstr "Brezžično omrežje"
+
+#: docs/build_profiles.md
+msgid "Ethernet controller (`BCMGENET`)"
+msgstr "Krmilnik Ethernet (`BCMGENET`)"
+
+#: docs/build_profiles.md
+msgid "Pi onboard ethernet"
+msgstr "Vgrajeni Ethernet na Pi"
+
+#: docs/build_profiles.md
+msgid "USB network drivers (~30 options)"
+msgstr "Omrežni gonilniki USB (~30 možnosti)"
+
+#: docs/build_profiles.md
+msgid "USB ethernet adapters"
+msgstr "Adapterji USB–Ethernet"
+
+#: docs/build_profiles.md
+msgid "**Display/HDMI:**"
+msgstr "**Zaslon/HDMI:**"
+
+#: docs/build_profiles.md
+msgid "Disabled on La Frite; built in on Pi (see below)"
+msgstr "Onemogočeno na La Frite; vgrajeno na Pi (glejte spodaj)"
+
+#: docs/build_profiles.md
+msgid "Direct Rendering Manager"
+msgstr "Direct Rendering Manager"
+
+#: docs/build_profiles.md
+msgid "Text console on framebuffer"
+msgstr "Besedilna konzola na framebufferju"
+
+#: docs/build_profiles.md
+msgid "Enabled (Pi dev)"
+msgstr "Omogočeno (Pi dev)"
+
+#: docs/build_profiles.md
+msgid "Auxiliary display devices"
+msgstr "Pomožne zaslonske naprave"
+
+#: docs/build_profiles.md
+msgid "Disabled on `pi0-smartcard`; enabled on the other Pi smartcard profiles"
+msgstr "Onemogočeno pri `pi0-smartcard`; omogočeno pri drugih profilih Pi za pametne kartice"
+
+#: docs/build_profiles.md
+msgid "DMA the Pi's HDMI framebuffer driver needs"
+msgstr "DMA, ki ga potrebuje gonilnik framebufferja HDMI na Pi"
+
+#: docs/build_profiles.md
+msgid "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+msgstr "`CONFIG_DMABUF_HEAPS` (+ SYSTEM, CMA)"
+
+#: docs/build_profiles.md
+msgid "DMA buffer sharing for HDMI"
+msgstr "Skupna raba medpomnilnikov DMA za HDMI"
+
+#: docs/build_profiles.md
+msgid "La Frite removes the graphics drivers. The Pi kernels keep them, but without `CONFIG_DMA_BCM2708` the HDMI framebuffer driver cannot start, which is how `pi0-smartcard` turns HDMI off. All non-dev images also send the kernel console to `ttynull`, so no kernel messages appear on a screen."
+msgstr "La Frite odstrani grafične gonilnike. Jedra za Pi jih ohranijo, vendar se gonilnik framebufferja HDMI brez `CONFIG_DMA_BCM2708` ne more zagnati; `pi0-smartcard` tako izklopi HDMI. Vse slike non-dev poleg tega konzolo jedra pošiljajo na `ttynull`, zato se na zaslonu ne prikažejo sporočila jedra."
+
+#: docs/build_profiles.md
+msgid "**Other kernel differences:**"
+msgstr "**Druge razlike v jedru:**"
+
+#: docs/build_profiles.md docs/luckfox/BUILD_REFERENCE.md
+msgid "Reason"
+msgstr "Razlog"
+
+#: docs/build_profiles.md
+msgid "`y` or `m`, depending on the board"
+msgstr "`y` ali `m`, odvisno od plošče"
+
+#: docs/build_profiles.md
+msgid "Kernel config access at runtime (`m` is also built in, as modules are off)"
+msgstr "Dostop do konfiguracije jedra med delovanjem (tudi `m` se vgradi, ker so moduli izklopljeni)"
+
+#: docs/build_profiles.md
+msgid "Voluntary"
+msgstr "Prostovoljno (voluntary)"
+
+#: docs/build_profiles.md
+msgid "Full preempt"
+msgstr "Polna predkupna razporeditev (preempt)"
+
+#: docs/build_profiles.md
+msgid "Deterministic scheduling for production"
+msgstr "Deterministično razporejanje za produkcijo"
+
+#: docs/build_profiles.md
+msgid "Initramfs compression"
+msgstr "Stiskanje initramfs"
+
+#: docs/build_profiles.md
+msgid "GZIP"
+msgstr "GZIP"
+
+#: docs/build_profiles.md
+msgid "LZ4 (GZIP on La Frite)"
+msgstr "LZ4 (GZIP na La Frite)"
+
+#: docs/build_profiles.md
+msgid "Faster boot time in production"
+msgstr "Hitrejši zagon v produkciji"
+
+#: docs/build_profiles.md
+msgid "**Note:** `CONFIG_NET=y` and `CONFIG_UNIX=y` remain enabled in both modes of the smartcard profiles. The SeedSigner OS initramfs requires basic kernel networking infrastructure for internal operations, but with `INET`, `IPV6`, and `NETDEVICES` disabled, there is no network stack or device access available to user-space."
+msgstr "**Opomba:** `CONFIG_NET=y` in `CONFIG_UNIX=y` ostaneta omogočena v obeh načinih profilov za pametne kartice. Initramfs v SeedSigner OS za notranje delovanje potrebuje osnovno omrežno infrastrukturo jedra, ker pa so `INET`, `IPV6` in `NETDEVICES` onemogočeni, uporabniškemu prostoru nista na voljo ne omrežni sklad ne dostop do naprav."
+
+#: docs/build_profiles.md
+msgid "**Implementation approaches:**"
+msgstr "**Načini izvedbe:**"
+
+#: docs/build_profiles.md
+msgid "**Pi profiles**: Full `kernel.config` files. Dev configs add networking/display options at the bottom of an otherwise identical base config."
+msgstr "**Profili Pi**: Celotne datoteke `kernel.config`. Konfiguracije dev na konec sicer enake osnovne konfiguracije dodajo možnosti za omrežje in zaslon."
+
+#: docs/build_profiles.md
+msgid "**Lafrite profile**: Uses `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (arm64 upstream defconfig) with a kernel fragment. The non-dev fragment explicitly disables networking and display options that the arch default enables, while keeping only the built-in drivers needed for initramfs boot (serial console, MMC, SPI, hardware RNG, USB host and USB camera)."
+msgstr "**Profil La Frite**: Uporablja `BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y` (izvorni defconfig za arm64) s fragmentom jedra. Fragment non-dev izrecno onemogoči možnosti za omrežje in zaslon, ki jih privzeta konfiguracija arhitekture omogoča, in ohrani samo vgrajene gonilnike, potrebne za zagon initramfs (serijska konzola, MMC, SPI, strojni RNG, gostitelj USB in kamera USB)."
+
+#: docs/build_profiles.md
+msgid "Image Creation Method"
+msgstr "Način ustvarjanja slike"
+
+#: docs/build_profiles.md docs/luckfox/SMARTCARD_BUILD_FIX.md
+msgid "Aspect"
+msgstr "Vidik"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Tool"
+msgstr "Orodje"
+
+#: docs/build_profiles.md
+msgid "Manual deterministic script"
+msgstr "Ročni deterministični skript"
+
+#: docs/build_profiles.md
+msgid "Reproducibility"
+msgstr "Ponovljivost"
+
+#: docs/build_profiles.md
+msgid "No (e.g. random disk ID)"
+msgstr "Ne (npr. naključni ID diska)"
+
+#: docs/build_profiles.md
+msgid "Yes (deterministic output)"
+msgstr "Da (determinističen rezultat)"
+
+#: docs/build_profiles.md
+msgid "FAT32 filesystem"
+msgstr "Datotečni sistem FAT32"
+
+#: docs/build_profiles.md
+msgid "Standard `mkfs.vfat`"
+msgstr "Običajni `mkfs.vfat`"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` (no random UUID, fixed timestamp)"
+msgstr "`mkfs.vfat --invariant` (brez naključnega UUID, fiksen časovni žig)"
+
+#: docs/build_profiles.md
+msgid "Partition label ID"
+msgstr "ID oznake particije"
+
+#: docs/build_profiles.md
+msgid "Random"
+msgstr "Naključno"
+
+#: docs/build_profiles.md
+msgid "Fixed (`ba5eba11`)"
+msgstr "Fiksno (`ba5eba11`)"
+
+#: docs/build_profiles.md docs/reproducibility.md
+msgid "File timestamps"
+msgstr "Časovni žigi datotek"
+
+#: docs/build_profiles.md
+msgid "Pinned via `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+msgstr "Določeni s `SOURCE_DATE_EPOCH` (2023-01-01 12:15:05 UTC)"
+
+#: docs/build_profiles.md
+msgid "Normalized to `2023/01/01T12:15:05`"
+msgstr "Poenoteni na `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "Bootloader hash"
+msgstr "Zgoščena vrednost bootloaderja"
+
+#: docs/build_profiles.md
+msgid "Downloaded without verification (dev) / cached via `wget -nc`"
+msgstr "Preneseno brez preverjanja (dev) / predpomnjeno prek `wget -nc`"
+
+#: docs/build_profiles.md
+msgid "SHA-256 verified (`download_and_verify()`)"
+msgstr "Preverjeno s SHA-256 (`download_and_verify()`)"
+
+#: docs/build_profiles.md
+msgid "Non-dev images are designed to be **byte-identical across builds** from the same commit. This enables:"
+msgstr "Slike non-dev so zasnovane tako, da so iz istega commita **bajtno enake pri vsaki gradnji**. To omogoča:"
+
+#: docs/build_profiles.md
+msgid "Release image checksums that can be verified by end users"
+msgstr "Kontrolne vsote slik izdaj, ki jih lahko preverijo končni uporabniki"
+
+#: docs/build_profiles.md
+msgid "Detection of supply-chain tampering"
+msgstr "Zaznavanje nedovoljenih posegov v dobavno verigo"
+
+#: docs/build_profiles.md
+msgid "Reliable A/B testing of build changes via diff"
+msgstr "Zanesljivo A/B-preizkušanje sprememb gradnje z diff"
+
+#: docs/build_profiles.md
+msgid "The full per-platform determinism mechanisms (including the Luckfox Pico Rockchip SDK pins) and how to verify them are documented in [reproducibility.md](reproducibility.md)."
+msgstr "Vsi mehanizmi determinizma za posamezno platformo (vključno s fiksiranji Rockchip SDK za Luckfox Pico) in njihovo preverjanje so opisani v [reproducibility.md](reproducibility.md)."
+
+#: docs/build_profiles.md
+msgid "Rootfs Overlay Structure"
+msgstr "Struktura prekrivnega sloja rootfs"
+
+#: docs/build_profiles.md
+msgid "Directory"
+msgstr "Imenik"
+
+#: docs/build_profiles.md docs/luckfox/airgapped-signing.md
+msgid "Contents"
+msgstr "Vsebina"
+
+#: docs/build_profiles.md
+msgid "La Frite only: mdev.conf, reader.conf.d (hardware config)"
+msgstr "Samo La Frite: mdev.conf, reader.conf.d (konfiguracija strojne opreme)"
+
+#: docs/build_profiles.md
+msgid "Copied by post-build.sh"
+msgstr "Kopira post-build.sh"
+
+#: docs/build_profiles.md
+msgid "Not present"
+msgstr "Ni prisotno"
+
+#: docs/build_profiles.md
+msgid "Dev-only: MicroSD source override startup script, networking and SSH setup"
+msgstr "Samo dev: zagonski skript za zamenjavo izvorne kode z MicroSD ter nastavitev omrežja in SSH"
+
+#: docs/build_profiles.md
+msgid "Dev profiles' `post-build.sh` copies files from the shared `rootfs-overlay-dev/` directory into the target rootfs. This overlay contains a startup script that allows overriding the application source from a `seedsigner/src/` directory on the MicroSD card — useful for iterative development without rebuilding. Non-dev builds don't include this capability."
+msgstr "`post-build.sh` profilov dev kopira datoteke iz skupnega imenika `rootfs-overlay-dev/` v ciljni rootfs. Ta prekrivni sloj vsebuje zagonski skript, ki omogoča, da se izvorna koda aplikacije nadomesti s tisto iz imenika `seedsigner/src/` na kartici MicroSD — uporabno za postopen razvoj brez vnovične gradnje. Gradnje non-dev te zmožnosti ne vključujejo."
+
+#: docs/build_profiles.md
+msgid "Smartcard vs Non-Smartcard Differences"
+msgstr "Razlike med profili s podporo za pametne kartice in brez nje"
+
+#: docs/build_profiles.md
+msgid "Smartcard profiles add NFC reading and JavaCard smartcard provisioning capabilities."
+msgstr "Profili za pametne kartice dodajo branje NFC in pripravo pametnih kartic JavaCard."
+
+#: docs/build_profiles.md
+msgid "Non-Smartcard"
+msgstr "Brez pametnih kartic"
+
+#: docs/build_profiles.md
+msgid "**NFC Stack**"
+msgstr "**Sklad NFC**"
+
+#: docs/build_profiles.md
+msgid "Not included"
+msgstr "Ni vključeno"
+
+#: docs/build_profiles.md
+msgid "**CCID (USB smartcard)**"
+msgstr "**CCID (pametna kartica USB)**"
+
+#: docs/build_profiles.md
+msgid "**Python crypto**"
+msgstr "**Kriptografija Python**"
+
+#: docs/build_profiles.md
+msgid "Minimal (`pycryptodomex`, `gnupg2`)"
+msgstr "Minimalno (`pycryptodomex`, `gnupg2`)"
+
+#: docs/build_profiles.md
+msgid "**Smartcard Python**"
+msgstr "**Python za pametne kartice**"
+
+#: docs/build_profiles.md
+msgid "`diy-tools.squashfs` (Java JDK, Ant, Satochip source) on boot partition"
+msgstr "`diy-tools.squashfs` (Java JDK, Ant, izvorna koda Satochip) na zagonski particiji"
+
+#: docs/build_profiles.md
+msgid "**Pinentry**"
+msgstr "**Pinentry**"
+
+#: docs/build_profiles.md
+msgid "`pinentry-ncurses` (`pinentry-tty` on `lafrite-smartcard`)"
+msgstr "`pinentry-ncurses` (`pinentry-tty` pri `lafrite-smartcard`)"
+
+#: docs/build_profiles.md
+msgid "**Headless mode**"
+msgstr "**Način brez zaslona (headless)**"
+
+#: docs/build_profiles.md
+msgid "No — uses SeedSigner LCD UI"
+msgstr "Ne — uporablja vmesnik SeedSigner na LCD-ju"
+
+#: docs/build_profiles.md
+msgid "The smartcard stack enables the device to use smartcards via an NFC or USB CCID reader, compatible with standard PC/SC readers and GnuPG. The DIY tools squashfs contains everything needed to personally fabricate and program a Satochip JavaCard at home. See [DIY Tools: Verification & Mount Log](diy_tools.md) for how the squashfs is hash-verified and auto-mounted at runtime, and how to read `/tmp/diy-mount.log`."
+msgstr "Sklad za pametne kartice napravi omogoča uporabo pametnih kartic prek čitalnika NFC ali USB CCID, združljivo s standardnimi čitalniki PC/SC in GnuPG. Squashfs z orodji DIY vsebuje vse, kar potrebujete, da doma sami izdelate in programirate kartico Satochip JavaCard. Kako se zgoščena vrednost squashfs preveri in kako se ta med delovanjem samodejno priklopi ter kako brati `/tmp/diy-mount.log`, je opisano v [Orodja DIY: preverjanje in dnevnik priklopa](diy_tools.md)."
+
+#: docs/build_profiles.md
+msgid "Non-dev builds target full reproducibility: same commit produces byte-identical `.img` files regardless of build machine or time."
+msgstr "Cilj gradenj non-dev je popolna ponovljivost: isti commit da bajtno enake datoteke `.img` ne glede na gradbeni računalnik ali čas."
+
+#: docs/build_profiles.md
+msgid "**Key mechanisms:**"
+msgstr "**Ključni mehanizmi:**"
+
+#: docs/build_profiles.md
+msgid "`BR2_REPRODUCIBLE=y` in defconfig — strips timestamps from Buildroot packages"
+msgstr "`BR2_REPRODUCIBLE=y` v defconfigu — odstrani časovne žige iz paketov Buildroot"
+
+#: docs/build_profiles.md
+msgid "`SOURCE_DATE_EPOCH=1` and `PYTHONHASHSEED=0` for python bytecode compilation"
+msgstr "`SOURCE_DATE_EPOCH=1` in `PYTHONHASHSEED=0` za prevajanje bajtne kode Python"
+
+#: docs/build_profiles.md
+msgid "`mkfs.vfat --invariant` — eliminates random UUIDs and build-time timestamps from FAT32"
+msgstr "`mkfs.vfat --invariant` — odpravi naključne UUID-je in časovne žige gradnje iz FAT32"
+
+#: docs/build_profiles.md
+msgid "Fixed partition label ID (`ba5eba11`) across all profiles"
+msgstr "Fiksen ID oznake particije (`ba5eba11`) v vseh profilih"
+
+#: docs/build_profiles.md
+msgid "All file timestamps on boot partition normalized to `2023/01/01T12:15:05`"
+msgstr "Vsi časovni žigi datotek na zagonski particiji so poenoteni na `2023/01/01T12:15:05`"
+
+#: docs/build_profiles.md
+msgid "External downloads verified against SHA-256 checksums (bootloader, prebuilt DIY tools squashfs, 0.8.6 microSD images)"
+msgstr "Zunanji prenosi so preverjeni s kontrolnimi vsotami SHA-256 (bootloader, vnaprej zgrajeni squashfs z orodji DIY, slike microSD 0.8.6)"
+
+#: docs/build_profiles.md
+msgid "Non-deterministic files removed in post-build (cryptography RECORD, python pyc files with host paths)"
+msgstr "Nedeterministične datoteke se odstranijo v post-build (cryptography RECORD, datoteke Python pyc s potmi gostitelja)"
+
+#: docs/build_profiles.md
+msgid "**Dev builds are not reproducible** — they use `genimage` which embeds build-time metadata, and include packages that may have non-deterministic build artifacts. This is acceptable since dev images are only used for local development and testing."
+msgstr "**Gradnje dev niso ponovljive** — uporabljajo `genimage`, ki vdela metapodatke iz časa gradnje, in vključujejo pakete, ki imajo lahko nedeterministične rezultate gradnje. To je sprejemljivo, saj se slike dev uporabljajo samo za lokalni razvoj in preizkušanje."
+
+#: docs/building.md
+msgid "Building a SeedSigner SD card image"
+msgstr "Izdelava slike SeedSigner za kartico SD"
+
+#: docs/building.md
+msgid "Assemble the SeedSigner OS along with the SeedSigner application code into an image file that can be flashed to an SD card and run in your SeedSigner. <br/> <br/> <br/>"
+msgstr "Sestavite SeedSigner OS skupaj s kodo aplikacije SeedSigner v datoteko slike, ki jo lahko zapišete na kartico SD in zaženete v SeedSignerju. <br/> <br/> <br/>"
+
+#: docs/building.md
+msgid "🔥🔥🔥🛠 Quickstart: SeedSigner Reproducible Build! 🛠🔥🔥🔥"
+msgstr "🔥🔥🔥🛠 Hitri začetek: ponovljiva gradnja SeedSigner! 🛠🔥🔥🔥"
+
+#: docs/building.md
+msgid "Install Dependencies"
+msgstr "Namestite odvisnosti"
+
+#: docs/building.md
+msgid "Docker (choose one):"
+msgstr "Docker (izberite eno možnost):"
+
+#: docs/building.md
+msgid "Desktop users: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+msgstr "Uporabniki namizja: [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+
+#: docs/building.md
+msgid "Or Linux command line: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+msgstr "Ali ukazna vrstica v Linuxu: [Docker Engine](https://docs.docker.com/engine/install/#server)"
+
+#: docs/building.md
+msgid "Windows PowerShell users may also need to [install `git`](https://git-scm.com/download/win)"
+msgstr "Uporabniki Windows PowerShell bodo morda morali tudi [namestiti `git`](https://git-scm.com/download/win)"
+
+#: docs/building.md
+msgid "Clone the SeedSigner OS repo"
+msgstr "Klonirajte repozitorij SeedSigner OS"
+
+#: docs/building.md
+msgid "In a terminal window:"
+msgstr "V oknu terminala:"
+
+#: docs/building.md
+msgid "Configure and begin the build"
+msgstr "Nastavite in začnite gradnjo"
+
+#: docs/building.md
+msgid "Configure environment variables"
+msgstr "Nastavite spremenljivke okolja"
+
+#: docs/building.md
+msgid "Force Docker to build on a container meant to run on amd64 in order to get an identical result, even if your actual cpu is different:"
+msgstr "Prisilite Docker, da gradi v vsebniku za amd64, da dobite enak rezultat, tudi če je vaš dejanski procesor drugačen:"
+
+#: docs/building.md
+msgid "Select your board type from the [Board configs](#board-configs) list below. "
+msgstr "Izberite vrsto svoje plošče s spodnjega seznama [konfiguracij plošč](#board-configs)."
+
+#: docs/building.md
+msgid "If you're unsure, most people should specify `pi0`."
+msgstr "Če niste prepričani, je za večino pravilna izbira `pi0`."
+
+#: docs/building.md
+msgid "Set your target release tag of the SeedSigner code (see: https://github.com/3rdIteration/seedsigner/releases):"
+msgstr "Nastavite ciljno oznako izdaje kode SeedSigner (glejte: https://github.com/3rdIteration/seedsigner/releases):"
+
+#: docs/building.md
+msgid "Checkout the tag of the same name in this repo (each release uses the same tag name in both repos)"
+msgstr "V tem repozitoriju preklopite na oznako z enakim imenom (vsaka izdaja uporablja v obeh repozitorijih isto ime oznake)"
+
+#: docs/building.md
+msgid "Initialize and update submodules (buildroot) from the seedsigner-os repo"
+msgstr "Inicializirajte in posodobite podmodule (buildroot) iz repozitorija seedsigner-os"
+
+#: docs/building.md
+msgid "Start the build!"
+msgstr "Zaženite gradnjo!"
+
+#: docs/building.md
+msgid "Windows prerequisites (PowerShell)"
+msgstr "Predpogoji za Windows (PowerShell)"
+
+#: docs/building.md
+msgid "These must be set **before cloning** the repo. If you already cloned, reclone after setting these."
+msgstr "To mora biti nastavljeno **pred kloniranjem** repozitorija. Če ste ga že klonirali, ga po teh nastavitvah klonirajte znova."
+
+#: docs/building.md
+msgid "Enable **Developer Mode** in Windows (Settings → System → For Developers → Developer Mode) so Git can create symlinks."
+msgstr "V sistemu Windows omogočite **Developer Mode** (način za razvijalce; Settings → System → For Developers → Developer Mode), da lahko Git ustvarja simbolne povezave."
+
+#: docs/building.md
+msgid "Configure Git to preserve LF line endings and symlinks:"
+msgstr "Nastavite Git, da ohrani konce vrstic LF in simbolne povezave:"
+
+#: docs/building.md
+msgid "Optional: verify the GCC hash file is a symlink after submodules are initialized:"
+msgstr "Neobvezno: po inicializaciji podmodulov preverite, ali je datoteka z zgoščenimi vrednostmi GCC simbolna povezava:"
+
+#: docs/building.md
+msgid "Building can take 25min to 2.5hrs+ depending on your cpu and will require 20-30 GB of disk space."
+msgstr "Gradnja lahko traja od 25 minut do 2,5 ure ali več, odvisno od procesorja, in zahteva 20-30 GB prostora na disku."
+
+#: docs/building.md
+msgid "Build Results"
+msgstr "Rezultati gradnje"
+
+#: docs/building.md
+msgid "When the build completes you'll see:"
+msgstr "Ko se gradnja konča, se prikaže:"
+
+#: docs/building.md
+msgid "The second line above will show the SHA256 hash of the image file that was built. This hash should match the hash of the release image [published on the 3rdIteration/seedsigner repo](https://github.com/3rdIteration/seedsigner/releases) for the chosen `RELEASE_TAG` + `BOARD_TYPE` combo. (In the file name, each `+` in the tag becomes `_`, and another `_` follows the tag.) If the hashes match, then you have successfully confirmed the reproducible build!"
+msgstr "Druga vrstica zgoraj prikazuje zgoščeno vrednost SHA256 zgrajene datoteke slike. Ta se mora ujemati z zgoščeno vrednostjo slike izdaje, [objavljene v repozitoriju 3rdIteration/seedsigner](https://github.com/3rdIteration/seedsigner/releases), za izbrano kombinacijo `RELEASE_TAG` + `BOARD_TYPE`. (V imenu datoteke vsak `+` v oznaki postane `_`, za oznako pa sledi še en `_`.) Če se zgoščeni vrednosti ujemata, ste uspešno potrdili ponovljivo gradnjo!"
+
+#: docs/building.md
+msgid "**Windows (PowerShell) note:** Even with LF line endings and symlinks enabled, some Windows builds may still produce a different image hash than the published release. WSL2 remains the recommended path for reproducible builds."
+msgstr "**Opomba za Windows (PowerShell):** Tudi z omogočenimi konci vrstic LF in simbolnimi povezavami lahko nekatere gradnje v sistemu Windows še vedno dajo drugačno zgoščeno vrednost slike od objavljene izdaje. Za ponovljive gradnje ostaja priporočena pot WSL2."
+
+#: docs/building.md
+msgid "If the hashes don't match"
+msgstr "Če se zgoščene vrednosti ne ujemajo"
+
+#: docs/building.md
+msgid "Don't rebuild to investigate — compare the two images directly:"
+msgstr "Za iskanje vzroka ne gradite znova — sliki primerjajte neposredno:"
+
+#: docs/building.md
+msgid "[`tools/imgdiff.py`](../tools/imgdiff.py) reports exactly which file on the boot partition differs and, for La Frite images, which file inside the root filesystem (and for program binaries which embedded string differs). It needs only Python 3 (no mtools, no loopback mount) and exits `0` when the images are byte-identical. See [agents.md](agents.md#verifying-reproducibility) for how to interpret the output."
+msgstr "[`tools/imgdiff.py`](../tools/imgdiff.py) natančno pokaže, katera datoteka na zagonski particiji se razlikuje, pri slikah La Frite pa tudi, katera datoteka v korenskem datotečnem sistemu (pri programskih binarnih datotekah tudi, kateri vdelani niz se razlikuje). Potrebuje samo Python 3 (brez mtools in brez priklopa loopback) in se konča s kodo `0`, če sta sliki bajtno enaki. Za razlago izpisa glejte [agents.md](agents.md#verifying-reproducibility)."
+
+#: docs/building.md
+msgid "The completed image file will be in the `images` subdirectory."
+msgstr "Dokončana datoteka slike bo v podimeniku `images`."
+
+#: docs/building.md
+msgid "That image can be burned to an SD card and run in your SeedSigner."
+msgstr "To sliko lahko zapišete na kartico SD in jo zaženete v SeedSignerju."
+
+#: docs/building.md
+msgid "Transient network failures"
+msgstr "Prehodne napake omrežja"
+
+#: docs/building.md
+msgid "A build reaches out to the network in three places — Buildroot downloading package sources, the `git clone` of the SeedSigner app, and `pip` — and by far the most common cause of a failed build is one of those having a bad minute, not anything wrong with the tree. A typical example is Buildroot's backup mirror returning a Cloudflare `522`:"
+msgstr "Gradnja dostopa do omrežja na treh mestih — ko Buildroot prenaša izvorno kodo paketov, pri `git clone` aplikacije SeedSigner in pri `pip` — in daleč najpogostejši vzrok neuspele gradnje je, da ima eno od teh mest ravno slabo minuto, ne pa napaka v drevesu kode. Tipičen primer je, ko rezervni zrcalni strežnik Buildroota vrne Cloudflarovo napako `522`:"
+
+#: docs/building.md
+msgid "`opt/build.sh` handles these itself, so a build usually rides them out rather than dying:"
+msgstr "`opt/build.sh` to obravnava sam, zato gradnja take motnje običajno prestane, namesto da bi se prekinila:"
+
+#: docs/building.md
+msgid "**Downloads retry on HTTP errors.** Buildroot's default `wget -nd -t 3` does *not* retry an HTTP error response — `-t` only covers connection-level failures, so a `5xx` fails the download on the first reply. The build passes its own `BR2_WGET` with `--retry-on-http-error` and `--waitretry`."
+msgstr "**Prenosi se ob napakah HTTP ponovijo.** Buildrootov privzeti `wget -nd -t 3` odgovora HTTP z napako *ne* poskusi znova — `-t` zajema samo napake na ravni povezave, zato prenos ob `5xx` odpove že pri prvem odgovoru. Gradnja poda svoj `BR2_WGET` s `--retry-on-http-error` in `--waitretry`."
+
+#: docs/building.md
+msgid "**The build itself is retried, but only when the failure looks transient.** Buildroot resumes from its per-package `.stamp_*` files, so a retry picks up at the package that failed. A genuine compile error is *not* retried — it fails immediately rather than repeating for hours."
+msgstr "**Ponovi se tudi sama gradnja, vendar samo, kadar je napaka videti prehodna.** Buildroot nadaljuje na podlagi datotek `.stamp_*` za posamezne pakete, zato se ponovni poskus nadaljuje pri paketu, ki je odpovedal. Prava napaka pri prevajanju se *ne* ponavlja — gradnja odpove takoj, namesto da bi se ponavljala več ur."
+
+#: docs/building.md
+msgid "**The app clone and pip installs are retried**, with a partial checkout cleared before each attempt."
+msgstr "**Kloniranje aplikacije in namestitve pip se ponovijo**, pri čemer se pred vsakim poskusom odstrani nepopolna kopija."
+
+#: docs/building.md
+msgid "Tunable via the environment (defaults shown):"
+msgstr "Nastavljivo prek okolja (prikazane so privzete vrednosti):"
+
+#: docs/building.md docs/luckfox/secure-boot.md
+msgid "Variable"
+msgstr "Spremenljivka"
+
+#: docs/building.md
+msgid "Default"
+msgstr "Privzeto"
+
+#: docs/building.md
+msgid "Attempts for each network-dependent step"
+msgstr "Število poskusov za vsak korak, odvisen od omrežja"
+
+#: docs/building.md
+msgid "Seconds between attempts"
+msgstr "Sekunde med poskusi"
+
+#: docs/building.md
+msgid "Buildroot's download command"
+msgstr "Buildrootov ukaz za prenos"
+
+#: docs/building.md
+msgid "To fail fast instead of retrying, set `NETWORK_MAX_ATTEMPTS=1`. These are forwarded into the container by `docker-compose.yml`, so they work the same way locally and in CI."
+msgstr "Če želite, da gradnja odpove takoj, namesto da bi poskušala znova, nastavite `NETWORK_MAX_ATTEMPTS=1`. Te spremenljivke v vsebnik posreduje `docker-compose.yml`, zato lokalno in v CI delujejo enako."
+
+#: docs/building.md
+msgid "The Luckfox build is a separate pipeline (the Rockchip vendor SDK, with its own Buildroot) and does not run `opt/build.sh`, so it does not inherit the retries above. It carries the same download hardening in `opt/luckfox/configs/luckfox_pico_defconfig` instead, which every Luckfox build copies into the SDK's Buildroot:"
+msgstr "Gradnja za Luckfox je ločen cevovod (SDK proizvajalca Rockchip z lastnim Buildrootom) in ne zažene `opt/build.sh`, zato zgornjih ponovnih poskusov ne podeduje. Enako utrditev prenosov ima namesto tega v `opt/luckfox/configs/luckfox_pico_defconfig`, ki ga vsaka gradnja za Luckfox kopira v Buildroot iz SDK:"
+
+#: docs/building.md
+msgid "`BR2_WGET` gets the same `--retry-on-http-error` treatment."
+msgstr "`BR2_WGET` je enako dopolnjen s `--retry-on-http-error`."
+
+#: docs/building.md
+msgid "`BR2_BACKUP_SITE` is empty. It previously named the same host as `BR2_PRIMARY_SITE`, so 4 of the 5 candidate URIs pointed at one mirror — duplicated work on any outage, and more of it now that each URI is retried."
+msgstr "`BR2_BACKUP_SITE` je prazen. Prej je navajal isti strežnik kot `BR2_PRIMARY_SITE`, zato so 4 od 5 možnih URI-jev kazali na en zrcalni strežnik — podvojeno delo ob vsakem izpadu, in še več zdaj, ko se vsak URI poskusi znova."
+
+#: docs/building.md
+msgid "Note `BR2_WGET` (the *host's* download command, used while building) is unrelated to `BR2_PACKAGE_WGET` (wget *on the device*, which non-dev strips)."
+msgstr "Opomba: `BR2_WGET` (ukaz za prenos *gostitelja*, ki se uporablja med gradnjo) ni povezan z `BR2_PACKAGE_WGET` (wget *na napravi*, ki ga različica non-dev odstrani)."
+
+#: docs/building.md
+msgid "The SDK build steps are also retried when a failure looks transient (`opt/luckfox/retry-network.sh`; same two `NETWORK_*` variables, but the defaults are `5` attempts and `120` seconds). The Luckfox SDK and app `git clone`s are not yet retried — see `opt/luckfox/prepare-sdk-checkout.sh` and `prepare-app-checkout.sh`."
+msgstr "Tudi koraki gradnje SDK se ponovijo, kadar je napaka videti prehodna (`opt/luckfox/retry-network.sh`; isti spremenljivki `NETWORK_*`, vendar sta privzeti vrednosti `5` poskusov in `120` sekund). `git clone` za Luckfox SDK in aplikacijo se še ne ponavlja — glejte `opt/luckfox/prepare-sdk-checkout.sh` in `prepare-app-checkout.sh`."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Konfiguracije plošč"
+
+#: docs/building.md docs/hwrng.md
+msgid "Board"
+msgstr "Plošča"
+
+#: docs/building.md
+msgid "Image Name"
+msgstr "Ime slike"
+
+#: docs/building.md
+msgid "Build Script Option"
+msgstr "Možnost gradbenega skripta"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero"
+msgstr "Raspberry Pi Zero"
+
+#: docs/building.md
+msgid "--pi0 --smartcard"
+msgstr "--pi0 --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "--pi2 --smartcard"
+msgstr "--pi2 --smartcard"
+
+#: docs/building.md
+msgid "--pi02w --smartcard"
+msgstr "--pi02w --smartcard"
+
+#: docs/building.md
+msgid "Raspberry Pi 3 Model B"
+msgstr "Raspberry Pi 3 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "--pi4 --smartcard"
+msgstr "--pi4 --smartcard"
+
+#: docs/building.md
+msgid "--lafrite --smartcard"
+msgstr "--lafrite --smartcard"
+
+#: docs/building.md
+msgid "Build all targets"
+msgstr "Gradnja za vse cilje"
+
+#: docs/building.md
+msgid "(all of the above)"
+msgstr "(vse zgoraj navedeno)"
+
+#: docs/building.md
+msgid "--all --smartcard"
+msgstr "--all --smartcard"
+
+#: docs/building.md
+msgid "For details on the differences between dev and non-dev builds, smartcard vs non-smartcard profiles, and kernel configuration approaches per platform, see [build_profiles.md](build_profiles.md)."
+msgstr "Za podrobnosti o razlikah med gradnjami dev in non-dev, profili s podporo za pametne kartice in brez nje ter o načinih konfiguracije jedra za posamezno platformo glejte [build_profiles.md](build_profiles.md)."
+
+#: docs/hwrng.md
+msgid "Hardware entropy across the supported boards"
+msgstr "Strojna entropija na podprtih ploščah"
+
+#: docs/hwrng.md
+msgid "How randomness reaches the SeedSigner app differs per platform, and the differences are not obvious from the board configs alone. This page records the current state, why each board is configured the way it is, and how to verify it on a running device."
+msgstr "Način, kako naključnost pride do aplikacije SeedSigner, se med platformami razlikuje, razlike pa samo iz konfiguracij plošč niso očitne. Ta stran beleži trenutno stanje, zakaj je posamezna plošča nastavljena tako, kot je, in kako to preveriti na delujoči napravi."
+
+#: docs/hwrng.md
+msgid "How entropy reaches the app"
+msgstr "Kako entropija pride do aplikacije"
+
+#: docs/hwrng.md
+msgid "The app never reads a hardware RNG directly. Every path — seed generation, camera entropy, PIN salts — goes through `os.urandom()`, i.e. the kernel CSPRNG (`getrandom(2)`). **This is correct and should not change:** the kernel CSPRNG is the right thing to draw key material from."
+msgstr "Aplikacija nikoli ne bere strojnega RNG neposredno. Vsaka pot — ustvarjanje seeda, entropija kamere, soli PIN — gre prek `os.urandom()`, torej prek CSPRNG jedra (`getrandom(2)`). **To je pravilno in se ne sme spremeniti:** CSPRNG jedra je pravi vir za pridobivanje ključev."
+
+#: docs/hwrng.md
+msgid "The question this page answers is a different one: *does the hardware RNG actually reach that kernel pool?* A CSPRNG produces statistically perfect output whether or not a hardware source is feeding it, so this cannot be established by looking at `/dev/urandom`."
+msgstr "Ta stran odgovarja na drugo vprašanje: *ali strojni RNG dejansko pride do te zaloge jedra?* CSPRNG daje statistično popoln izhod ne glede na to, ali ga napaja strojni vir, zato tega ni mogoče ugotoviti z opazovanjem `/dev/urandom`."
+
+#: docs/hwrng.md
+msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool, and a board needs **at least one** of them:"
+msgstr "Bajte iz `/dev/hwrng` v zalogo jedra prenašata dva mehanizma, plošča pa potrebuje **vsaj enega** od njiju:"
+
+#: docs/hwrng.md
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
+msgstr "**`khwrngd`, polnilna nit v jedru.** `drivers/char/hw_random/core.c` jo zažene samo, kadar registrirani gonilnik sporoči neničelno vrednost `quality`. Nato prizna `quality/1024` bita entropije na bit. Večina gonilnikov vrednosti quality sploh ne nastavi; v tem primeru ta nit **nikoli ne teče**."
+
+#: docs/hwrng.md
+msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
+msgstr "**`rngd` iz paketa `rng-tools`.** Demon v uporabniškem prostoru, ki bere `/dev/hwrng`, na njem izvaja neprekinjene preizkuse FIPS 140-2 in rezultat s priznano entropijo vnese prek `RNDADDENTROPY`. Nameščen je kot `/etc/init.d/S21rngd`."
+
+#: docs/hwrng.md
+msgid "Current state per board"
+msgstr "Trenutno stanje po ploščah"
+
+#: docs/hwrng.md
+msgid "RNG driver"
+msgstr "Gonilnik RNG"
+
+#: docs/hwrng.md
+msgid "Driver `quality`"
+msgstr "`quality` gonilnika"
+
+#: docs/hwrng.md
+msgid "`khwrngd` runs?"
+msgstr "Ali `khwrngd` teče?"
+
+#: docs/hwrng.md
+msgid "Hardware entropy reaches pool"
+msgstr "Strojna entropija pride do zaloge"
+
+#: docs/hwrng.md
+msgid "Luckfox Pico (RV1103/RV1106)"
+msgstr "Luckfox Pico (RV1103/RV1106)"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "yes"
+msgstr "da"
+
+#: docs/hwrng.md
+msgid "via both"
+msgstr "prek obeh"
+
+#: docs/hwrng.md
+msgid "Pi — smartcard builds"
+msgstr "Pi — gradnje za pametne kartice"
+
+#: docs/hwrng.md docs/luckfox/soctoolkit-cli.md
+msgid "no"
+msgstr "ne"
+
+#: docs/hwrng.md
+msgid "via `rngd`"
+msgstr "prek `rngd`"
+
+#: docs/hwrng.md
+msgid "Pi — plain builds"
+msgstr "Pi — navadne gradnje"
+
+#: docs/hwrng.md
+msgid "yes *(added — see below)*"
+msgstr "da *(dodano — glejte spodaj)*"
+
+#: docs/hwrng.md
+msgid "La Frite (smartcard only)"
+msgstr "La Frite (samo za pametne kartice)"
+
+#: docs/hwrng.md
+msgid "not set, so the core default of 1024 applies (kernel 6.6)"
+msgstr "ni nastavljeno, zato velja privzeta vrednost jedrnega dela 1024 (jedro 6.6)"
+
+#: docs/hwrng.md
+msgid "The TRNG on RV1103/RV1106 is **TRNG v1, a separate IP block** (`rng@ff448000`, its own `HCLK_TRNG_NS` clock) — *not* the RNG that lived inside the crypto block on crypto v1/v2 hardware. Enabling `&crypto` therefore does **not** give you `/dev/hwrng`; the two are independent."
+msgstr "TRNG na RV1103/RV1106 je **TRNG v1, ločen blok IP** (`rng@ff448000`, z lastno uro `HCLK_TRNG_NS`) — *ne* RNG, ki je bil pri strojni opremi crypto v1/v2 znotraj kriptografskega bloka. Omogočitev `&crypto` vam zato **ne** da `/dev/hwrng`; enoti sta neodvisni."
+
+#: docs/hwrng.md
+msgid "`rv1106.dtsi` ships `&rng` with `status = \"disabled\"`, and it is only enabled because upstream `rv1106-evb.dtsi` — pulled in by every Luckfox board `.dts` — turns it on. Because that is an uncontrolled upstream dependency, `opt/luckfox/os-build.sh` pins `&rng` to `okay` itself (`apply_rng_dts_patch` → `enable_dts_node`) and fails the build if it cannot be verified, rather than inheriting the setting by luck. An SDK bump can no longer silently remove the entropy source. (The `&crypto` node is intentionally left alone — see the hardware-crypto note below.)"
+msgstr "`rv1106.dtsi` vsebuje `&rng` s `status = \"disabled\"` in je omogočen samo zato, ker ga vklopi izvorni `rv1106-evb.dtsi`, ki ga vključuje `.dts` vsake plošče Luckfox. Ker je to zunanja odvisnost, ki je ne nadzorujemo, `opt/luckfox/os-build.sh` sam fiksira `&rng` na `okay` (`apply_rng_dts_patch` → `enable_dts_node`) in povzroči, da gradnja odpove, če tega ni mogoče preveriti, namesto da bi nastavitev podedoval po sreči. Posodobitev SDK tako ne more več neopazno odstraniti vira entropije. (Vozlišče `&crypto` je namenoma puščeno pri miru — glejte spodnjo opombo o strojni kriptografiji.)"
+
+#: docs/hwrng.md
+msgid "`rockchip-rng.c` sets `quality = 999`, so `khwrngd` runs and credits roughly 7.8 bits per byte. `rng-tools` is also installed, giving a second, independently tested path."
+msgstr "`rockchip-rng.c` nastavi `quality = 999`, zato `khwrngd` teče in prizna približno 7,8 bita na bajt. Nameščen je tudi `rng-tools`, kar daje drugo, neodvisno preizkušeno pot."
+
+#: docs/hwrng.md
+msgid "Note: `BR2_PACKAGE_URANDOM_SCRIPTS=y` is selected, but the Luckfox rootfs is a read-only squashfs with tmpfs overlays, so the saved seed does **not** survive a power cycle. Every boot starts from a cold pool and depends on the TRNG. Combined with there being no RTC, this makes the TRNG load-bearing on this platform rather than a nice-to-have."
+msgstr "Opomba: `BR2_PACKAGE_URANDOM_SCRIPTS=y` je izbran, vendar je rootfs na Luckfoxu squashfs samo za branje s prekrivnimi sloji tmpfs, zato shranjeni seed izklopa in vklopa napajanja **ne** preživi. Vsak zagon se začne s prazno zalogo in je odvisen od TRNG. Ker poleg tega ni RTC, je TRNG na tej platformi nujno potreben in ne le dobrodošel dodatek."
+
+#: docs/hwrng.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/hwrng.md
+msgid "`bcm2835-rng` (Pi 0/02W/2) and `iproc-rng200` (Pi 4) **set no `.quality`**, and the hwrng core's `default_quality` is 0. `khwrngd` therefore never starts, and a userspace read of `/dev/hwrng` credits nothing. On the Pi, `rngd` is the *only* mechanism that moves hardware entropy into the pool."
+msgstr "`bcm2835-rng` (Pi 0/02W/2) in `iproc-rng200` (Pi 4) **ne nastavita `.quality`**, `default_quality` v jedrnem delu hwrng pa je 0. `khwrngd` se zato nikoli ne zažene in branje `/dev/hwrng` iz uporabniškega prostora ne prizna ničesar. Na Pi je `rngd` *edini* mehanizem, ki strojno entropijo prenaša v zalogo."
+
+#: docs/hwrng.md
+msgid "The **smartcard builds have always had `BR2_PACKAGE_RNG_TOOLS=y`**. The plain builds did not, which meant `/dev/hwrng` existed but nothing ever read it and the hardware RNG contributed zero bits. `BR2_PACKAGE_RNG_TOOLS=y` has been added to the eight plain board defconfigs (`pi0`, `pi02w`, `pi2`, `pi4` and their `-dev` variants) so every Pi image behaves the same way."
+msgstr "**Gradnje za pametne kartice so vedno imele `BR2_PACKAGE_RNG_TOOLS=y`**. Navadne gradnje je niso imele, zato je `/dev/hwrng` obstajal, vendar ga ni nikoli nič bralo in strojni RNG je prispeval nič bitov. `BR2_PACKAGE_RNG_TOOLS=y` je bil dodan v osem defconfigov navadnih plošč (`pi0`, `pi02w`, `pi2`, `pi4` in njihove različice `-dev`), tako da se vsaka slika za Pi obnaša enako."
+
+#: docs/hwrng.md
+msgid "Two related notes:"
+msgstr "Dve povezani opombi:"
+
+#: docs/hwrng.md
+msgid "`opt/pi0/board/kernel.config` had `CONFIG_HW_RANDOM` commented out where every other Pi board set it explicitly. Because `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` makes that file the whole `.config` and `CONFIG_MODULES` is off, `olddefconfig` promoted the Kconfig `default m` to `y` and the driver was built anyway — correct, but by accident. It is now set explicitly."
+msgstr "`opt/pi0/board/kernel.config` je imel `CONFIG_HW_RANDOM` zakomentiran, medtem ko ga je vsaka druga plošča Pi nastavila izrecno. Ker zaradi `BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG` ta datoteka predstavlja celoten `.config` in je `CONFIG_MODULES` izklopljen, je `olddefconfig` vrednost Kconfig `default m` povišal v `y` in gonilnik je bil vseeno vgrajen — pravilno, a po naključju. Zdaj je nastavljen izrecno."
+
+#: docs/hwrng.md
+msgid "Every Pi and La Frite board runs entirely from an initramfs in RAM, so no entropy seed is carried across reboots on any platform. `rngd` refills the pool at boot instead."
+msgstr "Vsaka plošča Pi in La Frite v celoti teče iz initramfs v RAM-u, zato se na nobeni platformi seed entropije ne prenese prek vnovičnih zagonov. Namesto tega zalogo ob zagonu znova napolni `rngd`."
+
+#: docs/hwrng.md
+msgid "Verifying on a device"
+msgstr "Preverjanje na napravi"
+
+#: docs/hwrng.md
+msgid "Use a **dev** image — the non-dev UART has no shell."
+msgstr "Uporabite sliko **dev** — UART pri non-dev nima lupine."
+
+#: docs/hwrng.md
+msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing — that is the exact regression the `rng-tools` addition prevents."
+msgstr "Če 4. korak na sliki za Pi ne uspe, strojni RNG ne prispeva ničesar — natanko to regresijo preprečuje dodatek `rng-tools`."
+
+#: docs/hwrng.md
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
+msgstr "**Potrjeno s preizkusom na delovni mizi na gradnji SeedSigner za Luckfox Pico Mini NAND (RV1103, dev, 2026-09):** `rng_current` vrne `rockchip`, polnilna nit v jedru `[hwrng]` **teče** (pid 41), `/dev/hwrng` ob vsakem branju vrne nove bajte, dnevnik zagona prikazuje `random: crng init done`, »Seeding 256 bits and crediting« in `Starting rngd` — pot TRNG torej v celoti deluje, tako prek kthread kot prek `rngd`. To je jamstvo entropije, ki mu je bila namenjena ta veja, in velja na resnični strojni opremi."
+
+#: docs/hwrng.md
+msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
+msgstr "**Strojni *kriptografski* pogon namenoma NI omogočen** (zgornji 5. korak ne vrne ničesar — je informativen). SeedSigner uporablja programsko kriptografijo in se pogona nikoli ne dotakne. Prejšnja gradnja je vsilila krovno možnost `CONFIG_CRYPTO_DEV_ROCKCHIP=y` in fiksirala `&crypto`, vendar to nikoli ni dalo delujočega gonilnika: na RV1106 je koda algoritmov pogojena s `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, zato se ni prevedlo nič — potrjeno na plošči z zapisano sliko (`/proc/crypto` nima vnosov `rk`, `/sys/bus/platform/drivers/` nima kriptografskega gonilnika, `ff440000.crypto` ni povezan z gonilnikom). Preverjanje v gradnji je z grep pregledalo samo *besedilo defconfiga*, zato je kljub temu izpisalo »enabled«. Ta neučinkovita omogočitev in fiksiranje `&crypto` v DTS sta bila **odstranjena** — gradnja zdaj omogoči samo TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), kar tudi dejansko deluje. Za vnovično dodajanje strojne kriptografije bi bila potrebna `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` in preverjanje po gradnji glede na dejanski `.config`/`/proc/crypto`."
+
+#: docs/hwrng.md
+msgid "Known limitation: the app's RNG health monitor"
+msgstr "Znana omejitev: nadzornik stanja RNG v aplikaciji"
+
+#: docs/hwrng.md
+msgid "`HardwareRngMonitorThread` in the app repo (`src/seedsigner/hardware/rng_monitor.py`) samples `os.urandom()` and runs statistical health checks on it — Shannon entropy, stuck-sample and short-cycle detection."
+msgstr "`HardwareRngMonitorThread` v repozitoriju aplikacije (`src/seedsigner/hardware/rng_monitor.py`) vzorči `os.urandom()` in na njem izvaja statistična preverjanja stanja — Shannonovo entropijo, zaznavanje zataknjenih vzorcev in kratkih ciklov."
+
+#: docs/hwrng.md
+msgid "Because `os.urandom()` is CSPRNG output, **those checks cannot fail even if the hardware RNG has been dead since boot.** The monitor is a useful guard against a broken `getrandom()`, but despite its name it says nothing about the TRNG. Detecting a stuck or failed hardware RNG requires reading `/dev/hwrng` directly, which is what `rngd`'s FIPS tests already do on every board."
+msgstr "Ker je `os.urandom()` izhod CSPRNG, **ta preverjanja ne morejo odpovedati, tudi če je strojni RNG mrtev že od zagona.** Nadzornik je uporabna zaščita pred pokvarjenim `getrandom()`, vendar kljub svojemu imenu o TRNG ne pove ničesar. Za zaznavanje zataknjenega ali odpovedanega strojnega RNG je treba neposredno brati `/dev/hwrng`, kar preizkusi FIPS v `rngd` že počnejo na vsaki plošči."
+
+#: docs/hwrng.md
+msgid "Any future change to sample `/dev/hwrng` from the app must account for the platform differences above: on the Pi the device node exists and is readable even in the failure mode where nothing is feeding the kernel pool, so merely opening it is not a sufficient health check."
+msgstr "Vsaka prihodnja sprememba, pri kateri bi aplikacija vzorčila `/dev/hwrng`, mora upoštevati zgornje razlike med platformami: na Pi vozlišče naprave obstaja in je berljivo tudi v stanju okvare, ko zaloge jedra ne napaja nič, zato samo odpiranje vozlišča ni zadostno preverjanje stanja."
+
+#: docs/hwrng.md docs/luckfox/airgapped-signing.md
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "See also"
+msgstr "Glejte tudi"
+
+#: docs/hwrng.md
+msgid "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot, and the RV1106 crypto block"
+msgstr "[`docs/luckfox/secure-boot.md`](luckfox/secure-boot.md) — OTP, secure boot in kriptografski blok RV1106"
+
+#: docs/hwrng.md
+msgid "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) and §2.2.4 (verification)"
+msgstr "Rockchip Crypto/HWRNG Developer Guide V1.2.1, §2.2 (HWRNG) in §2.2.4 (preverjanje)"
+
+#: docs/luckfox/BUILD_FIX_LIBCAMERA.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+#: docs/luckfox/SMARTCARD_BUILD_FIX.md docs/luckfox/SMARTCARD_PACKAGES.md
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "References"
+msgstr "Viri"
+
+#: docs/luckfox/BUILD_REFERENCE.md docs/luckfox/CAMERA_SERVICE_PLANNING.md
+msgid "Overview"
+msgstr "Pregled"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/luckfox/LUCKFOX_STARTUP_WORKFLOW.md
+msgid "Reference"
+msgstr "Referenca"
+
+#: docs/luckfox/OS-build-instructions.md
+#: docs/luckfox/secure-boot-bench-procedure.md
+msgid "Prerequisites"
+msgstr "Zahteve"
+
+#: docs/luckfox/README.md
+msgid "Luckfox Pico Pi"
+msgstr "Luckfox Pico Pi"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md docs/reproducibility.md
+msgid "Where"
+msgstr "Kje"
+
+#: docs/luckfox/README.md docs/luckfox/secure-boot.md
+msgid "Notes"
+msgstr "Opombe"
+
+#: docs/luckfox/README.md
+msgid "Notes:"
+msgstr "Opombe:"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Question"
+msgstr "Vprašanje"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md docs/reproducibility.md
+msgid "Risk"
+msgstr "Tveganje"
+
+#: docs/luckfox/TOOLCHAIN_ANALYSIS.md
+msgid "✅ Yes"
+msgstr "✅ Da"
+
+#: docs/luckfox/airgapped-signing.md docs/luckfox/secure-boot.md
+#: docs/luckfox/verifying-a-release.md
+msgid "Key"
+msgstr "Ključ"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Size"
+msgstr "Velikost"
+
+#: docs/luckfox/airgapped-signing.md
+msgid "Smartcards"
+msgstr "Pametne kartice"
+
+#: docs/luckfox/secure-boot-bench-procedure.md docs/luckfox/soctoolkit-cli.md
+#: docs/luckfox/verifying-a-release.md
+msgid "[secure-boot.md](secure-boot.md) — the hub: background, signing a release (all four methods), burning the fuse and recovery, future work, findings. Its [§8 Links and resources](secure-boot.md#8-links-and-resources) lists every related document, tool and external reference."
+msgstr "[secure-boot.md](secure-boot.md) — osrednja stran: ozadje, podpisovanje izdaje (vsi štirje načini), zapis fuse in obnovitev, prihodnje delo, ugotovitve. Njen [§8 Povezave in viri](secure-boot.md#8-links-and-resources) navaja vse povezane dokumente, orodja in zunanje reference."
+
+#: docs/luckfox/secure-boot.md docs/luckfox/verifying-a-release.md
+msgid "Needs"
+msgstr "Potrebuje"
+
+#: docs/luckfox/secure-boot.md
+msgid "How it works"
+msgstr "Kako deluje"
+
+#: docs/luckfox/secure-boot.md
+msgid "Result"
+msgstr "Rezultat"
+
+#: docs/luckfox/soctoolkit-cli.md
+msgid "What it does"
+msgstr "Kaj naredi"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Verifying a distributed SeedSigner Luckfox image"
+msgstr "Preverjanje distribuirane slike SeedSigner za Luckfox"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Two independent questions, answered by two different checks. Do both."
+msgstr "Dve neodvisni vprašanji, na kateri odgovorita dve različni preverjanji. Opravite obe."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Check"
+msgstr "Preverjanje"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Authenticity** — was this signed by the key I trust?"
+msgstr "**Pristnost** — ali je to podpisano s ključem, ki mu zaupam?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "the published public keys"
+msgstr "objavljene javne ključe"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Reproducibility** — does it correspond to the published source?"
+msgstr "**Ponovljivost** — ali ustreza objavljeni izvorni kodi?"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` + compare"
+msgstr "`canonicalise` + primerjava"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "a rebuild from the pinned commit"
+msgstr "vnovično gradnjo iz fiksiranega commita"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Neither check requires the signing key, the vendor tools, the Rockchip SDK or a build tree. All three verifiers are pure-Python stdlib and run anywhere, including on the device itself:"
+msgstr "Nobeno od preverjanj ne potrebuje ključa za podpisovanje, orodij proizvajalca, Rockchip SDK ali drevesa gradnje. Vsi trije preverjevalniki so napisani samo v Pythonu s standardno knjižnico in tečejo kjer koli, tudi na sami napravi:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — the loader and idblock"
+msgstr "[`secure-boot/rkloader.py`](../../opt/luckfox/secure-boot/rkloader.py) — loader in idblock"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — the rootfs"
+msgstr "[`secure-boot/minisign.py`](../../opt/luckfox/secure-boot/minisign.py) — rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**The default build is signed with a published key.** CI defaults to `signing: on` and uses the committed *public* dev keys, so a stock artifact verifies but is **not protected** — anyone can produce an image that passes. Check *which* key signed it (below), not merely that verification succeeded."
+msgstr "**Privzeta gradnja je podpisana z objavljenim ključem.** CI privzeto uporablja `signing: on` in *javne* ključe dev key, shranjene v repozitoriju, zato običajni artefakt prestane preverjanje, vendar **ni zaščiten** — kdor koli lahko izdela sliko, ki ga prestane. Preverite, *kateri* ključ jo je podpisal (spodaj), ne samo, da je preverjanje uspelo."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "1. Authenticity"
+msgstr "1. Pristnost"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below)."
+msgstr "Svežnji NAND in eMMC ob rootfs nimajo `rootfs.img.minisig` / `rootfs.img.size`, pri NAND pa podpis zajema logični nosilec UBI, ne datoteke. Zanje uporabite `luckfox_release.py check` (spodaj)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Exit status is `0` for a good signature and `2` for a bad one, so these compose in a script."
+msgstr "Izhodna koda je `0` za veljaven podpis in `2` za neveljavnega, zato je te ukaze mogoče združevati v skriptu."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To see *which* key an image is bound to, without needing the public key at all:"
+msgstr "Če želite videti, na *kateri* ključ je slika vezana, ne da bi sploh potrebovali javni ključ:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "It prints the embedded modulus' SHA-256. Compare that against the key you expect. The two published dev keys — **which give no protection** — are:"
+msgstr "Izpiše SHA-256 vdelanega modula. Primerjajte ga s ključem, ki ga pričakujete. Objavljena ključa dev key — **ki ne dajeta nobene zaščite** — sta:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "FIT/loader RSA modulus (as `rkloader.py inspect` prints it: SHA-256 of the 256-byte big-endian modulus)"
+msgstr "Modul RSA za FIT/loader (kot ga izpiše `rkloader.py inspect`: SHA-256 256-bajtnega modula v zapisu big-endian)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign `dev.pubkey` (file hash)"
+msgstr "minisign `dev.pubkey` za rootfs (zgoščena vrednost datoteke)"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "rootfs minisign key id"
+msgstr "ID ključa minisign za rootfs"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`python3 $SB/luckfox_release.py check <folder>` does all of this in one go: every signature, which keys were used (flagging the dev keys), whether the rootfs verifies against the key boot.img carries, and whether the MicroSD auto-flash script would write each image in full."
+msgstr "`python3 $SB/luckfox_release.py check <folder>` vse to opravi naenkrat: preveri vsak podpis, kateri ključi so bili uporabljeni (in označi ključe dev key), ali rootfs prestane preverjanje s ključem, ki ga vsebuje boot.img, in ali bi skript za samodejni zapis z MicroSD vsako sliko zapisal v celoti."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A device also tells you at boot: the verifier screen shows **yellow** instead of green when either key is a published dev key, and orange *SECURE BOOT not enabled* on an unfused board (or, if the release forces the rootfs check on unfused boards, an orange *PASSED … SECURE BOOT not enabled*)."
+msgstr "To ob zagonu pove tudi naprava: zaslon preverjevalnika je namesto zelene **rumen**, kadar je kateri koli od ključev objavljen dev key, in oranžen z napisom *SECURE BOOT not enabled* na plošči unfused (ali, če izdaja vsili preverjanje rootfs na ploščah unfused, oranžen z napisom *PASSED … SECURE BOOT not enabled*)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "What each signature actually covers"
+msgstr "Kaj posamezni podpis dejansko zajema"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Worth knowing so the checks are not over-read:"
+msgstr "To je dobro vedeti, da preverjanjem ne pripišemo preveč:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Loader / idblock** — the signature covers the 0x600-byte header only. The SPL and the SPL DTB that carries the public key are covered *transitively*, by two sha256 entries inside that header (`hdr+0x090` and `hdr+0x0e8`, over sector ranges given at `hdr+0x078` / `hdr+0x0d0`, relative to the header). `verify` checks both, and it has to: because those hashes live *inside* the signed header, an image with a stale one carries a perfectly valid signature and is still rejected by the SPL at boot."
+msgstr "**Loader / idblock** — podpis zajema samo glavo velikosti 0x600 bajtov. SPL in SPL DTB, ki vsebuje javni ključ, sta zajeta *posredno*, z dvema vnosoma sha256 v tej glavi (`hdr+0x090` in `hdr+0x0e8`, za obsege sektorjev, podane na `hdr+0x078` / `hdr+0x0d0`, glede na glavo). `verify` preveri oba in to tudi mora: ker sta ti zgoščeni vrednosti *znotraj* podpisane glave, ima slika z zastarelo vrednostjo povsem veljaven podpis, SPL pa jo ob zagonu vseeno zavrne."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**`uboot.img` / `boot.img`** — the FIT metadata: the whole device-tree *structure*, plus the properties of the nodes named in `hashed-nodes`. The external payloads (kernel, DTB, ramdisk, resource) are bound in through their `sha256` hash nodes, which are covered. To check the payloads themselves:"
+msgstr "**`uboot.img` / `boot.img`** — metapodatki FIT: celotna *struktura* drevesa naprav in lastnosti vozlišč, navedenih v `hashed-nodes`. Zunanji payloadi (jedro, DTB, ramdisk, resource) so vključeni prek svojih vozlišč z zgoščeno vrednostjo `sha256`, ki so zajeta. Če želite preveriti same payloade:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size` in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512. The partition is padded beyond that, and the padding is deliberately not covered."
+msgstr "**rootfs** — natanko prvih `ROOTFS_SIGNED_SIZE` bajtov (vrednost v preverjevalniku znotraj `boot.img`; v mapi MicroSD `rootfs.img.size`), pri NAND logičnega nosilca UBI, zgoščenih z BLAKE2b-512. Particija je onkraj tega dopolnjena s polnilom, ki ga podpis namenoma ne zajema."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img` (and any `.minisig` beside it) is produced by the build but nothing verifies it at boot. `oem` is no longer a partition: its content is folded into the signed rootfs, so the rootfs signature covers it."
+msgstr "**Ni zajeto z nobenim podpisom:** `userdata.img`, `env.img`. `userdata.img` (in morebitno datoteko `.minisig` ob njej) izdela gradnja, vendar je ob zagonu nič ne preveri. `oem` ni več particija: njena vsebina je združena v podpisani rootfs, zato jo zajema podpis rootfs."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "2. Reproducibility"
+msgstr "2. Ponovljivost"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "A signed image only matches a rebuild byte for byte if both were signed with the same key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`. Older releases, and images signed with the vendor tools, also carry a random salt and a live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be zeroed for a comparison."
+msgstr "Podpisana slika se z vnovično gradnjo ujema do bajta samo, če sta bili obe podpisani z istim ključem: trenutne gradnje sol RSA-PSS izpeljejo iz digesta in izničijo `timestamp` v FIT. Starejše izdaje in slike, podpisane z orodji proizvajalca, vsebujejo tudi naključno sol in dejanski čas v `timestamp`. Vse to je *zunaj* podpisanega območja, zato je za primerjavo mogoče izničiti."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`canonicalise` zeroes exactly those bytes, plus the embedded public key:"
+msgstr "`canonicalise` izniči natanko te bajte in še vdelani javni ključ:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Do the same to a rebuild from the pinned commit and compare the hashes. Verified behaviour of the canonical form:"
+msgstr "Enako storite z vnovično gradnjo iz fiksiranega commita in primerjajte zgoščene vrednosti. Preverjeno vedenje kanonične oblike:"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Stable across independent signing runs** — different salt, different timestamp, identical canonical bytes. All four artifacts."
+msgstr "**Stabilna med neodvisnimi podpisovanji** — drugačna sol, drugačen časovni žig, enaki kanonični bajti. Pri vseh štirih artefaktih."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Key-independent** for `download.bin`, `idblock.img` and `boot.img`: an image re-keyed to a completely different RSA key canonicalises to the same bytes."
+msgstr "**Neodvisna od ključa** pri `download.bin`, `idblock.img` in `boot.img`: slika, prestavljena na povsem drug ključ RSA, se v kanonični obliki pretvori v iste bajte."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "**Not key-independent for `uboot.img`**, by construction — it embeds the public key that U-Boot uses to verify `boot.img`, inside its uncompressed `fdt` payload, and that payload's hash is covered. Rebuild with the *same public key* (which is published, so anyone can) and it matches."
+msgstr "**Ni neodvisna od ključa pri `uboot.img`**, in sicer po zasnovi — ta v svojem nestisnjenem payloadu `fdt` vsebuje javni ključ, s katerim U-Boot preveri `boot.img`, zgoščena vrednost tega payloada pa je zajeta. Znova zgradite z *istim javnim ključem* (ki je objavljen, zato lahko to stori kdor koli) in se bo ujemala."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):"
+msgstr "Pri rootfs primerjajte neposredno sliko — ne vsebuje bajtov, odvisnih od ključa (pri NAND ni `rootfs.img.size`: primerjajte `sha256sum rootfs.img`):"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "To rebuild, follow [reproducibility.md](../reproducibility.md), using the `seedsigner-os` commit and app ref recorded in `/etc/seedsigner-os-release` inside the image. Build with `SEEDSIGNER_FIT_SIGNATURE=1` — comparing a signed release against an *unsigned* rebuild will not work, because signed builds bake the kernel command line into the DTB (see `apply_signed_nand_bootargs`)."
+msgstr "Za vnovično gradnjo sledite [reproducibility.md](../reproducibility.md) ter uporabite commit `seedsigner-os` in referenco aplikacije, zapisana v `/etc/seedsigner-os-release` znotraj slike. Gradite s `SEEDSIGNER_FIT_SIGNATURE=1` — primerjava podpisane izdaje z *nepodpisano* vnovično gradnjo ne bo delovala, ker podpisane gradnje ukazno vrstico jedra vdelajo v DTB (glejte `apply_signed_nand_bootargs`)."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "Limits"
+msgstr "Omejitve"
+
+#: docs/luckfox/verifying-a-release.md
+msgid "This verifies files, not a running device. It cannot tell you whether a board has actually been fused, or what key it was fused to — Linux cannot read the OTP hash back (see [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting) for the ways that do work)."
+msgstr "To preverja datoteke, ne delujoče naprave. Ne more vam povedati, ali je plošča dejansko fused ali na kateri ključ je bila vezana — Linux zgoščene vrednosti OTP ne more prebrati nazaj (za načine, ki delujejo, glejte [secure-boot.md §3.5](secure-boot.md#35-which-key-is-a-fused-board-expecting))."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "`update.img` is a repack of the other images; verify the components, not the bundle."
+msgstr "`update.img` je prepakirana različica drugih slik; preverjajte sestavne dele, ne svežnja."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "These verifiers have been validated against every signed artifact this repo has produced, and against RFC 8032 / the vendor binaries where applicable. They have **not** yet been used to gate a release."
+msgstr "Ti preverjevalniki so bili potrjeni na vseh podpisanih artefaktih, ki jih je ta repozitorij izdelal, ter glede na RFC 8032 / binarne datoteke proizvajalca, kjer je to ustrezno. **Niso** pa še bili uporabljeni kot pogoj za izdajo."
+
+#: docs/luckfox/verifying-a-release.md
+msgid "[airgapped-signing.md](airgapped-signing.md) — the signature formats being verified."
+msgstr "[airgapped-signing.md](airgapped-signing.md) — oblike podpisov, ki se preverjajo."
+
+#: docs/reproducibility.md
+msgid "Reproducible Builds"
+msgstr "Ponovljive gradnje"
+
+#: docs/reproducibility.md
+msgid "SeedSigner OS non-dev (production) images are **deterministic and reproducible**: building the same repo commit in the same build container produces byte-identical output artifacts, on any machine. This page documents what that guarantee covers, how each hardware platform achieves it, and how to verify it when something regresses."
+msgstr "Slike SeedSigner OS non-dev (produkcijske) so **deterministične in ponovljive**: gradnja istega commita repozitorija v istem gradbenem vsebniku da na katerem koli računalniku bajtno enake rezultate. Ta stran opisuje, kaj to jamstvo zajema, kako ga dosega posamezna strojna platforma in kako ga preveriti, kadar se kaj pokvari."
+
+#: docs/reproducibility.md
+msgid "Dev profiles (`*-dev`) are explicitly *not* reproducible — they use `genimage`, which embeds build-time metadata — so nothing on this page applies to them."
+msgstr "Profili dev (`*-dev`) izrecno *niso* ponovljivi — uporabljajo `genimage`, ki vdela metapodatke iz časa gradnje —, zato nič na tej strani ne velja zanje."
+
+#: docs/reproducibility.md
+msgid "What the guarantee does (and doesn't) cover"
+msgstr "Kaj jamstvo zajema (in česa ne)"
+
+#: docs/reproducibility.md
+msgid "**Covered:**"
+msgstr "**Zajeto:**"
+
+#: docs/reproducibility.md
+msgid "Same repo commit + same Docker image → byte-identical images and bundles, across machines and host OSes (WSL2/Ubuntu/macOS/Linux hosts, CI runners)."
+msgstr "Isti commit repozitorija + ista slika Docker → bajtno enake slike in svežnji ne glede na računalnik in gostiteljski OS (gostitelji WSL2/Ubuntu/macOS/Linux, izvajalniki CI)."
+
+#: docs/reproducibility.md
+msgid "Every external asset is downloaded by URL and verified against a hardcoded SHA-256 checksum before use."
+msgstr "Vsaka zunanja datoteka se prenese z URL-ja in se pred uporabo preveri s trdno zapisano kontrolno vsoto SHA-256."
+
+#: docs/reproducibility.md
+msgid "**Not covered (expected differences, not bugs):**"
+msgstr "**Ni zajeto (pričakovane razlike, ne napake):**"
+
+#: docs/reproducibility.md
+msgid "Different repo commits or different app refs (`--seedsigner-ref` / `seedsigner_branch`) — the image embeds the app's commit."
+msgstr "Različni commiti repozitorija ali različne reference aplikacije (`--seedsigner-ref` / `seedsigner_branch`) — slika vdela commit aplikacije."
+
+#: docs/reproducibility.md
+msgid "A changed Dockerfile/build container — reproducibility is only claimed within one image version; re-verify with a double build after any Dockerfile change."
+msgstr "Spremenjen Dockerfile/gradbeni vsebnik — ponovljivost je zagotovljena samo znotraj ene različice slike Docker; po vsaki spremembi datoteke Dockerfile jo znova preverite z dvojno gradnjo."
+
+#: docs/reproducibility.md
+msgid "Common principles"
+msgstr "Skupna načela"
+
+#: docs/reproducibility.md
+msgid "**Pin time.** `SOURCE_DATE_EPOCH` (default `0`) is exported for the whole build and used by every tool that records a timestamp; kernel builds additionally get `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+msgstr "**Fiksirajte čas.** `SOURCE_DATE_EPOCH` (privzeto `0`) se izvozi za celotno gradnjo in ga uporablja vsako orodje, ki zapisuje časovni žig; gradnje jedra dodatno dobijo `KBUILD_BUILD_TIMESTAMP=@$EPOCH`."
+
+#: docs/reproducibility.md
+msgid "**No host state in images.** No timestamps, random data, hostnames, unames, build paths, `$USER`, CPU counts or locales may leak into an image. When a third-party tool embeds build metadata, patch it out or make the build fail loudly (see the OpenCV example under La Frite)."
+msgstr "**V slikah ne sme biti stanja gostitelja.** V sliko ne smejo uiti časovni žigi, naključni podatki, imena gostiteljev, izpisi uname, poti gradnje, `$USER`, število procesorjev ali področne nastavitve. Če orodje tretje osebe vdela metapodatke gradnje, jih odstranite s popravkom ali poskrbite, da gradnja odpove z jasno napako (glejte primer OpenCV pri La Frite)."
+
+#: docs/reproducibility.md
+msgid "**Hash-pin every download** (`download_and_verify()` / `sha256sum -c`). If upstream changes a hash, update the constant — never skip verification."
+msgstr "**Fiksirajte zgoščeno vrednost vsakega prenosa** (`download_and_verify()` / `sha256sum -c`). Če izvorni projekt spremeni zgoščeno vrednost, posodobite konstanto — preverjanja nikoli ne preskočite."
+
+#: docs/reproducibility.md
+msgid "**Single-threaded compression where tools are non-deterministic.** Parallel xz and fragment packing in old squashfs-tools leak uninitialised memory into the compressed stream; force `-processors 1 -no-fragments`."
+msgstr "**Enonitno stiskanje, kjer so orodja nedeterministična.** Vzporedni xz in pakiranje fragmentov v starih squashfs-tools prepuščata neinicializiran pomnilnik v stisnjeni tok; vsilite `-processors 1 -no-fragments`."
+
+#: docs/reproducibility.md
+msgid "**Fail loudly, never silently no-op.** Every sed/awk patch is followed by a grep check that the expected marker landed; if it didn't, the build fails."
+msgstr "**Odpoved z jasno napako, nikoli tiho brez učinka.** Vsakemu popravku sed/awk sledi preverjanje z grep, ali je pričakovana oznaka zapisana; če ni, gradnja odpove."
+
+#: docs/reproducibility.md
+msgid "Raspberry Pi profiles (pi0 / pi02w / pi2 / pi4 smartcard)"
+msgstr "Profili Raspberry Pi (pi0 / pi02w / pi2 / pi4 smartcard)"
+
+#: docs/reproducibility.md
+msgid "Buildroot over the `opt/buildroot` submodule; non-dev images are assembled manually in each profile's `post-image-seedsigner.sh`:"
+msgstr "Buildroot prek podmodula `opt/buildroot`; slike non-dev ročno sestavi `post-image-seedsigner.sh` posameznega profila:"
+
+#: docs/reproducibility.md
+msgid "Mechanism"
+msgstr "Mehanizem"
+
+#: docs/reproducibility.md
+msgid "Detail"
+msgstr "Podrobnosti"
+
+#: docs/reproducibility.md
+msgid "Buildroot reproducibility"
+msgstr "Ponovljivost Buildroot"
+
+#: docs/reproducibility.md
+msgid "`BR2_REPRODUCIBLE=y` in every non-dev defconfig; `SOURCE_DATE_EPOCH=0` exported by `opt/build.sh`"
+msgstr "`BR2_REPRODUCIBLE=y` v vsakem defconfigu non-dev; `SOURCE_DATE_EPOCH=0`, ki ga izvozi skript `opt/build.sh`"
+
+#: docs/reproducibility.md
+msgid "Python bytecode"
+msgstr "Bajtna koda Python"
+
+#: docs/reproducibility.md
+msgid "compiled in post-build with `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; a handful of stdlib `.pyc`s and `cryptography`'s dist-info `RECORD` are deleted because they embed build paths/times nondeterministically"
+msgstr "prevedena v post-build s `SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0`; peščica datotek `.pyc` iz standardne knjižnice in `RECORD` iz dist-info paketa `cryptography` se izbriše, ker nedeterministično vdelajo poti/čase gradnje"
+
+#: docs/reproducibility.md
+msgid "Disk layout"
+msgstr "Razporeditev diska"
+
+#: docs/reproducibility.md
+msgid "`dd` + `sfdisk` with fixed label-id `ba5eba11`; FAT32 via `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (no random volume ID, no timestamp)"
+msgstr "`dd` + `sfdisk` s fiksnim label-id `ba5eba11`; FAT32 prek `mkfs.vfat --invariant -i ba5eba11 -n SEEDSIGNROS` (brez naključnega ID-ja nosilca, brez časovnega žiga)"
+
+#: docs/reproducibility.md
+msgid "every boot file is `touch`ed to the fixed `disk_timestamp=\"2023/01/01T12:15:05\"` before `mcopy`; directories are copied with sorted shell globs because mcopy's directory recursion isn't deterministic"
+msgstr "čas vsake zagonske datoteke se z ukazom `touch` pred `mcopy` nastavi na fiksni `disk_timestamp=\"2023/01/01T12:15:05\"`; imeniki se kopirajo z urejenimi vzorci lupine, ker rekurzija imenikov v mcopy ni deterministična"
+
+#: docs/reproducibility.md
+msgid "External assets"
+msgstr "Zunanje datoteke"
+
+#: docs/reproducibility.md
+msgid "the prebuilt `diy-tools` squashfs (hash pinned in `opt/rootfs-overlay/etc/diy-tools.sha256`) and the four prebuilt 0.8.6 microSD images are SHA-256-pinned and downloaded via `download_and_verify()`; rpi-firmware is downloaded by Buildroot"
+msgstr "vnaprej zgrajeni squashfs `diy-tools` (zgoščena vrednost je fiksirana v `opt/rootfs-overlay/etc/diy-tools.sha256`) in štiri vnaprej zgrajene slike microSD 0.8.6 so fiksirani s SHA-256 in se prenesejo prek `download_and_verify()`; rpi-firmware prenese Buildroot"
+
+#: docs/reproducibility.md
+msgid "Output metadata"
+msgstr "Metapodatki rezultatov"
+
+#: docs/reproducibility.md
+msgid "final image and any debug rootfs tarball get a fixed mtime (`2025-07-01`); the tarball uses `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+msgstr "končna slika in morebitni razhroščevalni arhiv tar rootfs dobita fiksen mtime (`2025-07-01`); arhiv tar uporablja `tar --sort=name --owner=root:0 --group=root:0 --mtime=…`"
+
+#: docs/reproducibility.md
+msgid "La Frite (lafrite-smartcard)"
+msgstr "La Frite (lafrite-smartcard)"
+
+#: docs/reproducibility.md
+msgid "Same Buildroot base as the Pi profiles, with two platform-specific notes:"
+msgstr "Ista osnova Buildroot kot pri profilih Pi, z dvema opombama za to platformo:"
+
+#: docs/reproducibility.md
+msgid "**The rootfs is an initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip linked into the kernel `Image`). There is no separate rootfs filesystem — which is also why [`tools/imgdiff.py`](../tools/imgdiff.py) can reach every rootfs file without a rebuild or debug tarball."
+msgstr "**Rootfs je initramfs** (`BR2_TARGET_ROOTFS_INITRAMFS=y`, cpio-gzip, povezan v `Image` jedra). Ločenega datotečnega sistema rootfs ni — zato lahko [`tools/imgdiff.py`](../tools/imgdiff.py) doseže vsako datoteko rootfs brez vnovične gradnje ali razhroščevalnega arhiva tar."
+
+#: docs/reproducibility.md
+msgid "**OpenCV host-uname leak (fixed 2026-08-22).** OpenCV compiles a build-information block (`Host: Linux <uname -r> x86_64`) into `libopencv_core.so`, and Docker does not isolate the host kernel — so a WSL2 laptop and an Azure runner produced different images. The fix in [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) strips the line and **fails the build loudly** if upstream OpenCV moves it, rather than silently regressing. When adding a package that embeds build metadata, check for the same class of leak: host uname, hostname, build path, timestamp, `$USER`, CPU count, locale."
+msgstr "**Uhajanje uname gostitelja v OpenCV (odpravljeno 2026-08-22).** OpenCV v `libopencv_core.so` prevede blok s podatki o gradnji (`Host: Linux <uname -r> x86_64`), Docker pa jedra gostitelja ne izolira — zato sta prenosnik z WSL2 in izvajalnik Azure izdelala različni sliki. Popravek v [`opt/external-packages/opencv4-config/opencv4-config.mk`](../opt/external-packages/opencv4-config/opencv4-config.mk) odstrani to vrstico in **povzroči, da gradnja odpove z jasno napako**, če jo izvorni OpenCV premakne, namesto da bi se napaka tiho vrnila. Ko dodajate paket, ki vdela metapodatke gradnje, preverite isto vrsto uhajanja: uname gostitelja, ime gostitelja, pot gradnje, časovni žig, `$USER`, število procesorjev, področne nastavitve."
+
+#: docs/reproducibility.md
+msgid "Luckfox Pico (Mini / Pro Max / Pico Pi)"
+msgstr "Luckfox Pico (Mini, Pro Max in Pico Pi)"
+
+#: docs/reproducibility.md
+msgid "The Rockchip SDK leaks host state in ways Buildroot never does, so the pins live in shared `opt/luckfox/*.sh` scripts that all three build paths — CI (`build-luckfox.yml`), local Docker (`os-build.sh`) and legacy `build-local.sh` — run identically. **Change the script, never one caller.**"
+msgstr "Iz Rockchip SDK stanje gostitelja uhaja na načine, na katere iz Buildroota nikoli, zato so fiksiranja v skupnih skriptih `opt/luckfox/*.sh`, ki jih vse tri poti gradnje — CI (`build-luckfox.yml`), lokalni Docker (`os-build.sh`) in starejši `build-local.sh` — izvedejo enako. **Spremenite skript, nikoli samo enega od klicateljev.**"
+
+#: docs/reproducibility.md
+msgid "**Prerequisite:** CI and local must use the same Docker image (`opt/luckfox/Dockerfile`). Reproducibility is only claimed for builds from the same repo commit *and* the same image; a Dockerfile change invalidates prior hashes until re-verified with a double build."
+msgstr "**Predpogoj:** CI in lokalna gradnja morata uporabljati isto sliko Docker (`opt/luckfox/Dockerfile`). Ponovljivost je zagotovljena samo za gradnje iz istega commita repozitorija *in* iste slike Docker; sprememba datoteke Dockerfile razveljavi prejšnje zgoščene vrednosti, dokler niso znova preverjene z dvojno gradnjo."
+
+#: docs/reproducibility.md
+#, python-format
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgstr "**Namenoma ni uhajanje:** `/etc/seedsigner-build-time` je pravi datum, vdelan v sliko — privzeta vrednost, na katero se ob zagonu nastavi ura, ker RV1106 nima RTC. Izhaja iz datuma committerja **fiksiranega commita aplikacije** (`git log -1 --format=%ct`, isti izraz, ki ga `opt/build.sh` uporablja za Pi), nikoli iz dejanske ure gradnje, zato isti commit OS in isti `--seedsigner-ref` še vedno dasta isti bajt. Nikoli se ne sme preklopiti na `SOURCE_DATE_EPOCH`, ki je `0`: tako bi izdali napravo, katere ura kaže 1970, in vsak ustvarjeni ključ GPG bi dobil napačen datum nastanka. `opt/luckfox/install-build-time.sh` uveljavlja spodnjo mejo leta 2020, zato bi zaradi take spremembe namesto tega odpovedala gradnja."
+
+#: docs/reproducibility.md
+msgid "The pins"
+msgstr "Fiksiranja"
+
+#: docs/reproducibility.md
+msgid "Leak"
+msgstr "Uhajanje"
+
+#: docs/reproducibility.md
+msgid "Pin"
+msgstr "Fiksiranje"
+
+#: docs/reproducibility.md
+msgid "Host time in every tool that calls `date`/`time(NULL)`"
+msgstr "Čas gostitelja v vsakem orodju, ki kliče `date`/`time(NULL)`"
+
+#: docs/reproducibility.md
+msgid "`SOURCE_DATE_EPOCH=0` (default) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH` exported for the whole build"
+msgstr "`SOURCE_DATE_EPOCH=0` (privzeto) + `KBUILD_BUILD_TIMESTAMP=@$EPOCH`, izvožena za celotno gradnjo"
+
+#: docs/reproducibility.md
+msgid "`os-build.sh` env block"
+msgstr "blok env v `os-build.sh`"
+
+#: docs/reproducibility.md
+msgid "ASLR: SDK image tools write uninitialised host memory into FIT `/memreserve/` of uboot.img/boot.img"
+msgstr "ASLR: orodja SDK za slike zapišejo neinicializiran pomnilnik gostitelja v FIT `/memreserve/` datotek uboot.img/boot.img"
+
+#: docs/reproducibility.md
+msgid "every SDK stage runs under `setarch $(uname -m) -R` (ASLR off → leaked pointers constant; zeroing the entries would alter image semantics, so the leak is made *constant* instead)"
+msgstr "vsaka stopnja SDK teče pod `setarch $(uname -m) -R` (ASLR izklopljen → uhajajoči kazalci so konstantni; ničenje vnosov bi spremenilo semantiko slike, zato je uhajanje namesto tega *konstantno*)"
+
+#: docs/reproducibility.md
+msgid "`sdk_build()` in os-build.sh"
+msgstr "`sdk_build()` v os-build.sh"
+
+#: docs/reproducibility.md
+msgid "sdkinfo \"Build Time\" = build date"
+msgstr "sdkinfo »Build Time« = datum gradnje"
+
+#: docs/reproducibility.md
+msgid "sed on the SDK's project/build.sh pins it to `$EPOCH`"
+msgstr "sed v project/build.sh iz SDK ga fiksira na `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "os-build.sh"
+msgstr "os-build.sh"
+
+#: docs/reproducibility.md
+msgid "stressapptest embeds `user @ host on $(date)` at configure time"
+msgstr "stressapptest ob konfiguraciji vdela `user @ host on $(date)`"
+
+#: docs/reproducibility.md
+msgid "sibling sed (the SDK already seds this pre-generated `configure` for an armv7a fix) pins the timestamp; hostname is fixed by the earlier `--hostname seedsigner-build`"
+msgstr "sorodni sed (SDK ta vnaprej ustvarjeni `configure` že popravlja s sed zaradi popravka za armv7a) fiksira časovni žig; ime gostitelja je fiksirano s prejšnjim `--hostname seedsigner-build`"
+
+#: docs/reproducibility.md
+msgid "ubinize bakes a random `image_seq` into every UBI erase-counter header (+ its CRC)"
+msgstr "ubinize v vsako glavo števca brisanj UBI (+ njen CRC) zapiše naključni `image_seq`"
+
+#: docs/reproducibility.md
+msgid "`-Q $EPOCH` injected into mkfs_ubi.sh's echoed fakeroot call"
+msgstr "`-Q $EPOCH`, vstavljen v klic fakeroot, ki ga mkfs_ubi.sh izpiše z echo"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §1"
+msgstr "patch-fs-determinism.sh §1"
+
+#: docs/reproducibility.md
+msgid "mksquashfs 4.3-git records source mtimes + superblock `mkfs_time`; multi-threaded xz and fragment packing are non-deterministic (uninitialised tail bytes reach the xz stream)"
+msgstr "mksquashfs 4.3-git zapiše čase mtime izvornih datotek + `mkfs_time` v superbloku; večnitni xz in pakiranje fragmentov sta nedeterministična (neinicializirani končni bajti pridejo v tok xz)"
+
+#: docs/reproducibility.md
+msgid "wrapper normalises all source mtimes to `$EPOCH` before packing, overwrites the superblock time after; `-processors 1 -no-fragments` forced in both mkfs_squashfs.sh and mkfs_ubi.sh's embedded call (time flags are probed first — a future squashfs ≥4.4 gets `-all-time/-mkfs-time`)"
+msgstr "ovojni skript pred pakiranjem vse izvorne mtime poenoti na `$EPOCH`, nato pa prepiše čas v superbloku; `-processors 1 -no-fragments` je vsiljen v mkfs_squashfs.sh in v vdelanem klicu v mkfs_ubi.sh (najprej se preveri podpora za časovne zastavice — prihodnji squashfs ≥4.4 dobi `-all-time/-mkfs-time`)"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+msgstr "patch-fs-determinism.sh §2–§4, ss-fs-normalise.sh `mtimes`/`sqfs-time`"
+
+#: docs/reproducibility.md
+msgid "mkfs.ubifs bakes a random UUID into the superblock node and atime/ctime/mtime from stat() into every inode node (ctime can't be touched with touch)"
+msgstr "mkfs.ubifs zapiše naključni UUID v vozlišče superbloka ter atime/ctime/mtime iz stat() v vsako vozlišče inode (ctime z ukazom touch ni mogoče nastaviti)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh ubifs` walks each volume node-by-node (magic+len+type+CRC validated), zeroes the uuid, sets times to `$EPOCH`, recomputes mtd_crc32 per touched node; injected right after mkfs.ubifs in mkfs_ubi.sh"
+msgstr "`ss-fs-normalise.sh ubifs` preide vsak nosilec vozlišče za vozliščem (s preverjanjem magic+len+type+CRC), izniči uuid, nastavi čase na `$EPOCH` in za vsako spremenjeno vozlišče znova izračuna mtd_crc32; vstavljen je takoj za mkfs.ubifs v mkfs_ubi.sh"
+
+#: docs/reproducibility.md
+msgid "patch-fs-determinism.sh §5"
+msgstr "patch-fs-determinism.sh §5"
+
+#: docs/reproducibility.md
+msgid "**mkfs.ubifs numbers inodes in `readdir()` order** — host-filesystem-dependent (ext4 vs overlayfs vs tmpfs), so identical trees get different inode numbering → different keys, node layout, sqnums and LPT entries"
+msgstr "**mkfs.ubifs oštevilči inode v vrstnem redu `readdir()`** — odvisno od datotečnega sistema gostitelja (ext4, overlayfs ali tmpfs), zato enaka drevesa dobijo različno oštevilčenje inode → različni ključi, razporeditev vozlišč, vnosi sqnum in LPT"
+
+#: docs/reproducibility.md
+msgid "deterministic rebuild of the SDK's mtd-utils 2.0.1 mkfs.ubifs with `sort-dirents.patch` (`add_directory()` collects + qsorts dirents by name); built to `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and forced on mkfs_ubi.sh via a `MKUBIFS_TOOL=` override (the PATH lookup would pick the SDK's prebuilt static copy)"
+msgstr "deterministična vnovična gradnja mkfs.ubifs iz mtd-utils 2.0.1 v SDK s `sort-dirents.patch` (`add_directory()` zbere vnose dirent in jih s qsort uredi po imenu); zgrajen v `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` in vsiljen skriptu mkfs_ubi.sh s preglasitvijo `MKUBIFS_TOOL=` (iskanje po PATH bi izbralo vnaprej zgrajeno statično kopijo iz SDK)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+msgstr "opt/luckfox/mkfs-ubifs-determinism/, patch-fs-determinism.sh §6"
+
+#: docs/reproducibility.md
+msgid "LDR/RKFW clock stamps: prebuilt boot_merger/rkImageMaker stamp localtime into download.bin/update.img headers + trailer checksum (CRC-32 poly `0x04C10DB7` / MD5 hex)"
+msgstr "Časovni žigi LDR/RKFW: vnaprej zgrajena boot_merger/rkImageMaker zapišeta lokalni čas v glave download.bin/update.img + kontrolno vsoto na koncu (polinom CRC-32 `0x04C10DB7` / MD5 hex)"
+
+#: docs/reproducibility.md
+msgid "`ss-fs-normalise.sh bootimg` pins releaseTime to `$EPOCH` and recomputes the trailer, magic-gated; normalise download.bin FIRST, re-run mk-update-pack.sh (update.img embeds a verbatim copy of download.bin), then pin update.img"
+msgstr "`ss-fs-normalise.sh bootimg` fiksira releaseTime na `$EPOCH` in znova izračuna zaključni del, pogojeno s preverjanjem vrednosti magic; NAJPREJ poenotite download.bin, znova zaženite mk-update-pack.sh (update.img vdela dobesedno kopijo download.bin), nato fiksirajte update.img"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh after `build.sh firmware`"
+msgstr "os-build.sh / build-local.sh po `build.sh firmware`"
+
+#: docs/reproducibility.md
+msgid "Provenance: git origin URL differs per clone (trailing slash, `.git`) and leaks into `/etc/seedsigner-os-release`"
+msgstr "Izvor: URL git origin se med kloni razlikuje (končna poševnica, `.git`) in uhaja v `/etc/seedsigner-os-release`"
+
+#: docs/reproducibility.md
+msgid "REPO canonicalised to exactly `https://github.com/<owner>/<repo>`; BRANCH/COMMIT/DATE expressions match what CI records"
+msgstr "REPO v kanonični obliki natanko `https://github.com/<owner>/<repo>`; izrazi BRANCH/COMMIT/DATE se ujemajo s tem, kar zapiše CI"
+
+#: docs/reproducibility.md
+msgid "build.sh + build-local.sh"
+msgstr "build.sh + build-local.sh"
+
+#: docs/reproducibility.md
+msgid "Bundle tarballs: entry order, mtimes, uid/gid, gzip header timestamp"
+msgstr "Arhivi tar s svežnji: vrstni red vnosov, časi mtime, uid/gid, časovni žig v glavi gzip"
+
+#: docs/reproducibility.md
+msgid "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, output touched to `$EPOCH`"
+msgstr "`ss_tar_deterministic()` — `tar --sort=name --mtime=@$EPOCH --owner=root:0 --group=root:0 --numeric-owner --format=gnu \\| gzip -n`, čas rezultata nastavljen s touch na `$EPOCH`"
+
+#: docs/reproducibility.md
+msgid "`pip install fonttools` was unpinned, and `pyftsubset`'s GPOS output is not stable across releases (4.63.0 vs 4.64.0: JP +532, KR +538, SC +550 bytes, with byte-identical glyf/cmap/GSUB/hmtx) — the changed `head` checkSumAdjustment then cascades into rootfs.img, update.img and the SD images"
+msgstr "`pip install fonttools` ni imel fiksirane različice, izhod GPOS orodja `pyftsubset` pa med izdajami ni stabilen (4.63.0 proti 4.64.0: JP +532, KR +538, SC +550 bajtov, ob bajtno enakih glyf/cmap/GSUB/hmtx) — spremenjeni checkSumAdjustment v `head` se nato prenese naprej v rootfs.img, update.img in slike SD"
+
+#: docs/reproducibility.md
+msgid "`fonttools==4.64.0` pinned in both call sites; the venv's `pyftsubset` is invoked by absolute path and its `fontTools.version` verified against the pin first, so a host copy on `PATH` can never silently subset at another version"
+msgstr "`fonttools==4.64.0` je fiksiran na obeh mestih klica; `pyftsubset` iz okolja venv se kliče z absolutno potjo, njegov `fontTools.version` pa se najprej primerja s fiksirano različico, zato kopija gostitelja v `PATH` nikoli ne more neopazno ustvariti podnabora z drugo različico"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/compile-translations.sh, opt/build.sh"
+msgstr "opt/luckfox/compile-translations.sh, opt/build.sh"
+
+#: docs/reproducibility.md
+msgid "**The reused app checkout carried the last build's output.** Local builds keep `seedsigner` in the persistent `seedsigner-repos` Docker volume; prepare-app-checkout.sh reused it whenever HEAD matched the requested ref, which proves the right *commit* but says nothing about the working tree. The build mutates that tree (compiles .mo, slims fonts in the translations submodule), and re-subsetting an already-subset font is a **fixed point** — pyftsubset cannot re-expand a pruned GPOS — so whichever fonttools version first slimmed them stayed frozen into every later local build. CI never sees it: each job clones fresh"
+msgstr "**Vnovič uporabljena kopija aplikacije je vsebovala rezultate prejšnje gradnje.** Lokalne gradnje hranijo `seedsigner` v trajnem nosilcu Docker `seedsigner-repos`; prepare-app-checkout.sh jo je znova uporabil, kadar koli se je HEAD ujemal z zahtevano referenco, kar dokazuje pravi *commit*, o delovnem drevesu pa ne pove ničesar. Gradnja to drevo spreminja (prevede .mo, zmanjša pisave v podmodulu s prevodi), vnovično zmanjševanje že zmanjšane pisave pa je **fiksna točka** — pyftsubset obrezanega GPOS ne more znova razširiti —, zato je različica fonttools, ki jih je prva zmanjšala, ostala zamrznjena v vsaki poznejši lokalni gradnji. CI tega nikoli ne opazi: vsako opravilo klonira na novo"
+
+#: docs/reproducibility.md
+msgid "every reuse path now runs `restore_pristine()` (`reset --hard` + `clean -fdx`, submodules first — the superproject clean deliberately skips directories containing a `.git`) before handing the tree to the build"
+msgstr "vsaka pot vnovične uporabe zdaj zažene `restore_pristine()` (`reset --hard` + `clean -fdx`, najprej podmoduli — clean v nadrejenem projektu namenoma preskoči imenike, ki vsebujejo `.git`), preden drevo preda gradnji"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/prepare-app-checkout.sh"
+msgstr "opt/luckfox/prepare-app-checkout.sh"
+
+#: docs/reproducibility.md
+msgid "**FIT signature node (signed builds only):** U-Boot 2017.09's mkimage stamps wall-clock time into the `timestamp` property — it does NOT honour `SOURCE_DATE_EPOCH`, verified against shipped CI images whose timestamps were build-window times — and draws its RSA-PSS salt at random; rk_sign_tool (loader tier) is a prebuilt binary we cannot patch"
+msgstr "**Vozlišče podpisa FIT (samo podpisane gradnje):** mkimage iz U-Boot 2017.09 v lastnost `timestamp` zapiše dejanski čas — `SOURCE_DATE_EPOCH` NE upošteva, kar je preverjeno na izdanih slikah CI, katerih časovni žigi so bili iz časa gradnje — in naključno izbere sol RSA-PSS; rk_sign_tool (raven loader) je vnaprej zgrajena binarna datoteka, ki je ne moremo popraviti"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, all four boot-chain images are re-signed with our own tools: PSS salt derived from the digest (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), FIT `timestamp` zeroed — both outside the signed region, so on-device verification is unaffected (RFC 8017 recovers the salt from the block; random-salt signatures still verify)"
+msgstr "potem ko SDK podpiše, se vse štiri slike zagonske verige znova podpišejo z našimi orodji: sol PSS se izpelje iz digesta (`shake_256(\"seedsigner-pss-v1\\0\" \\|\\| mhash)`), `timestamp` v FIT se izniči — oboje je zunaj podpisanega območja, zato to ne vpliva na preverjanje v napravi (RFC 8017 pridobi sol iz bloka; podpisi z naključno soljo se še vedno uspešno preverijo)"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/deterministic-sign.sh, called by os-build.sh / build-local.sh (`SEEDSIGNER_FIT_SIGNATURE=1` only)"
+msgstr "opt/luckfox/deterministic-sign.sh, ki ga kličeta os-build.sh / build-local.sh (samo pri `SEEDSIGNER_FIT_SIGNATURE=1`)"
+
+#: docs/reproducibility.md
+msgid "**Uninitialised heap in signed FITs (signed builds only):** mkimage's libfdt leaks host heap memory into two places: the FDT alignment padding (when it grows the structure block to append the signature node it copies into a fresh `malloc()` — observed 3 random bytes after `hashed-nodes` in uboot.img) and the memreserve region (a u64 of pointer residue at offset 0x28 of both uboot.img and boot.img, different every build; which bytes happen to collide between two builds varies, so one image pair can look clean while the next desyncs). Neither is inside any signed region"
+msgstr "**Neinicializirana kopica v podpisanih FIT (samo podpisane gradnje):** libfdt v mkimage prepušča pomnilnik kopice gostitelja na dve mesti: v polnilo za poravnavo FDT (ko poveča blok strukture, da doda vozlišče podpisa, kopira v svež `malloc()` — opaženi so bili 3 naključni bajti za `hashed-nodes` v uboot.img) in v območje memreserve (u64 z ostankom kazalca na odmiku 0x28 v uboot.img in boot.img, pri vsaki gradnji drugačen; kateri bajti se med dvema gradnjama naključno ujemajo, se spreminja, zato je en par slik lahko videti čist, naslednji pa se razlikuje). Nobeno ni znotraj podpisanega območja"
+
+#: docs/reproducibility.md
+msgid "`fitsign.zero_fdt_padding()` zeroes every FDT pad/NOP byte AND the whole memreserve region (header→structure block) before signing — pads are undefined per spec and no FIT boot path reads memreserve; hashed-node pads are already zero at creation so the signed digest is unchanged. Also applied by `canonicalise` for rebuild diffs"
+msgstr "`fitsign.zero_fdt_padding()` pred podpisovanjem izniči vsak bajt polnila/NOP v FDT IN celotno območje memreserve (glava→blok strukture) — polnila po specifikaciji niso določena in nobena zagonska pot FIT ne bere memreserve; polnila vozlišč z zgoščeno vrednostjo so nič že ob nastanku, zato se podpisani digest ne spremeni. Za primerjavo vnovičnih gradenj ga uporabi tudi `canonicalise`"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+msgstr "opt/luckfox/secure-boot/fitsign.py (`sign_buf`, `cmd_canonicalise`)"
+
+#: docs/reproducibility.md
+msgid "**initramfs symlink mtimes (signed builds only):** the rootfs-verifier ramdisk's busybox applet links are created with `ln -s` at build time; a bare `touch` dereferences them, so each link kept its wall-clock mtime in the cpio header and desynced boot.img's ramdisk on every build"
+msgstr "**Časi mtime simbolnih povezav v initramfs (samo podpisane gradnje):** povezave apletov busybox v ramdisku za preverjanje rootfs se ustvarijo z `ln -s` v času gradnje; navaden `touch` sledi povezavam, zato je vsaka povezava v glavi cpio obdržala dejanski čas mtime in je bil ramdisk v boot.img pri vsaki gradnji drugačen"
+
+#: docs/reproducibility.md
+msgid "`touch -h` (operate on the link itself) pins every entry — links included — to `$SOURCE_DATE_EPOCH` before `cpio --reproducible` packs it"
+msgstr "`touch -h` (deluje na sami povezavi) fiksira vsak vnos — tudi povezave — na `$SOURCE_DATE_EPOCH`, preden ga `cpio --reproducible` zapakira"
+
+#: docs/reproducibility.md
+msgid "os-build.sh / build-local.sh `embed_rootfs_verifier()` cpio step"
+msgstr "korak cpio v `embed_rootfs_verifier()` v os-build.sh / build-local.sh"
+
+#: docs/reproducibility.md
+msgid "**Flashhead inner signature (signed builds only):** download.bin's 196 KiB tail is an RC4-obfuscated vendor \"flashhead\" loader — the cipher is RC4 with a hardcoded 16-byte key inside rk_sign_tool, re-initialised per 512-byte chunk; its plaintext is an idblock-style image whose internal head rk_sign_tool signs with a random salt per build, so 256 bytes of *ciphertext* (tail+0x600..0x700) differed every build"
+msgstr "**Notranji podpis flashhead (samo podpisane gradnje):** zadnjih 196 KiB datoteke download.bin je loader proizvajalca »flashhead«, zakrit z RC4 — šifra je RC4 s trdno zapisanim 16-bajtnim ključem v rk_sign_tool, znova inicializirana za vsak 512-bajtni kos; njegovo odšifrirano besedilo je slika v slogu idblock, katere notranjo glavo rk_sign_tool pri vsaki gradnji podpiše z naključno soljo, zato se je 256 bajtov *šifriranega besedila* (tail+0x600..0x700) pri vsaki gradnji razlikovalo"
+
+#: docs/reproducibility.md
+msgid "after the SDK signs, `rkloader.py sign_buf` decrypts the region (derived from the outer header's second component entry, not hardcoded), re-signs the inner head with the digest-derived salt — PSS verification recovers any salt from the block, so on-device checking is unaffected — re-encrypts and refreshes the LDR trailer; `verify` checks it, `setkey` re-keys its embedded modulus copy, `canonicalise` zeroes it. It affects download.bin/update.img in the bundle (USB-flash packages); the SD card image never contains download.bin (`sd_update.txt` lists env/idblock/uboot/boot/userdata/rootfs), so the shipped `.img` was unaffected"
+msgstr "potem ko SDK podpiše, `rkloader.py sign_buf` odšifrira območje (izpeljano iz drugega vnosa komponente v zunanji glavi, ne trdno zapisano), znova podpiše notranjo glavo s soljo, izpeljano iz digesta — preverjanje PSS iz bloka pridobi katero koli sol, zato to ne vpliva na preverjanje v napravi —, jo znova šifrira in osveži zaključni del LDR; `verify` ga preveri, `setkey` zamenja ključ v njegovi vdelani kopiji modula, `canonicalise` ga izniči. To vpliva na download.bin/update.img v svežnju (paketi za zapis prek USB); slika za kartico SD nikoli ne vsebuje download.bin (`sd_update.txt` navaja env/idblock/uboot/boot/userdata/rootfs), zato izdana `.img` ni bila prizadeta"
+
+#: docs/reproducibility.md
+msgid "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) via deterministic-sign.sh"
+msgstr "opt/luckfox/secure-boot/rkloader.py (`resign_flashhead`) prek deterministic-sign.sh"
+
+#: docs/reproducibility.md
+msgid "The deterministic mkfs.ubifs toolchain (pin 8)"
+msgstr "Deterministična orodna veriga mkfs.ubifs (fiksiranje 8)"
+
+#: docs/reproducibility.md
+msgid "The last and most subtle Luckfox leak: stock `mkfs.ubifs` assigns inode numbers in the order `readdir()` returns directory entries, which depends on the *host file system* (ext4 vs overlayfs vs tmpfs), not on the tree's contents. Two builds of an identical `/oem` tree on different machines therefore got different inode numbering — and with it different INO/DATA/DENT keys, physical node layout, sqnums and LPT entries — even though every file's content was byte-identical. A post-pass normalisation (pin 7) cannot fix this, because the *layout itself* differs; the traversal order has to be made deterministic inside mkfs.ubifs."
+msgstr "Zadnje in najbolj prikrito uhajanje pri Luckfoxu: izvorni `mkfs.ubifs` dodeljuje številke inode v vrstnem redu, v katerem `readdir()` vrača vnose imenika, ta pa je odvisen od *datotečnega sistema gostitelja* (ext4, overlayfs ali tmpfs), ne od vsebine drevesa. Dve gradnji enakega drevesa `/oem` na različnih računalnikih sta zato dobili različno oštevilčenje inode — in s tem različne ključe INO/DATA/DENT, fizično razporeditev vozlišč, vnose sqnum in LPT —, čeprav je bila vsebina vsake datoteke bajtno enaka. Naknadno poenotenje (fiksiranje 7) tega ne more odpraviti, ker se razlikuje *sama razporeditev*; vrstni red prehoda mora postati determinističen znotraj mkfs.ubifs."
+
+#: docs/reproducibility.md
+msgid "The fix (`opt/luckfox/mkfs-ubifs-determinism/`, applied by `patch-fs-determinism.sh` §6):"
+msgstr "Popravek (`opt/luckfox/mkfs-ubifs-determinism/`, ki ga uporabi `patch-fs-determinism.sh` §6):"
+
+#: docs/reproducibility.md
+msgid "Rebuild the SDK's mtd-utils 2.0.1 `mkfs.ubifs` from source with `sort-dirents.patch`: `add_directory()` collects all dirents first and processes them in strcmp-sorted name order, so traversal — and everything downstream of it — is a pure function of the tree's contents."
+msgstr "Iz izvorne kode znova zgradite `mkfs.ubifs` iz mtd-utils 2.0.1 v SDK s `sort-dirents.patch`: `add_directory()` najprej zbere vse vnose dirent in jih obdela v vrstnem redu imen, urejenem s strcmp, zato je prehod — in vse, kar iz njega sledi — odvisen izključno od vsebine drevesa."
+
+#: docs/reproducibility.md
+msgid "The SDK ships mtd-utils as a git-tracked tarball that its own tools build extracts *after* this step runs; on a pristine checkout the script unpacks the tarball into a temp dir instead (the checkout is never modified)."
+msgstr "SDK vsebuje mtd-utils kot arhiv tar, ki mu sledi git in ki ga njegova lastna gradnja orodij razširi šele *po* izvedbi tega koraka; pri nedotaknjeni kopiji repozitorija skript arhiv namesto tega razširi v začasni imenik (kopija se nikoli ne spremeni)."
+
+#: docs/reproducibility.md
+msgid "lzo/uuid headers are vendored next to the script with SHA-256 pins (the build image carries only runtime `.so` files, no dev headers); linking is dynamic against the image's own `liblzo2.so.2` / `libuuid.so.1` / zlib so the tool runs in exactly the environment that produces the images."
+msgstr "Zaglavne datoteke lzo/uuid so priložene skriptu in fiksirane s SHA-256 (slika za gradnjo vsebuje samo izvajalne datoteke `.so`, brez razvojnih zaglavij); povezovanje je dinamično s knjižnicami `liblzo2.so.2` / `libuuid.so.1` / zlib iz same slike, zato orodje teče natanko v okolju, ki izdela slike."
+
+#: docs/reproducibility.md
+msgid "The result lands at `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` and is forced on `mkfs_ubi.sh` via a `MKUBIFS_TOOL=` override — the PATH-based lookup would otherwise pick up the SDK's prebuilt static copy."
+msgstr "Rezultat se shrani v `$LUCKFOX_DIR/output/ss-tools/mkfs.ubifs` in se vsili skriptu `mkfs_ubi.sh` s preglasitvijo `MKUBIFS_TOOL=` — iskanje po PATH bi sicer našlo vnaprej zgrajeno statično kopijo iz SDK."
+
+#: docs/reproducibility.md
+msgid "Provenance (pin 10)"
+msgstr "Izvor (fiksiranje 10)"
+
+#: docs/reproducibility.md
+msgid "The image records where it came from in `/etc/seedsigner-os-release`. The git origin URL differs per clone (trailing slash, `.git` suffix), so both local build scripts canonicalise REPO to exactly `https://github.com/<owner>/<repo>` and use the same BRANCH/COMMIT/DATE expressions CI records — otherwise a clone with a trailing-slash remote would never match CI."
+msgstr "Slika v `/etc/seedsigner-os-release` zapiše, od kod izvira. URL git origin se med kloni razlikuje (končna poševnica, pripona `.git`), zato oba lokalna gradbena skripta REPO pretvorita v kanonično obliko natanko `https://github.com/<owner>/<repo>` in uporabita iste izraze BRANCH/COMMIT/DATE, kot jih zapiše CI — sicer se klon z oddaljenim repozitorijem s končno poševnico ne bi nikoli ujemal s CI."
+
+#: docs/reproducibility.md
+msgid "Pi / La Frite: diff, don't rebuild"
+msgstr "Pi / La Frite: primerjajte, ne gradite znova"
+
+#: docs/reproducibility.md
+msgid "When two builds of the same commit disagree, run [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). It narrows \"the hashes differ\" down to the individual file — and for ELF binaries down to the individual embedded string. Stdlib only; runs on Windows. See [docs/agents.md](agents.md#verifying-reproducibility) for how to read its output, in particular that differences **cascade**: the innermost file whose *content* changed is the root cause, everything downstream is shifted offsets."
+msgstr "Kadar se dve gradnji istega commita razlikujeta, zaženite [`tools/imgdiff.py`](../tools/imgdiff.py) (`python3 tools/imgdiff.py local.img ci.img`). Ugotovitev »zgoščeni vrednosti se razlikujeta« zoži do posamezne datoteke — pri binarnih datotekah ELF pa do posameznega vdelanega niza. Potrebuje samo standardno knjižnico; deluje v sistemu Windows. Kako brati izpis, je opisano v [docs/agents.md](agents.md#verifying-reproducibility), zlasti to, da se razlike **prenašajo naprej**: prvotni vzrok je najgloblje vgnezdena datoteka, katere *vsebina* se je spremenila, vse nadaljnje so zamaknjeni odmiki."
+
+#: docs/reproducibility.md
+msgid "Luckfox: compare sha256 manifests"
+msgstr "Luckfox: primerjajte sezname sha256"
+
+#: docs/reproducibility.md
+msgid "Luckfox images are NAND layouts (env/idblock/uboot/boot/userdata/rootfs), not SD images — imgdiff.py's MBR/FAT/squashfs stages don't apply. Instead compare the CI artifact `seedsigner_luckfox_images_sha256` against a local build's `sha256sums.txt`: every artifact and the final bundle must match byte-for-byte."
+msgstr "Slike za Luckfox so razporeditve NAND (env/idblock/uboot/boot/userdata/rootfs), ne slike SD — stopnje MBR/FAT/squashfs v imgdiff.py zanje ne veljajo. Namesto tega primerjajte artefakt CI `seedsigner_luckfox_images_sha256` z datoteko `sha256sums.txt` lokalne gradnje: vsak artefakt in končni sveženj se morata ujemati do bajta."
+
+#: docs/reproducibility.md
+msgid "Double-build recipe (any platform)"
+msgstr "Recept za dvojno gradnjo (katera koli platforma)"
+
+#: docs/reproducibility.md
+msgid "Build twice from the same commit in the same container (or CI + local)."
+msgstr "Zgradite dvakrat iz istega commita v istem vsebniku (ali CI + lokalno)."
+
+#: docs/reproducibility.md
+msgid "Compare hashes; if they differ, **diff before rebuilding** — a rebuild changes both sides at once and destroys the evidence."
+msgstr "Primerjajte zgoščene vrednosti; če se razlikujejo, **pred vnovično gradnjo poiščite razlike** — vnovična gradnja spremeni obe strani hkrati in uniči dokaze."
+
+#: docs/reproducibility.md
+msgid "What breaks it (maintenance checklist)"
+msgstr "Kaj jo pokvari (kontrolni seznam za vzdrževanje)"
+
+#: docs/reproducibility.md
+msgid "Change"
+msgstr "Sprememba"
+
+#: docs/reproducibility.md
+msgid "Required follow-up"
+msgstr "Obvezni nadaljnji koraki"
+
+#: docs/reproducibility.md
+msgid "Bump `SDK_COMMIT` (Luckfox)"
+msgstr "Posodobitev `SDK_COMMIT` (Luckfox)"
+
+#: docs/reproducibility.md
+msgid "`sort-dirents.patch` may not apply; sed/awk targets in patch-fs-determinism.sh may have moved — a *changed* target can silently no-op where a missing one fails loudly"
+msgstr "`sort-dirents.patch` se morda ne bo dal uporabiti; cilji sed/awk v patch-fs-determinism.sh so se morda premaknili — *spremenjen* cilj lahko tiho ostane brez učinka, medtem ko manjkajoči odpove z jasno napako"
+
+#: docs/reproducibility.md
+msgid "Re-run the build, confirm every \"pinned\" line printed, then double-build and compare sha256sums.txt"
+msgstr "Znova zaženite gradnjo, preverite, da se je izpisala vsaka vrstica »pinned«, nato izvedite dvojno gradnjo in primerjajte sha256sums.txt"
+
+#: docs/reproducibility.md
+msgid "Edit vendored headers (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+msgstr "Urejanje priloženih zaglavnih datotek (`mkfs-ubifs-determinism/lzo/*.h`, `uuid.h`)"
+
+#: docs/reproducibility.md
+msgid "SHA-256 pins reject them (build fails) — intended; but if the SDK's mtd-utils changes its includes you must update copy *and* hash together"
+msgstr "Fiksirane vrednosti SHA-256 jih zavrnejo (gradnja odpove) — to je namerno; če pa mtd-utils v SDK spremeni svoje vključitve (include), morate kopijo *in* zgoščeno vrednost posodobiti skupaj"
+
+#: docs/reproducibility.md
+msgid "Update both, double-build"
+msgstr "Posodobite oboje, izvedite dvojno gradnjo"
+
+#: docs/reproducibility.md
+msgid "Change `opt/luckfox/Dockerfile`"
+msgstr "Sprememba `opt/luckfox/Dockerfile`"
+
+#: docs/reproducibility.md
+msgid "Invalidates all prior hashes; also must keep `liblzo2-2` and the explicit `COPY mkfs-ubifs-determinism/` line (`assert_shared_build_files()` fails fast if missing)"
+msgstr "Razveljavi vse prejšnje zgoščene vrednosti; ohraniti je treba tudi `liblzo2-2` in izrecno vrstico `COPY mkfs-ubifs-determinism/` (`assert_shared_build_files()` takoj odpove, če manjka)"
+
+#: docs/reproducibility.md
+msgid "Rebuild image, double-build, re-baseline hashes"
+msgstr "Znova zgradite sliko Docker, izvedite dvojno gradnjo, določite nove izhodiščne zgoščene vrednosti"
+
+#: docs/reproducibility.md
+msgid "Add a download to any non-dev script"
+msgstr "Dodajanje prenosa v kateri koli skript non-dev"
+
+#: docs/reproducibility.md
+msgid "Unpinned downloads break reproducibility immediately"
+msgstr "Nefiksirani prenosi takoj pokvarijo ponovljivost"
+
+#: docs/reproducibility.md
+msgid "Use `download_and_verify()` (or an equivalent sha256 check); pin the hash"
+msgstr "Uporabite `download_and_verify()` (ali enakovredno preverjanje sha256); fiksirajte zgoščeno vrednost"
+
+#: docs/reproducibility.md
+msgid "Add a package that embeds build metadata"
+msgstr "Dodajanje paketa, ki vdela metapodatke gradnje"
+
+#: docs/reproducibility.md
+msgid "Host uname/hostname/path/timestamp leaks into an image (the OpenCV class of bug)"
+msgstr "Uname, ime, pot ali časovni žig gostitelja uide v sliko (vrsta napake kot pri OpenCV)"
+
+#: docs/reproducibility.md
+msgid "Strip it or make the build fail loudly; test on two different hosts"
+msgstr "Odstranite jih ali poskrbite, da gradnja odpove z jasno napako; preizkusite na dveh različnih gostiteljih"
+
+#: docs/reproducibility.md
+msgid "Change app ref (`--seedsigner-ref`)"
+msgstr "Sprememba reference aplikacije (`--seedsigner-ref`)"
+
+#: docs/reproducibility.md
+msgid "Expected: the image embeds the app commit — hashes *should* differ"
+msgstr "Pričakovano: slika vdela commit aplikacije — zgoščene vrednosti se *morajo* razlikovati"
+
+#: docs/reproducibility.md
+msgid "Not a regression"
+msgstr "Ni regresija"
 
