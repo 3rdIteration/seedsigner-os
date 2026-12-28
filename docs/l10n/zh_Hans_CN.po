@@ -910,8 +910,8 @@ msgid "There are two mechanisms that move bytes from `/dev/hwrng` into the kerne
 msgstr "有两种机制可将字节从 `/dev/hwrng` 送入内核熵池，每块开发板**至少需要其中一种**："
 
 #: docs/hwrng.md
-msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**."
-msgstr "**`khwrngd`，内核中的填充线程。** 仅当已注册的驱动报告非零的 `quality` 时，`drivers/char/hw_random/core.c` 才会启动它。之后它按每比特 `quality/1024` 比特计入熵。大多数驱动根本不设置 quality，在这种情况下，该线程**永远不会运行**。"
+msgid "**`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when the registered driver reports a non-zero `quality`. It then credits entropy at `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread **never runs**. (Since Linux 6.2 the core assumes 1024 for those drivers instead of 0.)"
+msgstr "**`khwrngd`，内核中的填充线程。** 仅当已注册的驱动报告非零的 `quality` 时，`drivers/char/hw_random/core.c` 才会启动它。之后它按每比特 `quality/1024` 比特计入熵。大多数驱动根本不设置 quality，在这种情况下，该线程**永远不会运行**。（自 Linux 6.2 起，对这类驱动假定为 1024，而不是 0。）"
 
 #: docs/hwrng.md
 msgid "**`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`."
@@ -1030,8 +1030,8 @@ msgid "If step 4 fails on a Pi image, the hardware RNG is contributing nothing �
 msgstr "如果第 4 步在 Pi 镜像上失败，说明硬件 RNG 没有任何贡献，这正是添加 `rng-tools` 所要防止的回归问题。"
 
 #: docs/hwrng.md
-msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real hardware."
-msgstr "**已在 SeedSigner Luckfox Pico Mini NAND 构建（RV1103，dev，2026-09）上通过实机确认：** `rng_current` 读取为 `rockchip`，内核中的 `[hwrng]` 填充线程**正在运行**（pid 41），`/dev/hwrng` 每次读取都返回新的字节，启动日志显示 `random: crng init done`、“Seeding 256 bits and crediting”和 `Starting rngd`。因此 TRNG 路径完全正常工作，通过 kthread 和 `rngd` 两条途径均如此。这正是本分支所要实现的熵保证，并且在真实硬件上成立。"
+msgid "**Bench-confirmed on a SeedSigner Luckfox Pico Mini NAND build (RV1103, dev, 2026-09):** `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41), `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, \"Seeding 256 bits and crediting\" and `Starting rngd` — so the TRNG path is fully working, both via the kthread and `rngd`."
+msgstr "**已在 SeedSigner Luckfox Pico Mini NAND 构建（RV1103，dev，2026-09）上通过实机确认：** `rng_current` 读取为 `rockchip`，内核中的 `[hwrng]` 填充线程**正在运行**（pid 41），`/dev/hwrng` 每次读取都返回新的字节，启动日志显示 `random: crng init done`、“Seeding 256 bits and crediting”和 `Starting rngd`。因此 TRNG 路径完全正常工作，通过 kthread 和 `rngd` 两条途径均如此。"
 
 #: docs/hwrng.md
 msgid "**The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is informational). SeedSigner uses software crypto and never touches the engine. An earlier build forced the umbrella `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and pinned `&crypto`, but that never produced a working driver: on RV1106 the algorithm code is gated behind `CONFIG_CRYPTO_DEV_ROCKCHIP_V3`, so nothing compiled — confirmed on a flashed board (`/proc/crypto` has no `rk` entries, `/sys/bus/platform/drivers/` has no crypto driver, `ff440000.crypto` is unbound). The build's assertion only grepped the *defconfig text*, so it printed \"enabled\" regardless. That dead enable and the `&crypto` DTS pin have been **removed** — the build now enables only the TRNG (`&rng` + `CONFIG_HW_RANDOM_ROCKCHIP`), which is what actually works. Re-adding hardware crypto would need `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` and a post-build check against the real `.config`/`/proc/crypto`."
@@ -1479,7 +1479,7 @@ msgstr "**前提条件：** CI 和本地必须使用相同的 Docker 镜像（`o
 
 #: docs/reproducibility.md
 #, python-format
-msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same byte. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
+msgid "**Not a leak, deliberately:** `/etc/seedsigner-build-time` is a real date baked into the image — the default the boot clock is set from, because the RV1106 has no RTC. It comes from the **pinned app commit's** committer date (`git log -1 --format=%ct`, the same expression `opt/build.sh` uses for the Pi), never from the build's wall clock, so the same OS commit and the same `--seedsigner-ref` still produce the same bytes. It must never be switched to `SOURCE_DATE_EPOCH`, which is `0`: that would ship a device whose clock reads 1970, stamping every generated GPG key with a bogus creation date. `opt/luckfox/install-build-time.sh` enforces a year floor of 2020 so that edit fails the build instead."
 msgstr "**这是有意为之，并非泄漏：** `/etc/seedsigner-build-time` 是写入镜像的真实日期，由于 RV1106 没有 RTC，启动时的时钟会以它作为默认值。它取自**固定的应用提交**的提交者日期（`git log -1 --format=%ct`，与 `opt/build.sh` 用于 Pi 的表达式相同），绝不取自构建时的实际时钟，因此相同的 OS 提交和相同的 `--seedsigner-ref` 仍会产生相同的字节。绝不能将其改为 `SOURCE_DATE_EPOCH`（其值为 `0`）：那样发布的设备时钟会显示 1970 年，使生成的每个 GPG 密钥都带有错误的创建日期。`opt/luckfox/install-build-time.sh` 强制年份不低于 2020，因此这样的修改会使构建失败。"
 
 #: docs/reproducibility.md

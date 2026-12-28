@@ -20,7 +20,7 @@ There are two mechanisms that move bytes from `/dev/hwrng` into the kernel pool,
 1. **`khwrngd`, the in-kernel filler thread.** `drivers/char/hw_random/core.c` starts it only when
    the registered driver reports a non-zero `quality`. It then credits entropy at
    `quality/1024` bits per bit. Most drivers set no quality at all, in which case this thread
-   **never runs**.
+   **never runs**. (Since Linux 6.2 the core assumes 1024 for those drivers instead of 0.)
 2. **`rngd`, from the `rng-tools` package.** A userspace daemon that reads `/dev/hwrng`, runs
    FIPS 140-2 continuous tests on it, and injects the result with an entropy credit via
    `RNDADDENTROPY`. Installed as `/etc/init.d/S21rngd`.
@@ -104,8 +104,7 @@ regression the `rng-tools` addition prevents.
 `rng_current` reads `rockchip`, the in-kernel `[hwrng]` filler thread **is running** (pid 41),
 `/dev/hwrng` returns fresh bytes each read, the boot log shows `random: crng init done`, "Seeding
 256 bits and crediting" and `Starting rngd` — so the TRNG path is fully working, both via the
-kthread and `rngd`. This is the entropy guarantee this branch was about, and it holds on real
-hardware.
+kthread and `rngd`.
 
 > **The hardware *crypto* engine is deliberately NOT enabled** (step 5 above returns nothing — it is
 > informational). SeedSigner uses software crypto and never touches the engine. An earlier build
