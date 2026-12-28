@@ -397,8 +397,8 @@ Things to know:
 - **`download.bin`'s embedded flashhead** (the idblock copy that `upgrade_tool ul` writes) has no
   digest of its own: its header is byte-identical to `idblock.img`'s after a re-key, so `splice`
   signs it with the device's `idblock.sig`, verifying it first.
-- **Toggle the forced rootfs check** without the key on the PC: `airgap-sign.py force <bundle> --card
-  <mount> [--off]`, then one Sign Digests on Card round-trip and `splice`.
+- **Toggle the forced rootfs check** without the key on the PC:
+  `airgap-sign.py force <bundle> --card <mount> [--off]`, then one Sign Digests on Card round-trip and `splice`.
 - The card layout, the raw per-tier commands, and why the NAND rootfs digest is UBI-aware are in
   [airgapped-signing.md](airgapped-signing.md#toolsairgap-signpy).
 
@@ -865,8 +865,8 @@ recovered directly (Q16), so `rkloader.py` does digest/splice itself and this ro
   apparently unrelated run. Reset `sign_state=` before normal signing — an easy way to produce an
   unsigned image while believing you signed it.
 
-**`fit-sign.sh`** (`rkbin/tools/fit-sign.sh`; `--key-dir`, `--src-dir`, `--out-dir`, `--burn-key-hash`, `--rollback-index <img>
-<n>`, `--version <img> <n>`): signs FITs with `mkimage -f image.its -k <key-dir> -K u-boot-spl.dtb -E
+**`fit-sign.sh`** (`rkbin/tools/fit-sign.sh`; `--key-dir`, `--src-dir`, `--out-dir`, `--burn-key-hash`, `--rollback-index <img> <n>`,
+`--version <img> <n>`): signs FITs with `mkimage -f image.its -k <key-dir> -K u-boot-spl.dtb -E
 -p 0x1200 -r image.itb -v <version>` (`-K` injects the public key into the SPL DTB; the `-N pkcs11`
 engine route for tokens is plausible, Q6) and the loader/idblock with `rk_sign_tool cc --chip <id>`,
 `lk --key ... --pubkey ...`, then `sl --loader <download|loader|MiniLoaderAll>.bin` and
