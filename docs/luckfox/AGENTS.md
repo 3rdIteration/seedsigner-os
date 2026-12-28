@@ -1,6 +1,10 @@
 # AGENTS.md - Guidelines for AI Agents
 
-This file contains critical guidelines, learnings, and best practices for AI agents working on the seedsigner-luckfox-pico repository.
+This file contains critical guidelines, learnings, and best practices for AI agents working on the Luckfox build.
+
+> **Note:** it was carried over from the original standalone `seedsigner-luckfox-pico` repo. In this repo `buildroot/` is
+> `opt/luckfox/`, `buildroot/external-packages/` is `opt/external-packages/` (the only package directory), and the
+> repo-root [`AGENTS.md`](../../AGENTS.md) takes precedence.
 
 ---
 
@@ -56,21 +60,21 @@ These rules must **NEVER** be violated unless explicitly instructed by the user:
 
 1. **`buildroot/os-build.sh`** - Docker/container builds
 2. **`buildroot/build-local.sh`** - Native/local builds  
-3. **`.github/workflows/build.yml`** - GitHub Actions CI builds
+3. **`.github/workflows/build-luckfox.yml`** - GitHub Actions CI builds (runs `os-build.sh` in Docker, through `build.sh`)
 
 **DO NOT:**
 - Make changes to only one build script
-- Assume GitHub Actions uses os-build.sh (it doesn't!)
-- Forget to update all three when modifying the build process
+- Add build steps to the workflow itself (it runs os-build.sh)
+- Forget to update both os-build.sh and build-local.sh when modifying the build process
 
 **ALWAYS:**
-- Apply the same changes to all three build methods
+- Apply the same changes to os-build.sh and build-local.sh
 - Test that modifications work in all three contexts
-- Verify GitHub Actions workflow matches the shell scripts
+- Pass any new option through build.sh and the GitHub Actions workflow
 
 **WHY:**
-- GitHub Actions has its own custom build steps (doesn't call os-build.sh)
-- Changes to os-build.sh will NOT affect CI builds
+- GitHub Actions runs os-build.sh, so changes to it DO affect CI builds
+- build-local.sh is a separate copy that CI never runs
 - Inconsistent builds lead to "works locally but fails in CI" issues
 - Users need all three methods to work identically
 
@@ -79,7 +83,7 @@ If you add a partition modification or package installation:
 ```bash
 # 1. Add to buildroot/os-build.sh
 # 2. Add to buildroot/build-local.sh  
-# 3. Add to .github/workflows/build.yml (same logic, different context)
+# 3. If it needs an option, pass it through in build.sh and .github/workflows/build-luckfox.yml
 ```
 
 **VERIFICATION:**
@@ -129,7 +133,7 @@ buildroot/external-packages/python-yourpackage/
 
 **Step 2: Copy to SDK during build**
 
-In all build scripts (os-build.sh, build-local.sh, build.yml):
+In both build scripts (os-build.sh, build-local.sh; already done for everything in `opt/external-packages/`):
 ```bash
 # Copy this repo's external packages to SDK
 if [ -d "buildroot/external-packages" ]; then
@@ -156,8 +160,8 @@ When adding a new external package:
 
 - [ ] Check if package exists in seedsigner-os (use their version if available)
 - [ ] Place package files in `buildroot/external-packages/packagename/`
-- [ ] Update all 3 build scripts to copy external packages to SDK
-- [ ] Add menu entry using `source "package/packagename/Config.in"`
+- [ ] Nothing to do for copying: both build scripts copy all of `opt/external-packages/`
+- [ ] In both build scripts, add menu entry using `source "package/packagename/Config.in"`
 - [ ] Enable in `buildroot/configs/luckfox_pico_defconfig`
 - [ ] Test build on all hardware variants
 - [ ] Document in buildroot/external-packages/README.md or similar
@@ -355,6 +359,9 @@ fi
 
 ### Example: Mini SPI-NAND Partition Optimization
 
+*(Historical. Do not repeat it: `userdata` is now a required partition, the only place settings are kept, and the `oem`
+partition no longer exists; see `opt/luckfox/apply-partition-layout.sh`.)*
+
 **Problem:** Rootfs needed 93MB, only had 85MB
 
 **Wrong approach:** Remove packages to fit in 85MB
@@ -382,7 +389,7 @@ $SDK_DIR/sysdrv/source/buildroot/buildroot-*/package/
 ```
 
 ### Build Scripts
-- GitHub Actions: `.github/workflows/build.yml`
+- GitHub Actions: `.github/workflows/build-luckfox.yml`
 - Docker build: `buildroot/os-build.sh`
 - Native build: `buildroot/build-local.sh`
 
@@ -392,9 +399,9 @@ $SDK_DIR/sysdrv/source/buildroot/buildroot-*/package/
 
 ### Rust Toolchain Cache
 - Cache directory: `buildroot/cache/`
-- GitHub Actions: uses `actions/cache` keyed on defconfig hash
+- GitHub Actions: uses `actions/cache` keyed on the SDK commit and defconfig hash
 - Local builds (`build-local.sh`): saves/restores `buildroot/cache/rust-toolchain.tar.zst` (git-ignored)
-- Docker builds (`os-build.sh`): always builds from source (no caching)
+- Docker builds (`build.sh`): cached in the `seedsigner-rustcache` Docker volume, or in `--cache-dir`
 - Force rebuild flags:
   - GitHub Actions: `build_rust_from_source: true` (workflow\_dispatch input)
   - `build-local.sh`: `--build-rust-from-source`
@@ -441,7 +448,7 @@ ls -l buildroot/external-packages/
 
 **For any task related to GPIO pin configuration on the RV1106**, consult:
 
-- **`docs/Rockchip_RV1106_User_Manual_GPIO.pdf`** — The authoritative register-level
+- **Rockchip RV1106 User Manual, GPIO chapter** (PDF, not in this repo; link below) — The authoritative register-level
   reference for all RV1106 GPIO pins. Contains exact register addresses, bit positions,
   and ready-to-use `io` commands for IOMUX, pull-up/down, input enable, direction, drive
   strength, and Schmitt trigger for every GPIO pin.
@@ -464,7 +471,7 @@ ls -l buildroot/external-packages/
 
 ### Detailed Documentation
 
-All detailed documentation is in `buildroot/configs/`:
+Detailed documentation is in `opt/luckfox/configs/`, except the two `SMARTCARD_*` pages (this folder) and `IMPLEMENTATION_SUMMARY.md` (`opt/luckfox/patches/`):
 
 - `SMARTCARD_BUILD_FIX.md` - External package integration fix
 - `SMARTCARD_PACKAGES.md` - Smartcard package details
@@ -503,7 +510,7 @@ Look in `buildroot/external-packages/` for examples:
 
 1. Check if it exists in seedsigner-os ✓
 2. Copy to buildroot/external-packages/ ✓
-3. Update all 3 build scripts to copy to SDK ✓
+3. Add its menu entry in os-build.sh and build-local.sh ✓
 4. Use standard package/.../Config.in paths ✓
 5. Enable in defconfig ✓
 6. Test thoroughly ✓

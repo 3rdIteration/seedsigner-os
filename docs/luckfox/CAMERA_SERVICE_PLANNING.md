@@ -1,6 +1,6 @@
 # Camera Service Management Planning
 
-**Status:** PLANNING COMPLETE - Ready for Implementation  
+**Status:** SUPERSEDED - do not implement. The camera service was done differently: `rkaiq-service` is installed to `/usr/bin` and started by `start-seedsigner.sh` after the app, because starting it early (as `S50rkaiq` below would) can crash the app on the Mini. See [LUCKFOX_STARTUP_WORKFLOW.md](LUCKFOX_STARTUP_WORKFLOW.md).  
 **Date:** 2026-02-19
 
 ## Overview
@@ -261,8 +261,7 @@ When ready to implement:
 
 ## Status
 
-✅ **PLANNING COMPLETE**  
-⏳ **READY FOR IMPLEMENTATION**
+**SUPERSEDED** - see the status at the top
 
 ---
 

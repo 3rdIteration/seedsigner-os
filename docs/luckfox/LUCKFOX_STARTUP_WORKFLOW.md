@@ -28,11 +28,11 @@ Observed unreliable behavior:
 ## Current runtime components
 
 ### Entry point
-- `buildroot/files/S99seedsigner`
+- `opt/luckfox/files/S99seedsigner`
   - Executes `/start-seedsigner.sh`
 
 ### Main orchestrator
-- `buildroot/files/start-seedsigner.sh`
+- `opt/luckfox/files/start-seedsigner.sh`
   - Sets the system clock (no RTC on RV1106) from `/etc/seedsigner-build-time`, `/mnt/microsd/time.txt` or a fallback
   - Kills stale `rkipc`
   - Optionally bootstraps camera graph via temporary `rkipc`
@@ -41,13 +41,13 @@ Observed unreliable behavior:
   - Starts camera service only after app init conditions are met
 
 ### GPIO configuration
-- `buildroot/files/configure-gpio.sh` (installed as `/usr/bin/configure-gpio.sh`)
+- `opt/luckfox/files/configure-gpio.sh` (installed as `/usr/bin/configure-gpio.sh`)
   - Auto-detects LuckFox Pico variant from `/proc/device-tree/model`
   - Writes IOMUX, pull-up, direction, and input-enable registers for all button pins
   - Uses busybox `io` for raw register writes (see [GPIO button configuration](#gpio-button-configuration) below)
 
 ### Camera service wrapper
-- `buildroot/files/rkaiq-service` (installed as `/usr/bin/rkaiq-service`)
+- `opt/luckfox/files/rkaiq-service` (installed as `/usr/bin/rkaiq-service`)
   - Loads camera kernel modules if missing
   - Exports `LD_LIBRARY_PATH` for Rockchip libs
   - Starts/stops `/oem/usr/bin/rkaiq_3A_server`
@@ -168,7 +168,7 @@ hardware address (`0xff560000`).
 The full register-level reference for all RV1106 GPIO pins (addresses,
 bit positions, and ready-to-use `io` commands) is in:
 
-> **`docs/Rockchip_RV1106_User_Manual_GPIO.pdf`**
+> **Rockchip RV1106 User Manual, GPIO chapter** (not in this repo)
 > ([original source](https://github.com/user-attachments/files/16725839/Rockchip_RV1106_User_Manual_GPIO.pdf))
 
 Pin-to-button mappings for each variant come from the SeedSigner
@@ -240,8 +240,9 @@ grep configure-gpio /tmp/startup.log
 
 ### Symptom
 
-The microSD card occasionally becomes stuck in a **read-only** state after an
-unexpected power-off.  All write operations fail silently or with "Read-only
+On a card-booting board, the ext4 `userdata` partition (where settings are kept) occasionally becomes
+stuck in a **read-only** state after an unexpected power-off. (The rootfs itself is a read-only
+squashfs on current signed and non-dev images, so this cannot happen to it.)  All write operations fail silently or with "Read-only
 file system" errors, and the condition persists across reboots until the card
 is repaired on a PC.
 
@@ -275,13 +276,16 @@ You can also inspect the mount flags directly:
 mount | grep mmcblk
 ```
 
-A healthy rootfs shows `rw`; a remounted-RO partition shows `ro`.
+A healthy `/userdata` (`mmcblk1p5`) shows `rw`; a remounted-RO one shows `ro`. The rootfs (`mmcblk1p6`) is
+meant to be `ro`.
 
 ### Fix
 
-Connect the microSD card to a PC (or a Linux host) and run `fsck` on the
-affected partition.  The partition containing the rootfs is typically
-the fifth partition on the LuckFox image layout.
+The simplest fix is to write the image to the card again. Current images carry no MBR, so a PC does not
+see their partitions and there is no `/dev/sdX5` to check.
+
+On a card that does have a partition table (older images), connect it to a PC (or a Linux host) and run
+`fsck` on the affected partition, the fifth on the LuckFox image layout.
 
 > ⚠️ **Replace `X` with your actual device letter** (e.g., `b`, `c`, `d`) before
 > running these commands.  Use `lsblk` or `fdisk -l` to identify the correct

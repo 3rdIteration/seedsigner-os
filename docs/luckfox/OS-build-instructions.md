@@ -1,37 +1,38 @@
 # OS Build Instructions
 
 > **Note:** this page is the detailed/manual reference and was carried over from the original standalone
-> `seedsigner-luckfox-pico` repo, so some paths (e.g. a top-level `buildroot/` directory) reflect that older
-> layout. For the current build/dev process in this merged repo — the `./build.sh --luckfox` dispatcher, the
+> `seedsigner-luckfox-pico` repo, so some paths reflect that older
+> layout: the `buildroot/` directory is now `opt/luckfox/`. For the current build/dev process in this merged repo — the `./build.sh --luckfox` dispatcher, the
 > reusable CI workflow, the package set, and reboot-to-flash (Loader) commands — see
 > [Luckfox Pico — build & development](README.md).
 
 ## Build with GitHub Actions (Easiest Method)
 
-For most users, building with GitHub Actions is the easiest and most reliable method. This approach builds directly on GitHub's infrastructure without using Docker:
+For most users, building with GitHub Actions is the easiest and most reliable method. It runs the same Docker build as below on GitHub's infrastructure:
 
 ### Using GitHub Actions
 1. Fork this repository to your GitHub account
 2. Go to the "Actions" tab in your fork
-3. Select the "Build SeedSigner OS" workflow
-4. The workflow runs automatically on every push to `main`, `develop`, or `master` branches
+3. Select the "Build SeedSigner OS (Luckfox Pico)" workflow
+4. Click "Run workflow" and choose the hardware and boot medium. It also runs automatically on pushes to `main` or `dev` that change Luckfox files
 5. Wait for the build to complete (60-120 minutes)
 6. Download the artifacts from the completed workflow run
 
 The workflow automatically:
-- Installs all required build dependencies on Ubuntu 22.04
+- Builds the Docker image that holds all required build dependencies (Ubuntu 22.04)
 - Clones all required repositories:
   - `luckfox-pico` SDK (customized fork with SeedSigner modifications)
   - `seedsigner` code (dev branch)
   - `seedsigner-os` packages
 - Configures buildroot with SeedSigner-specific packages
-- Builds for both hardware targets:
+- Builds for the chosen hardware target, or all three:
   - LuckFox Pico Mini (RV1103)
   - LuckFox Pico Pro Max (RV1106)
+  - LuckFox Pico Pi (RV1106, eMMC)
 - Creates flashable SD card images and NAND flash bundles (for SD_CARD and SPI_NAND boot media)
 - Provides detailed instructions for flashing both SD card images and NAND flash bundles
 
-**Note**: The GitHub Actions workflow does NOT use Docker - it builds directly on the runner, following the same approach as the stock LuckFox Pico SDK.
+**Note**: The GitHub Actions workflow runs `opt/luckfox/build.sh`, the same Docker build you can run locally. Images built from this repository are always `dev` images.
 
 ---
 
@@ -89,7 +90,7 @@ Build artifacts will be automatically available in `buildroot/build-output/` whe
 
 ### Alternative: Direct Docker Commands
 
-If you prefer to use Docker commands directly (note: uses different output directory than build.sh):
+If you prefer to use Docker commands directly (note: uses different output directory than build.sh). Each `docker run` below also needs `-v $(pwd)/../external-packages:/build/external-packages:ro`, which `build.sh` adds for you:
 
 ```bash
 # Build the Docker image
@@ -153,7 +154,7 @@ The script automates all the manual steps below and produces flashable images in
 
 ### Manual Build Process (Step-by-Step)
 
-If you prefer to run each step manually or need more control, follow these detailed instructions:
+If you prefer to run each step manually or need more control, follow these detailed instructions. They are older than the scripts and leave out later steps (hardening, read-only root, GPIO setup, pcscd, signing), so use `build-local.sh` for a complete image:
 
 ### Prerequisites
 
@@ -184,8 +185,6 @@ git clone https://github.com/3rdIteration/seedsigner-os.git --depth=1 --single-b
 # Clone SeedSigner application code
 git clone https://github.com/3rdIteration/seedsigner.git --depth=1 -b dev --single-branch --recurse-submodules
 
-# Clone this repository (if not already)
-git clone https://github.com/3rdIteration/seedsigner-luckfox-pico.git --depth=1 --single-branch
 ```
 
 ### Set Up Build Environment
@@ -269,6 +268,18 @@ menu "SeedSigner"
 	source "package/jpeg/Config.in"
 	source "package/python-qrcode/Config.in"
 	source "package/python-pyqrcode/Config.in"
+	source "package/python-mnemonic/Config.in"
+	source "package/python-shamir-mnemonic/Config.in"
+	source "package/python-pyscard/Config.in"
+	source "package/python-pysatochip/Config.in"
+	source "package/python-pgpy/Config.in"
+	source "package/ccid-sec1210/Config.in"
+	source "package/python-ndeflib/Config.in"
+	source "package/python-keycard-py/Config.in"
+	source "package/python-specter-card/Config.in"
+	source "package/python-pygp/Config.in"
+	source "package/python-smbus2/Config.in"
+	source "package/libraqm/Config.in"
 endmenu
 EOF
 fi
@@ -307,11 +318,12 @@ fi
 ROOTFS_DIR=$(find output/out -maxdepth 1 -type d -name "rootfs_uclibc_*" | head -n 1)
 
 # Copy SeedSigner code
-cp -rv ../seedsigner/src/ "$ROOTFS_DIR/seedsigner"
+mkdir -p "$ROOTFS_DIR/opt"
+cp -a ../seedsigner/. "$ROOTFS_DIR/opt/"
 
 # Patch settings.json for Mini hardware (if applicable)
 # For Mini, change FOX_40 to FOX_22
-SETTINGS_JSON="$ROOTFS_DIR/seedsigner/settings.json"
+SETTINGS_JSON="$ROOTFS_DIR/opt/src/settings.json"
 if [ -f "$SETTINGS_JSON" ]; then
   # Uncomment the following line if building for Mini:
   # sed -i 's/"hardware_config":[[:space:]]*"FOX_40"/"hardware_config": "FOX_22"/g' "$SETTINGS_JSON"
@@ -352,11 +364,11 @@ cd output/image
 BOARD_LABEL="mini"  # or "max"
 # Artifact name tag: <appref>-os<develop|production>[-dev-<lever>...]-<unsigned|signed[-devkey|-realkey]|burnable[-devkey|-realkey]>
 # (match build-local.sh's artifact_tag so manual and scripted builds compare by name)
-TAG="dev-os-production-unsigned"
+TAG="dev-osproduction-unsigned"
 IMAGE_NAME="seedsigner-luckfox-pico-${BOARD_LABEL}-sd-${TAG}.img"
 
 # Use blkenvflash to create the SD image
-../../seedsigner-os/opt/luckfox/blkenvflash "$IMAGE_NAME"
+../../../seedsigner-os/opt/luckfox/blkenvflash "$IMAGE_NAME"
 
 echo "SD card image created: $IMAGE_NAME"
 ```
@@ -379,10 +391,11 @@ bash ../seedsigner-os/opt/luckfox/patch-sd-update-scripts.sh .
 > (`0x00E00000`) before `mtd write`. On a Pico Mini (RV1103, 64 MiB DRAM) U-Boot
 > relocates itself to the top of RAM and its stack/heap/fdt start at about
 > `0x02DF0000`, so only ~31 MiB is usable above `0x00E00000`. SeedSigner's
-> `rootfs.img` is ~38.6 MiB, so `mw.b` runs straight over the loader that is
+> `rootfs.img` was ~38.6 MiB when this was found, so `mw.b` runs straight over the loader that is
 > executing the script: the microSD auto-flash hangs on the rootfs step with no
 > console output at all. Restaging at `0x00100000` widens the window to ~44 MiB.
-> The script also hard-fails the build if any image outgrows that.
+> The script also warns if any image outgrows that. Today's Mini rootfs does (~88 MiB), so **the microSD
+> auto-flash cannot flash a current Mini NAND image**; use USB.
 >
 > This only affects the **microSD auto-flash** path. Flashing `update.img` over
 > USB (SocToolKit / `rkdeveloptool`, MASKROM mode) streams to flash and never
@@ -396,7 +409,7 @@ cd output/image
 
 BOARD_LABEL="mini"  # or "max"
 # Same artifact name tag as the SD image above (see artifact_tag in build-local.sh)
-TAG="dev-os-production-unsigned"
+TAG="dev-osproduction-unsigned"
 NAND_BUNDLE_DIR="seedsigner-luckfox-pico-${BOARD_LABEL}-nand-files-${TAG}"
 
 mkdir -p "$NAND_BUNDLE_DIR"
@@ -416,8 +429,8 @@ echo "NAND bundle created: seedsigner-luckfox-pico-${BOARD_LABEL}-nand-bundle-${
 
 ## Advanced Docker Build (Legacy Method)
 
-For advanced users who want more control over the Docker build process, follow these instructions:
-Run these commands from `buildroot` directory.
+This section describes the old standalone `seedsigner-luckfox-pico` repo and does not work from this one: `add_package_buildroot.sh` was not carried over, and the container now runs `os-build.sh`. It is kept for reference.
+Run these commands from that repo's `buildroot` directory.
 
 Build the builder image:
 ```bash
@@ -497,11 +510,6 @@ This command allows us to choose what packages to install into our OS image.
 # configure packages to install in buildroot
 ./build.sh buildrootconfig
 ```
-
-![Buildroot Setup](../img/seedsigner-buildroot-setup.webp)
-
-
-![Buildroot Package Selection](../img/seedsigner-buildroot-select.webp)
 
 After selecting all the above packages, SAVE the configuration.
 The configuration is saved at: `sysdrv/source/buildroot/buildroot-2023.02.6/.config`

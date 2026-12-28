@@ -62,8 +62,8 @@ opt/luckfox/build-local.sh --hardware mini --boot nand
    both seedsigner-os and the app — surfaced in the app's System Info screen).
 5. Build and package the SD / NAND / eMMC images.
 
-**Three build implementations duplicate this logic and must be kept in sync:**
-`.github/workflows/build-luckfox.yml` (authoritative), `opt/luckfox/os-build.sh` (in the Docker build), and
+**Two build scripts duplicate this logic and must be kept in sync:** `opt/luckfox/os-build.sh` (the Docker
+build, which `.github/workflows/build-luckfox.yml` also runs, through `opt/luckfox/build.sh`) and
 `opt/luckfox/build-local.sh` (no-Docker). The toolchain is uClibc
 (`arm-rockchip830-linux-uclibcgnueabihf`, ARMv7); note `python-numpy` is not buildable there (the app
 tolerates its absence).
@@ -136,7 +136,7 @@ rootfs squashfs and are covered by the rootfs signature.
 
 | Vector | non-dev closes it via | Where |
 |---|---|---|
-| Kernel serial console | strip `console=ttyFIQ0`/`earlycon`/`user_debug` bootargs (default on for every variant; `disable_uart2_console_debug=false` is the explicit bench override) | "Configure UART2 console debug" (all three builds) |
+| Kernel serial console | strip `console=ttyFIQ0`/`earlycon`/`user_debug` bootargs (default on for every variant; `disable_uart2_console_debug=false` is the explicit bench override) | `resolve_uart2_console` / `apply_uart2_*` in `os-build.sh` and `build-local.sh` |
 | Serial **login** (getty) | `# BR2_TARGET_GENERIC_GETTY is not set` in the defconfig **and** comment console/tty getty/login/shell `respawn` lines in the rootfs `/etc/inittab` | defconfig sed + `harden-nondev.sh` |
 | **Networking — kernel** | `INET`/`PACKET`/`IPV6`/`NETDEVICES` off plus the Ethernet MAC+PHY (`STMMAC_ETH`/`RK630_PHY`) and `USB_CONFIGFS_RNDIS`: root cannot create an interface or open an AF_INET socket because the stack isn't compiled in. Gated on `debug_network=off` | `strip-kernel-network.sh` (Group A) |
 | **WiFi — kernel** | `WL_ROCKCHIP` (umbrella that `select`s CFG80211+MAC80211 and sources every vendor WiFi Kconfig) + `RTL8723BS` off, so the 802.11 stack and all 8 vendor drivers are never built and can't reach `/oem/usr/ko`. Always stripped on non-dev | `strip-kernel-network.sh` (Group B) |
@@ -162,9 +162,9 @@ wireless `.ko` reached the oem payload.
 
 The hardening lives in shared **`opt/luckfox/*.sh` scripts** (`harden-nondev.sh`, `configure-usb-mode.sh`,
 `patch-s50usbdevice.sh`, `uboot-recovery-config.sh`, `strip-kernel-network.sh`, `assert-kernel-network.sh`,
-`optimize-nondev.sh`, `patch-oem-pre-hook.sh`, `prune-oem-iqfiles.sh`) called identically by **all three build
-implementations** — the GitHub Actions workflow
-and both local Docker builds (`os-build.sh`, `build-local.sh`) — so CI and local images get the same
+`optimize-nondev.sh`, `patch-oem-pre-hook.sh`, `prune-oem-iqfiles.sh`) called identically by both build
+scripts — `os-build.sh` (Docker, which the GitHub Actions workflow
+also runs) and `build-local.sh` (no Docker) — so CI and local images get the same
 hardening; change the script, never one caller. Because the SDK rootfs layout varies by version, every
 userspace step is **guarded/no-op if the target is absent** and logs each file it did/didn't touch.
 
@@ -187,10 +187,9 @@ Non-dev images also get size and boot tweaks (dev keeps SDK defaults). Companion
 |---|---|---|
 | Optimize for size | defconfig `BR2_OPTIMIZE_3=y` → `BR2_OPTIMIZE_S=y` | smaller binaries, marginally slower |
 | Prune test/metadata | remove `tests/`, `*.dist-info`/`*.egg-info` under site-packages + `/opt/src`, and `/opt/tools` | `optimize-nondev.sh` |
-| Prune camera iqfiles | keep only the board's sensor (`IQFILES_KEEP`), remove the rest from the staged oem tree before it is folded into the rootfs at `/oem` | `prune-oem-iqfiles.sh`, run from the SDK's pre-build-OEM hook (see below); **verify camera** |
-| Quiet boot | append `quiet loglevel=3` to the DTS `bootargs` | marginal once console is stripped |
+| Prune camera iqfiles | keep only the supported sensors (`IQFILES_KEEP`), remove the rest from the staged oem tree before it is folded into the rootfs at `/oem` | `prune-oem-iqfiles.sh`, run from the SDK's pre-build-OEM hook (see below); **verify camera** |
 | U-Boot bootdelay | zero any non-zero `CONFIG_BOOTDELAY`/`bootdelay=` in the SDK U-Boot | best-effort, guarded |
-| UI-first camera | `optimize-nondev.sh` drops `/etc/seedsigner-nondev`; `start-seedsigner.sh` then backgrounds the ~4s camera-graph bootstrap so the UI comes up first | **experimental — verify camera on hardware** |
+| UI-first camera (**off by default**) | with `OPTIMIZE_UI_FIRST_CAMERA=1`, `optimize-nondev.sh` creates `/etc/seedsigner-nondev`; `start-seedsigner.sh` then backgrounds the ~4s camera-graph bootstrap so the UI comes up first | **experimental — verify camera on hardware** |
 
 Same discipline as hardening: everything keys off `build_variant=non-dev`, is guarded/no-op when the SDK
 target isn't present, and logs under `[optimize]` / `[iqprune]`. **iqfiles pruning and the UI-first camera
@@ -215,8 +214,8 @@ can't silently ship a camera with no tuning data. The fold itself is done by the
 
 ## Keeping the three build implementations in sync
 
-There are three ways to build: `.github/workflows/build-luckfox.yml` (CI),
-`opt/luckfox/os-build.sh` (Docker), and `opt/luckfox/build-local.sh` (no Docker). **Shared logic lives in
+There are three ways to build: `.github/workflows/build-luckfox.yml` (CI, which now runs `os-build.sh` in
+Docker), `opt/luckfox/os-build.sh` (Docker), and `opt/luckfox/build-local.sh` (no Docker). **Shared logic lives in
 `opt/luckfox/*.sh`; change the script, never one caller.** Every one of these is invoked by all three:
 
 | Script | Does |
@@ -255,7 +254,7 @@ app is cloned from a ref. `--seedsigner-ref` accepts a branch, a **release tag**
 `git clone -b` takes), and a tag is the only one of those that is a fixed target:
 
 ```bash
-./build.sh --luckfox build --model max --microsd --seedsigner-ref SeSi-0.8.7+ShSi-B11
+./build.sh --luckfox build --model max --microsd --seedsigner-ref SeSi-0.8.7+ShSi-B12
 ```
 
 The same value goes in the workflow's `seedsigner_branch` input. Whatever is used, the resolved ref and
@@ -393,7 +392,8 @@ So a bad image self-heals into a flashable state without the BOOT button:
 - **Startup watchdog** (`start-seedsigner.sh`, both variants): the app writes `/tmp/seedsigner-ready` when it
   reaches Home; if that never appears within ~120 s, or the launch retry loop is exhausted, the device reboots
   into Loader mode. Covers the app-crash and app-hang cases. **The app ref must carry the signal** — it was
-  added in app commit `689483af` (2026-07-28), so `dev` and all release tags predate it. A signal-less app
+  added in app commit `689483af` (2026-07-28), so `dev` and `SeSi-0.8.7+ShSi-B12` onwards carry it, and every
+  earlier release tag predates it. A signal-less app
   builds green, boots *looking* completely healthy, and reboots into Loader 120 s later, on every boot;
   `assert-app-watchdog-signal.sh` therefore fails the build after the app clone when the signal is absent
   (escape hatch: `SEEDSIGNER_ALLOW_NO_WATCHDOG_SIGNAL=1`).
@@ -405,8 +405,6 @@ So a bad image self-heals into a flashable state without the BOOT button:
   nothing to flash, and `/userdata` survives a reflash, so a persisted app traceback would be app output left
   in NVS on a device meant to be air-gapped. Even when disabled, a successful boot still sweeps any stale
   log/`.prev` and core dumps from writable storage.
-- **`panic=5`** (non-dev bootargs): a kernel panic reboots instead of hanging, giving the failover another
-  shot. Dev keeps panics visible for debugging.
 - **USB role (`usb_mode`) — this is the ADB switch.** The RV1106 USB port is either a **device gadget**
   (`gadget` — adb + RNDIS, for debugging) or a **host** (`host` — drives external USB peripherals like a
   camera or smartcard reader; **no gadget, so no adb/RNDIS** = air-gapped on the USB axis). Set via the
@@ -421,9 +419,9 @@ So a bad image self-heals into a flashable state without the BOOT button:
   **Loader mode is a U-Boot/maskrom USB mode, independent of the Linux gadget**, so KEY3→Loader and the
   U-Boot bootcount failover still enumerate the device for re-flashing. (Host mode needs the board to supply
   VBUS to power bus-powered peripherals; a self-powered device or powered hub always works.)
-- **Ethernet debug channel (`debug_network`) — the network switch.** The Luckfox SDK kernel keeps
-  `CONFIG_INET` (unlike the Pi/La Frite non-dev kernels), and the Pro Max / Pico Pi have Ethernet — so
-  networking is closed in **userspace** by `harden-nondev.sh` (`HARDEN_DISABLE_NETWORK=1`, the non-dev
+- **Ethernet debug channel (`debug_network`) — the network switch.** The Pro Max / Pico Pi have
+  Ethernet, and the stock SDK kernel has `CONFIG_INET`. Non-dev builds remove both from the **kernel**
+  (`strip-kernel-network.sh`), and close networking again in **userspace** with `harden-nondev.sh` (`HARDEN_DISABLE_NETWORK=1`, the non-dev
   default): no interface bring-up (`S*network*` stubbed to loopback-only), DHCP neutered (no broadcast of
   MAC/hostname on any LAN it's plugged into), `/etc/network/interfaces` reduced to `lo`, and every
   telnet/ssh/dropbear init script removed. Set the `debug_network` dispatch input to `on` to build a non-dev
@@ -440,7 +438,7 @@ consecutive such boots — no BOOT button, ADB, or working app required.
   `CONFIG_BOOTCOUNT_LIMIT` / `CONFIG_BOOTCOUNT_ENV` symbol**, so putting those in a defconfig is silently
   dropped by Kconfig (verified on-device: the compiled U-Boot had zero bootcount code). The always-built
   generic backend `drivers/bootcount/bootcount.c` is used instead, pointed at a hardware register.
-- **U-Boot** (`build-luckfox.yml` recovery step): patches the U-Boot board header
+- **U-Boot** (`uboot-recovery-config.sh`): patches the U-Boot board header
   `include/configs/rv1106_common.h` with `#define CONFIG_BOOTCOUNT_LIMIT`,
   `#define CONFIG_SYS_BOOTCOUNT_SINGLEWORD`, and `#define CONFIG_SYS_BOOTCOUNT_ADDR 0xFF020218`. `autoboot.c`'s
   `bootdelay_process()` — which runs on **every** boot to pick `bootcmd` — then increments the counter and,

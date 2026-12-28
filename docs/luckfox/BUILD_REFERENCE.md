@@ -72,7 +72,7 @@ Camera API:   v4l2 (libv4l)
 |---------|--------|--------|
 | libv4l | ✅ Enabled | Camera interface |
 | zbar | ✅ Enabled | QR code detection |
-| Python 3.11 | ✅ Enabled | SeedSigner runtime |
+| Python 3.12 | ✅ Enabled | SeedSigner runtime |
 | libcamera | ❌ Disabled | Requires GCC 9+ |
 | libcamera-apps | ❌ Disabled | Requires libcamera |
 | numpy | ❌ Disabled | Requires glibc or musl (uclibc incompatible) |
@@ -115,7 +115,7 @@ Need libcamera features?
 1. Check CI/CD logs in GitHub Actions
 2. Review `BUILD_FIX_LIBCAMERA.md` for known issues
 3. Verify toolchain is properly installed
-4. Check disk space (builds need ~20GB)
+4. Check disk space (builds need ~40GB)
 
 ### Toolchain Questions
 1. Review `TOOLCHAIN_ANALYSIS.md` first

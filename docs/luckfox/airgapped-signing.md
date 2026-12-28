@@ -56,7 +56,7 @@ python3 $SB/minisign.py digest rootfs.img   -o out/rootfs.digest   # SD/squashfs
 # On the build host: splice, verifying as you go
 python3 $SB/rkloader.py splice download.bin --sig sigs/download.sig
 python3 $SB/rkloader.py splice idblock.img  --sig sigs/idblock.sig
-python3 $SB/fitsign.py  splice uboot.img    --sig sigs/uboot.sig --pubkey release.pub
+python3 $SB/fitsign.py  splice uboot.img    --sig sigs/uboot.sig --pubkey release-rsa.pub
 # tier C: inject the returned .minisig into boot.img's initramfs, then seal it
 python3 $SB/luckfox_release.py inject <bundle> --minisig sigs/rootfs.minisig \
         --pubkey release-rootfs.pub [--fit-pubkey release-rsa.pub]
@@ -65,7 +65,7 @@ python3 $SB/fitsign.py  splice boot.img     --sig sigs/boot.sig   --pubkey relea
 cp sigs/rootfs.minisig rootfs.img.minisig    # sidecar for host-side verification
 ```
 
-Two things the raw commands get wrong if you are not careful:
+Three things the raw commands get wrong if you are not careful:
 
 * **NAND bundles.** What tier C signs is the *logical UBI volume*, not the bytes
   of `rootfs.img` (UBI rewrites erase counters, so the raw image is not stable).
@@ -79,6 +79,10 @@ Two things the raw commands get wrong if you are not careful:
   tier-C signature lives *in* that ramdisk — so inject first, then emit
   `boot.digest`. The rootfs digest itself depends on nothing, which is what lets
   a low-memory signer do it in a first round-trip.
+* **The flashhead on a re-key.** `rkloader.py splice` does not sign the idblock copy
+  embedded in `download.bin`, so after a re-key `verify` and `check` still fail it.
+  `tools/airgap-sign.py splice` signs it with `idblock.sig` (see
+  [The flashhead](#the-flashhead-is-a-second-idblock)).
 
 `rkloader.py splice` refuses a signature that does not verify against the key
 embedded in the image, and `luckfox_release.py inject` refuses a `.minisig`
@@ -463,10 +467,11 @@ where a ~225 MB image bundle can be staged:
   chunks). NAND/eMMC builds get their MicroSD slot as removable storage from a
   device-tree override (`apply_sdmmc_dts_patch`); the SDK wired it as SDIO.
 - **Luckfox Pico Mini (64 MB)** — carries the signers too: they are ~55 KB of
-  stdlib and every heavy path streams, so a full mini-bundle re-sign peaks at
-  ~14 MB of Python heap (measured in-memory against a production bundle). The
-  app warns when free memory is low before running the heavy actions and points
-  at Sign Digests on Card as the fallback.
+  stdlib and every heavy path streams, so a full mini-bundle re-sign was measured at
+  ~14 MB of Python heap (in-memory, on a PC, against a production bundle). But
+  the app refuses Resign Release and Force Rootfs Check on this board (both have
+  crashed it) and points at Air-Gap Signing instead; the other actions warn when
+  free memory is low.
 - **Any board, any time** — the *digest signer* role needs no storage at all:
   a few dozen bytes in, one signature out (below).
 
@@ -507,9 +512,9 @@ before powering the board on — these images do not detect hot-swapped cards (s
 
 # written back by the device:
   download.sig        # 256 B raw RSA-PSS, little-endian
-  idblock.sig         # 256 B
-  uboot.sig           # 256 B
-  boot.sig            # 256 B
+  idblock.sig         # 256 B, little-endian
+  uboot.sig           # 256 B, big-endian
+  boot.sig            # 256 B, big-endian
   rootfs.minisig      # minisign text format (~200 B)
 
 # also written back by the device - the public halves of whatever keys it used,

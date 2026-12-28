@@ -28,8 +28,11 @@ python3 $SB/rkloader.py verify download.bin --pubkey release.pub
 python3 $SB/rkloader.py verify idblock.img  --pubkey release.pub
 python3 $SB/fitsign.py  verify uboot.img    --pubkey release.pub
 python3 $SB/fitsign.py  verify boot.img     --pubkey release.pub
-python3 $SB/minisign.py verify rootfs.img   --pubkey release-rootfs.pub
+python3 $SB/minisign.py verify rootfs.img   --pubkey release-rootfs.pub   # MicroSD release folders only
 ```
+
+NAND and eMMC bundles have no `rootfs.img.minisig` / `rootfs.img.size` beside the rootfs, and on NAND the
+signature covers the logical UBI volume, not the file. For those, use `luckfox_release.py check` (below).
 
 Exit status is `0` for a good signature and `2` for a bad one, so these compose
 in a script.
@@ -77,7 +80,8 @@ Worth knowing so the checks are not over-read:
   ```bash
   python3 $SB/verify-fit-payloads.py payloads boot.img
   ```
-- **rootfs** — exactly the first `<image>.size` bytes, hashed with BLAKE2b-512.
+- **rootfs** — exactly the first `ROOTFS_SIGNED_SIZE` bytes (a value inside `boot.img`'s verifier; `rootfs.img.size`
+  in a MicroSD folder), of the logical UBI volume on NAND, hashed with BLAKE2b-512.
   The partition is padded beyond that, and the padding is deliberately not
   covered.
 - **Not covered by any signature:** `userdata.img`, `env.img`. `userdata.img`
@@ -87,10 +91,11 @@ Worth knowing so the checks are not over-read:
 
 ## 2. Reproducibility
 
-A signed image is **not** byte-reproducible, for two reasons that have nothing
-to do with the source: the RSA-PSS salt is random, and mkimage stamps a live
-wall-clock `timestamp` into the signature node. Both live *outside* the signed
-region, so they can be zeroed without invalidating anything.
+A signed image only matches a rebuild byte for byte if both were signed with the same
+key: current builds derive the RSA-PSS salt from the digest and zero the FIT `timestamp`.
+Older releases, and images signed with the vendor tools, also carry a random salt and a
+live wall-clock `timestamp`. All of these live *outside* the signed region, so they can be
+zeroed for a comparison.
 
 `canonicalise` zeroes exactly those bytes, plus the embedded public key:
 
@@ -112,7 +117,8 @@ behaviour of the canonical form:
   `fdt` payload, and that payload's hash is covered. Rebuild with the *same
   public key* (which is published, so anyone can) and it matches.
 
-For the rootfs, compare the image directly — it carries no key-dependent bytes:
+For the rootfs, compare the image directly — it carries no key-dependent bytes (on NAND
+there is no `rootfs.img.size`: compare `sha256sum rootfs.img`):
 
 ```bash
 head -c "$(cat rootfs.img.size)" rootfs.img | sha256sum

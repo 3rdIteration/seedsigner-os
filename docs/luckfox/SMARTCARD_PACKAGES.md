@@ -1,6 +1,6 @@
 # Smartcard Support Packages
 
-This directory contains external buildroot packages for smartcard hardware wallet support in SeedSigner.
+`opt/external-packages/` contains external buildroot packages for smartcard hardware wallet support in SeedSigner.
 
 ## Packages Included
 
@@ -14,7 +14,7 @@ This directory contains external buildroot packages for smartcard hardware walle
 
 **Dependencies:**
 - host-swig (build-time, for C wrapper generation)
-- PC/SC middleware (runtime, provided by pcscd)
+- pcsc-lite (build-time and runtime; provides pcscd)
 
 **Files:**
 - `python-pyscard/Config.in` - Buildroot configuration option
@@ -76,18 +76,18 @@ external-packages/
 
 **1. Package Discovery:**
 
-Buildroot discovers external packages through the `BR2_EXTERNAL_SEEDSIGNER_PATH` variable which points to this directory. The build scripts add menu entries:
+The Luckfox SDK does not use `BR2_EXTERNAL`, so the build scripts copy the packages into the SDK Buildroot's `package/` directory and add menu entries:
 
 ```makefile
 menu "SeedSigner"
-    source "$BR2_EXTERNAL_SEEDSIGNER_PATH/package/python-pyscard/Config.in"
-    source "$BR2_EXTERNAL_SEEDSIGNER_PATH/package/python-pysatochip/Config.in"
+    source "package/python-pyscard/Config.in"
+    source "package/python-pysatochip/Config.in"
 endmenu
 ```
 
 **2. Configuration:**
 
-In `buildroot/configs/luckfox_pico_defconfig`:
+In `opt/luckfox/configs/luckfox_pico_defconfig`:
 ```
 BR2_PACKAGE_PYTHON_PYSCARD=y
 BR2_PACKAGE_PYTHON_PYSATOCHIP=y
@@ -112,6 +112,7 @@ PYTHON_PYSCARD_VERSION = 2.3.1
 PYTHON_PYSCARD_SITE = $(call github,LudovicRousseau,pyscard,$(PYTHON_PYSCARD_VERSION))
 PYTHON_PYSCARD_SETUP_TYPE = setuptools
 PYTHON_PYSCARD_LICENSE = LGPL
+PYTHON_PYSCARD_DEPENDENCIES += pcsc-lite
 PYTHON_PYSCARD_DEPENDENCIES += host-swig
 PYTHON_PYSCARD_ENV += SWIG="$(HOST_DIR)/bin/swig"
 
@@ -120,7 +121,7 @@ $(eval $(python-package))
 
 **python-pysatochip.mk:**
 ```makefile
-PYTHON_PYSATOCHIP_VERSION = 0.5-alpha
+PYTHON_PYSATOCHIP_VERSION = 0.6a
 PYTHON_PYSATOCHIP_SITE = $(call github,3rdIteration,pysatochip,$(PYTHON_PYSATOCHIP_VERSION))
 PYTHON_PYSATOCHIP_SETUP_TYPE = setuptools
 PYTHON_PYSATOCHIP_LICENSE = LGPL
@@ -184,7 +185,7 @@ To add a new external package:
 
 1. **Create package directory:**
    ```bash
-   mkdir buildroot/external-packages/python-mypackage
+   mkdir opt/external-packages/python-mypackage
    ```
 
 2. **Create Config.in:**
@@ -217,9 +218,9 @@ To add a new external package:
    BR2_PACKAGE_PYTHON_MYPACKAGE=y
    ```
 
-6. **Add to build script menus:**
+6. **Add to build script menus** (`opt/luckfox/os-build.sh` and `opt/luckfox/build-local.sh`):
    ```
-   source "$BR2_EXTERNAL_SEEDSIGNER_PATH/package/python-mypackage/Config.in"
+   source "package/python-mypackage/Config.in"
    ```
 
 ## References
@@ -236,4 +237,4 @@ These external packages are separately licensed:
 - **python-pyscard:** LGPL (see package source)
 - **python-pysatochip:** LGPL (see package source)
 
-The integration files (Config.in, .mk files, patches) are part of the seedsigner-luckfox-pico repository.
+The integration files (Config.in, .mk files, patches) are part of the seedsigner-os repository.

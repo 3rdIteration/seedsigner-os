@@ -30,7 +30,7 @@ and hardware-proven** (the bench runs behind that claim are in
 | Check someone else's release | [verifying-a-release.md](verifying-a-release.md) |
 | The signature formats and pure-Python signers in depth | [airgapped-signing.md](airgapped-signing.md) |
 | What is not implemented yet | [§6 Possible future work](#6-possible-future-work) |
-| Why something is the way it is | [§4 Technical notes](#4-technical-notes), [§5 Implementation notes](#5-implementation-notes), [§6 Findings and history](#7-findings-open-questions-and-history) |
+| Why something is the way it is | [§4 Technical notes](#4-technical-notes), [§5 Implementation notes](#5-implementation-notes), [§7 Findings and history](#7-findings-open-questions-and-history) |
 
 > **Burning the fuse cannot be undone.** A board fused to your key boots and flashes only firmware
 > signed by that key, for the rest of its life. Lose the key and the board can never be updated.
@@ -259,10 +259,10 @@ This is what every build already does with the dev keys. Point it at your own ke
 | Variable | Meaning |
 |---|---|
 | `SEEDSIGNER_FIT_SIGNATURE=1` | Enable U-Boot/SPL signature enforcement and sign the whole chain (CI input `signing: on`, the default). |
-| `SEEDSIGNER_FIT_KEY_DIR` | Directory holding `dev.key` + `dev.pubkey` + `dev.crt` for the RSA key (make them with `secure-boot/make-dev-keys.sh`, or `--from <pem>` for a BIP85 export). Default: the committed public dev key. |
+| `SEEDSIGNER_FIT_KEY_DIR` | Directory holding `dev.key` + `dev.pubkey` + `dev.crt` for the RSA key (make them with `secure-boot/make-dev-keys.sh`, or `--from <pem>` for a BIP85 export). Default: the committed public dev key. **Only `build-local.sh` honours it: the Docker wrapper `build.sh` does not pass it into the container, so a Docker build silently signs with the public dev key.** |
 | `SEEDSIGNER_ROOTFS_KEY_DIR` / `SEEDSIGNER_ROOTFS_KEY_PASSPHRASE` | Minisign `dev.key`/`dev.pubkey` for the rootfs, and its passphrase (required for a real key; the committed dev key uses the public passphrase `seedsigner-dev`). |
 | `SEEDSIGNER_ROOTFS_VERIFY_UNFUSED=1` | Also verify the rootfs on unfused boards (CI input `rootfs_verify_unfused`; [§5.2](#52-rootfs-verification-implementation)). |
-| `SEEDSIGNER_FIT_BURN_KEY_HASH=1` | **Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. |
+| `SEEDSIGNER_FIT_BURN_KEY_HASH=1` | **Arm the fuse** in the built loader ([§3.2](#32-ways-to-arm)). Never set by CI. `os-build.sh` (Docker) also demands `SEEDSIGNER_SB_CONFIRM=I-UNDERSTAND-THIS-BURNS-A-FUSE`; **`build-local.sh` asks for no confirmation, and without `SEEDSIGNER_FIT_KEY_DIR` it arms a burn to the public dev key.** |
 
 What the build signs, and in what order:
 
@@ -404,9 +404,10 @@ Things to know:
 
 ### 2.5 MicroSD and eMMC releases
 
-A NAND release is a folder of partition images. A **MicroSD/eMMC release is the same folder**
+A NAND release is a folder of partition images. A **MicroSD release is the same folder**
 (`fit-sign-tree-<profile>/` in the build artifacts) **plus a flashable whole-card `.img` built from
-it**. So re-signing one is: re-sign the folder by any method above, then rebuild the image.
+it**. (An eMMC release is only a folder, `…-emmc-files-…/`: re-sign it and flash it over USB like a
+NAND one.) So re-signing a MicroSD release is: re-sign the folder by any method above, then rebuild the image.
 
 ```bash
 # ... re-sign <folder> exactly as in 2.1-2.4, then:
@@ -484,8 +485,9 @@ is no NAND to flash, and USB Download mode does not write it. Three ways, in ord
 
 3. **The card's own `sd_update.txt`**, which on an SD release writes the card itself (`mmc write`,
    where a NAND release uses `mtd write`). It is the U-Boot auto-flash path, driven from a FAT
-   partition holding the images. `luckfox_release.py sd-update <folder>` checks its write lengths and
-   `--fix` repairs them. Remember it is unsigned code execution
+   partition holding the images. `luckfox_release.py sd-update` only
+   understands the NAND (`mtd write`) form, so it does **not** check or repair this script's write
+   lengths. Remember it is unsigned code execution
    ([§4.7](#47-removable-media-sd_updatetxt-signed-images-and-rollback)).
 
 **What USB/SocToolkit can and cannot do here.** `upgrade_tool db` only loads a loader into RAM
@@ -558,7 +560,10 @@ The runnable, staged version of this (keys, build, flash, burn, confirm) is the
 A loader whose SPL DTB carries `burn-key-hash = <1>` writes the key hash to OTP and enables secure
 boot on its first boot. Three ways to produce one:
 
-- **In-build:** `SEEDSIGNER_FIT_BURN_KEY_HASH=1` (with `SEEDSIGNER_FIT_SIGNATURE=1`). Bench row C3.
+- **In-build:** `SEEDSIGNER_FIT_BURN_KEY_HASH=1` with `SEEDSIGNER_FIT_SIGNATURE=1` **and
+  `SEEDSIGNER_FIT_KEY_DIR` pointing at your own key** (without it the armed key is the public dev key),
+  using `build-local.sh`: the Docker wrapper passes neither the key directory nor the confirmation
+  token, so a Docker build refuses to arm ([§2.1](#21-build-it-signed-on-a-pc)). Bench row C3.
 - **On an existing release, on a PC:** `rkloader.py setburn idblock.img --confirm
   I-UNDERSTAND-THIS-BURNS-A-FUSE`, then `rkloader.py sign`. The armed DTB is byte-identical to the
   SDK's ([airgapped-signing.md](airgapped-signing.md#arming-the-otp-burn)).
@@ -892,8 +897,8 @@ flashhead). Full detail, including how each was recovered, is in
 The shipped DTB has `otp@ff3d0000` (`rockchip,rv1106-otp`) enabled and the kernel sets
 `CONFIG_ROCKCHIP_OTP=y`. It is used only for chip identity — `cpu_code`, `otp_id`, `cpu_leakage` —
 surfaced as the `Serial` line in `/proc/cpuinfo`. The Linux driver is **read-only on RV1106**:
-`rv1106_data` in `drivers/nvmem/rockchip-otp.c` sets `.size = 0x80` and has no `.reg_write`, and those
-128 bytes already hold factory cells ([§6.1](#61-device-identity-pin-and-anti-phishing-words)).
+`rv1106_data` in `drivers/nvmem/rockchip-otp.c` has no `.reg_write` and stock sets `.size = 0x80`
+(this build raises it to `0x100`, `patch-otp-size.sh`), and the first 128 bytes already hold factory cells ([§6.1](#61-device-identity-pin-and-anti-phishing-words)).
 
 This nvmem device exposes a **non-secure view** that does *not* contain the secure-boot enable flag
 or the key hash — the SPL reads those through a separate hardware path (the
@@ -958,7 +963,7 @@ trivial on SD boards, where it sits on the removable card, and reachable on NAND
   volume) but wrong for non-dev, where readonly-rootfs packs **squashfs** into a *static* UBI volume
   exposed as `/dev/ubiblock0_0` ("Waiting for root device", no recovery short of reflash).
   `apply_signed_nand_bootargs` now branches on the resolved readonly-rootfs setting and bakes
-  `ubi.block=0,rootfs root=/dev/ubiblock0_0 rootfstype=squashfs ubi.mtd=6 rk_dma_heap_cma=<size>` for
+  `ubi.block=0,rootfs root=/dev/ubiblock0_0 rootfstype=squashfs ubi.mtd=5 rk_dma_heap_cma=<size>` for
   non-dev — the same split the SDK's own `__GET_TARGET_PARTITION_FS_TYPE` makes for spi_nand.
 - **2026-09-14 — on signed builds the env partition cannot touch bootargs at all.** Both import paths
   in `env/envf.c` are guarded by `CONFIG_IS_ENABLED(FIT_SIGNATURE)`: `env_get_string()` returns NULL
@@ -1011,12 +1016,14 @@ defence in depth.
 does not prevent interruption** — the SDK's `common/autoboot.c` runs the abort check whenever
 `bootdelay >= 0`, and the Kconfig help says so: *"set to 0 to autoboot with no delay, but you can stop
 it by key input ... set to -2 to autoboot with no delay and not check for abort."* Holding CTRL+C on
-the UART at power-on reaches a U-Boot `=>` prompt (bench row B1), and on a fused board that still means
-memory read/write and control of the environment. Rockchip also extended the abort test with
+the UART at power-on reaches a U-Boot `=>` prompt on an unfused board (bench row B1), which means
+memory read/write and control of the environment; the fused board tested reached no prompt
+([§6.5](#65-locking-the-u-boot-console)). Rockchip also extended the abort test with
 `|| env_get("cli")`, so a `cli` environment variable reaches the prompt with no keypress at all. A
-locked-down build needs `CONFIG_BOOTDELAY=-2` (which the env partition cannot undo, see above) and
-`CONFIG_CONSOLE_DISABLE_CLI=y`, since upstream U-Boot still drops into its CLI when `bootcmd` fails.
-Check on hardware what a failed boot actually does. **Neither is set today** — the build uses
+locked-down build needs `CONFIG_CONSOLE_DISABLE_CLI=y`, since upstream U-Boot still drops into its
+CLI when `bootcmd` fails. (`CONFIG_BOOTDELAY=-2` is not an option here: it would disable the
+bootcount→Loader failover, [§6.5](#65-locking-the-u-boot-console).)
+Check on hardware what a failed boot actually does. **It is not set today** — the build uses
 `CONFIG_BOOTDELAY=0` ([§6.5](#65-locking-the-u-boot-console)).
 
 ### 4.7 Removable media: `sd_update.txt`, signed images, and rollback
@@ -1089,9 +1096,10 @@ RSA-PSS `/configurations/conf/signature/value`) followed by the image **data sto
 (`data-position` / `data-size`). Recomputing sha256 over each external payload matches the stored
 `hash` node exactly, and the `kernel` payload hash equals the value seen at boot on UART.
 
-**Every payload and all metadata in these two FITs is key-independent — the only key-dependent bytes
-are the 256-byte `signature/value`, and the pubkey isn't even in these FITs (it's in the loader's SPL
-DTB).** So a signed release verifies as "reproducible payloads + a detached signature": rebuild with
+**In `boot.img` every payload and all metadata is key-independent — the only key-dependent bytes
+are the 256-byte `signature/value`. `uboot.img` differs in one place: its `fdt` payload also embeds the
+public key U-Boot checks `boot.img` with, so that payload only matches a rebuild signed with the same
+key.** So a signed release verifies as "reproducible payloads + a detached signature": rebuild with
 the same config, then `verify-fit-payloads.py compare <release-image> <rebuilt-image>` must report
 every payload MATCH. Authenticity is checked separately against the published pubkey
 ([verifying-a-release.md](verifying-a-release.md)).
@@ -1113,12 +1121,11 @@ in-build by `deterministic-sign.sh`:
 
 ### 4.9 The hardware crypto driver is not built
 
-`opt/luckfox/os-build.sh` sets `CONFIG_CRYPTO_DEV_ROCKCHIP=y` and asserts it, but the hardware crypto
+The build deliberately does not enable `&crypto` / `CONFIG_CRYPTO_DEV_ROCKCHIP`, and the hardware crypto
 driver is **absent from the running kernel** (bench-confirmed) — `/proc/crypto` has no `rk` algorithms
 and `ff440000.crypto` is unbound. The umbrella symbol needs `CONFIG_CRYPTO_DEV_ROCKCHIP_V3=y` (the
-RV1106 sub-option) to compile any code, and the build's assertion only greps the defconfig text, so it
-reports success regardless. Harmless — SeedSigner uses software crypto — but pinning `&crypto` in the
-DTS is currently a no-op. The `&rng` pin, by contrast, is real and working (see
+RV1106 sub-option) to compile any code, so pinning `&crypto` in the DTS alone would do nothing.
+Harmless — SeedSigner uses software crypto. The `&rng` pin, by contrast, is real and working (see
 [`docs/hwrng.md`](../hwrng.md)). This is the Linux driver; U-Boot's PKA use (§4.1) is separate and works.
 
 ---
@@ -1143,7 +1150,7 @@ no new cryptographic machinery.
 
 **Space budget.** boot partition **4M**; stock `boot.img` **2.65MB**; headroom **~1.3MB**. That fits
 busybox plus a compact verifier. It does **not** fit GnuPG2, which is already in the rootfs at ~2MB
-(`opt/luckfox/configs/luckfox_pico_defconfig:490-491`).
+(`opt/luckfox/configs/luckfox_pico_defconfig:495-496`).
 
 **Pin a key, not a hash.** There is an in-repo precedent for hash pinning:
 [`opt/rootfs-overlay/etc/mdev/mdev.sh`](../../opt/rootfs-overlay/etc/mdev/mdev.sh) refuses to mount
@@ -1179,9 +1186,8 @@ read of the volume per power-on (a few seconds, bench §7.7), while the device i
 
 Implemented for **every boot medium** — NAND, MicroSD and eMMC — behind `SEEDSIGNER_FIT_SIGNATURE=1`
 (the same opt-in that signs `boot.img`). Everything is in `opt/luckfox/`; nothing changes for
-unsigned builds. The one board-specific mapping currently implemented is the Mini's DTS
-(`apply_signed_nand_bootargs`); other profiles skip bootargs baking with a notice rather than
-guessing.
+unsigned builds. The board-specific DTS mapping (`apply_signed_nand_bootargs`) covers the Mini, Pro Max and Pico Pi;
+an unknown profile stops the build rather than guessing.
 
 **What is signed, and when.** The rootfs image bytes exactly as they reach the kernel are
 minisign-signed at build time **in pre-hashed mode (`-H`)**: minisign streams the image in
@@ -1200,7 +1206,7 @@ medium:
   appends a hook to the SDK's `mkfs_squashfs.sh` (the raw-partition builder; no UBI involved). The
   stock SD/eMMC board configs use squashfs for rootfs in both variants, and the SDK writes that file
   **verbatim** to partition offset 0 (`build_mkimg`, fs_type=squashfs), so the signed prefix is exactly
-  what the kernel sees; the rest of the (6G) partition is untrusted padding the verifier never reads.
+  what the kernel sees; the rest of the (6656M) partition is untrusted padding the verifier never reads.
   The hook runs at EOF — after patch-fs-determinism's superblock `mkfs_time` pin, which rewrites bytes
   of the image — and records the signed size in `rootfs.img.size`.
 
@@ -1223,7 +1229,7 @@ rewrites `boot.img` ([airgapped-signing.md](airgapped-signing.md#changing-the-ro
 
 **Boot flow.** The medium-specific setup happens in the signed DTB: NAND bakes
 `ubi.mtd=5`/`ubi.block=0,rootfs` (UBI auto-attach), MicroSD/eMMC bake `rootfstype=squashfs` next to
-`root=/dev/mmcblk1p6` (stock was p7 before the `oem` partition was removed) — required because on a signed FIT U-Boot ignores the env partition's
+`root=/dev/mmcblk1p6` (`mmcblk0p6` on eMMC; stock was p7 before the `oem` partition was removed) — required because on a signed FIT U-Boot ignores the env partition's
 `sys_bootargs` entirely ([§4.6](#46-the-kernel-command-line-envf-and-autoboot)). `/init` then reads
 `root=` from the command line to learn the presentation (squashfs-on-ubiblock, raw UBIFS, or
 raw-partition squashfs at `/dev/mmcblk*`), waits for the device, checks whether secure boot is fused on
@@ -1273,17 +1279,18 @@ when they change keys (`luckfox_release.rework_initramfs`). Unfused boards show 
 classes (the orange *SECURE BOOT not enabled* screen already covers that).
 
 **Fuse detection.** The same signed image must boot both fused and unfused boards, so `/init` decides
-per-board whether verification applies — and it does **not** read the OTP itself
-([§4.5](#45-otp-what-linux-can-and-cannot-see)). It parses U-Boot's own verdict off the kernel command
+per-board whether verification applies. It first parses U-Boot's own verdict off the kernel command
 line: `fuse.programmed=1/0`, which `param_parse_pubkey_fuse_programmed()`
 (`arch/arm/mach-rockchip/param.c`) appends to `bootargs` from the preloader's `ATAG_PUB_KEY` — i.e. the
 BootROM's direct read of the secure-boot fuses, passed through U-Boot (which on a fused board is itself
-signature-verified before that line runs). The rule is **verify by default**: only an explicit
-`fuse.programmed=0` with no `fuse.programmed=1` anywhere skips the check. That direction matters —
+signature-verified before that line runs). Any `fuse.programmed=1` means verify. Without it
+(`=0` or no flag at all), `/init` reads OTP byte 0x80 through the nvmem driver (`patch-otp-size.sh`
+exposes it): `0xff` or an empty read means verify, any other value means not fused and **skips the
+check**. The first signal matters —
 `=1` can only come from the ROM atag (never from env), so an attacker who can write the env partition
-cannot forge fusion, and on a fused board the genuine `=1` survives any injected `=0`. A missing flag (a
-different U-Boot build) verifies too: checking when unneeded costs ~15 s of boot; skipping on a locked
-device defeats the feature. On an unfused board `/init` shows an orange
+cannot forge fusion, and on a fused board the genuine `=1` survives any injected `=0`. A missing flag
+(a different U-Boot build) does **not** force verification by itself; it leaves the decision to the OTP
+byte. On an unfused board `/init` shows an orange
 `SHIELDSIGNER / SECURE BOOT not enabled` screen held for 5 s, then boots without verifying.
 
 **Forced verification on unfused boards (opt-in).** If the initramfs contains `/force-rootfs-verify`,
@@ -1828,10 +1835,10 @@ enters maskrom on every board, fused or not (bench row C6), and maskrom accepts 
   `idblock.img` from it. Two ways to move to v1.16:
   - **in the SDK fork** (`3rdIteration/luckfox-pico`) — add the v1.16 blobs to
     `sysdrv/source/uboot/rkbin/bin/rv11/`, point the ini's `CODE471 Path1` and `FlashData` at
-    `rv1106_ddr_924MHz_v1.16.bin`, and bump `opt/luckfox/SDK_COMMIT`. One change, picked up by all
-    three build paths. Preferred.
+    `rv1106_ddr_924MHz_v1.16.bin`, and bump `opt/luckfox/SDK_COMMIT`. One change, picked up by every
+    build path. Preferred.
   - **in this repo** — vendor the blob with a SHA-256 pin (as the initramfs binaries are) and patch
-    the ini during the SDK patch step, in `build-luckfox.yml`, `os-build.sh` and `build-local.sh`.
+    the ini during the SDK patch step, in `os-build.sh` (Docker and CI) and `build-local.sh`.
 
   Then validate NAND boot, SD boot and `db` on the Mini, Pro Max and Pico Pi (the DDR blob is what
   brings up each board's DRAM), and a signed build's `check`.
@@ -2121,8 +2128,9 @@ The initramfs verifier was exercised on both a fused and an unfused Mini (dev va
 | E4 | First fuse-detection implementation (nvmem byte read), fused board | `/init` logged *secure boot NOT fused* and **skipped** verification on a fused board | Caught by E1's absence of the PASSED screen. Root cause: the kernel `rockchip-otp` nvmem driver exposes a non-secure OTP view that does not contain the secure-boot enable flag (SPL reads it via the separate `rv1106_spl_rockchip_otp_start/stop` path); byte 0x80 of the blob is the chip ID `"RV\x11\x03"` on both boards. Fixed by trusting U-Boot's `fuse.programmed` cmdline flag instead (§5.2 **Fuse detection**) |
 
 The rootfs link works end-to-end (E1), degrades gracefully on unfused hardware (E2), and fails closed
-against tampering (E3). The nvmem approach is retired; no kernel patch for OTP readability ships with
-signed builds.
+against tampering (E3). The nvmem read was retired after this run, but has since come back as the second signal
+when `fuse.programmed=1` is missing, with a kernel patch that exposes the byte (`patch-otp-size.sh`,
+§5.2).
 
 ### 7.8 Bench: first fuse to a re-signed key (2026-09-21)
 

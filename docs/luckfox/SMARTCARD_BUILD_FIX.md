@@ -1,5 +1,9 @@
 # Smartcard Package Build Fix Documentation
 
+> **Historical note.** Written for the original standalone `seedsigner-luckfox-pico` repo. In this repo all custom
+> packages live in `opt/external-packages/` only, `buildroot/` is `opt/luckfox/`, and CI runs `os-build.sh` in Docker,
+> so there are two scripts to change (`os-build.sh`, `build-local.sh`), not three.
+
 ## Issue
 
 Build failed after adding python-pyscard and python-pysatochip packages with error:
@@ -215,7 +219,7 @@ ls /usr/lib/python3.*/site-packages/pysatochip/
 ### When Adding New External Packages
 
 **For LuckFox SDK builds:**
-1. Place package files in `buildroot/external-packages/<package-name>/`
+1. Place package files in `opt/external-packages/<package-name>/`
 2. Ensure build scripts copy them to SDK's package directory
 3. Reference in menu as `source "package/<package-name>/Config.in"`
 4. **Never use BR2_EXTERNAL_* variables** - they don't work
@@ -236,14 +240,14 @@ ls /usr/lib/python3.*/site-packages/pysatochip/
 **Template for adding new package:**
 ```bash
 # 1. Create package structure
-buildroot/external-packages/python-newpackage/
+opt/external-packages/python-newpackage/
 ├── Config.in
 ├── python-newpackage.mk
 ├── python-newpackage.hash
 └── patches/ (if needed)
 
 # 2. Package is auto-copied by build scripts (already implemented)
-# 3. Add to menu in all 3 build scripts:
+# 3. Add to menu in both build scripts (os-build.sh, build-local.sh):
 source "package/python-newpackage/Config.in"
 
 # 4. Enable in defconfig:

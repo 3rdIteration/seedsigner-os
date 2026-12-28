@@ -6,9 +6,9 @@ secure boot does and does not protect, §2 for the ways to sign a release, and �
 for arming, the consequences of the fuse, and recovery. This document is the
 step-by-step bench version of §3.
 
-Everything up to Stage D is reversible (reflash). **Stage D burns a one-time
-fuse and cannot be undone.** Do Stages 0–C on a board you have *not* fused, and
-answer the recovery question in [§Recovery](#recovery--answer-this-before-stage-d)
+Everything up to Stage 4 is reversible (reflash). **Stage 4 burns a one-time
+fuse and cannot be undone.** Do Stages 0–3 on a board you have *not* fused, and
+answer the recovery question in [§Recovery](#recovery--answer-this-before-stage-4)
 before burning anything.
 
 Commands below were validated in WSL against `rkbin` @ `3rdIteration/rkbin` and a
@@ -137,7 +137,7 @@ no protection and the board can then never move to a real key. See
 > **A signed FIT disables runtime device-tree edits — bake anything that relied on
 > them.** U-Boot won't rewrite a signed, conf-required FIT's DTB at boot, so two
 > things that normally happen at runtime break on a signed build and must be baked
-> into the DTB at build time. The opt-in build already does both for the Mini:
+> into the DTB at build time. The signed build already does both for all three boards:
 > - **Kernel command line** — the SDK injects the NAND `root=ubi0:rootfs …` at
 >   runtime; signed, it uses the DTB's baked SD default and hangs at "Waiting for
 >   root device". `apply_signed_nand_bootargs` bakes the NAND cmdline in.
@@ -157,9 +157,9 @@ build so the loader/uboot/boot are signed by it:
   dev.{key,pubkey,crt}>` (generate with
   [`secure-boot/make-dev-keys.sh`](../../opt/luckfox/secure-boot/make-dev-keys.sh),
   including `--from` a BIP85 PEM). A host path resolves natively here.
-- **Docker:** a host path can't be handed to the container. Either use the native
-  path above, or (advanced) mount your key dir in and point `SEEDSIGNER_FIT_KEY_DIR`
-  at the mount.
+- **Docker:** not supported. `build.sh` neither mounts a key directory nor passes
+  `SEEDSIGNER_FIT_KEY_DIR` into the container, so the build **silently signs with
+  the public dev key**. Use the native path above.
 
 ## Stage 2 — (legacy) host re-sign — NOT used on this SDK
 
@@ -169,8 +169,10 @@ build so the loader/uboot/boot are signed by it:
 > no `-k`, no `fit-sign`, no `sign.readonly_config` emission anywhere in
 > `project/build.sh`). The build in Stage 1 signs everything in place instead, so
 > the raw output is already bootable and — when built with your real key — already
-> protected. The `sign-secure-boot.sh --build-tree` path and the exported
-> `fit-sign-tree/` remain only for a future SDK that emits that config; skip them.
+> protected. The `sign-secure-boot.sh --build-tree` path remains only
+> for a future SDK that emits that config; skip it. (The exported
+> `fit-sign-tree-<board>/` folder is still useful: it is the release folder you
+> re-sign for a MicroSD image, `secure-boot.md` §2.5.)
 
 The rest of this section (the old `fit-sign.sh` invocation) is retained below for
 reference only.
@@ -193,9 +195,8 @@ bash "$SB/sign-secure-boot.sh" sign --keys ~/keys \
 ```
 
 The `--build-tree` path uses `~/keys/dev.{key,pubkey,crt}` (via `fit-sign.sh`),
-which `gen-key` produced above. On path B, if you already built with the real key
-you can skip straight to the burn (Stage 4) — Stage 2 is then only needed to set
-`--burn-key-hash`.
+which `gen-key` produced above. If you already built with the real key you can
+skip straight to Stage 3.
 
 Verify offline before flashing (`vl`/`vb`/`vi` — all validated to work):
 
@@ -212,8 +213,8 @@ Board in Maskrom (hold BOOT while connecting):
 
 ```sh
 "$TOOLS/rkdeveloptool" ld                              # confirm Maskrom/Loader
-"$TOOLS/rkdeveloptool" db ~/out/signed/download.bin
-"$TOOLS/rkdeveloptool" ul ~/out/signed/download.bin
+"$TOOLS/rkdeveloptool" db <release folder>/download.bin
+"$TOOLS/rkdeveloptool" ul <release folder>/download.bin
 # write the remaining signed partitions with your usual flash tool
 ```
 
@@ -229,14 +230,15 @@ FIT: no signed, no conf required
 Verifying Hash Integrity ... sha256+ OK      <- integrity only, not a signature
 ```
 
-## Recovery — answer this before Stage D
+## Recovery — answer this before Stage 4
 
 Burn **one** sacrificial board and immediately test recovery: does the **BOOT
 button still enter Maskrom** on a fused board, and does Maskrom accept a
 **dev-key-signed** loader afterwards? The answer decides whether every later test
-is recoverable or one-shot. (Independently, note UART CTRL+C reaches a U-Boot
-prompt at `bootdelay=0` — bench-confirmed — so a fused production build also wants
-`CONFIG_BOOTDELAY=-2` and `CONFIG_CONSOLE_DISABLE_CLI=y`.)
+is recoverable or one-shot. (Independently, UART CTRL+C reaches a U-Boot
+prompt at `bootdelay=0` on an unfused board; the fused board tested reached none,
+`secure-boot.md` §6.5. A fused production build would still want
+`CONFIG_CONSOLE_DISABLE_CLI=y`.)
 
 > **Answered on the bench (2026-09-12).** BOOT still enters Maskrom on a fused
 > board; it accepts a **dev-key-signed** loader and **rejects** an unsigned one.
@@ -277,20 +279,24 @@ prompt at `bootdelay=0` — bench-confirmed — so a fused production build also
 ## Stage 4 — the burn (irreversible)
 
 ```sh
-export SEEDSIGNER_SB_CONFIRM=I-UNDERSTAND-THIS-BURNS-A-FUSE
-bash "$SB/sign-secure-boot.sh" sign --keys ~/keys \
-     --images ~/out --build-tree "$SDK/output/image" --burn --tools "$TOOLS"
-# reflash the resulting loader, reboot, watch UART
+cd <release folder>                                       # signed with your key, checked as above
+cp idblock.img ../idblock.unarmed.bak                     # keep the unarmed original
+python3 "$SB/rkloader.py" setburn idblock.img --confirm I-UNDERSTAND-THIS-BURNS-A-FUSE
+python3 "$SB/rkloader.py" sign    idblock.img --key ~/keys/dev.key
+python3 "$SB/rkloader.py" inspect idblock.img             # "OTP key hash" == "SPL burns  (ARMED)"
+python3 "$SB/luckfox_release.py" check .                  # VALID, with "! idblock.img is ARMED"
+# write the armed idblock.img to the board (soctoolkit-cli.md), reboot, watch UART
 ```
 
-`--burn` maps to `fit-sign.sh --burn-key-hash` (sets `burn-key-hash 0x1` in the
-SPL DTB; requires `CONFIG_SPL_FIT_HW_CRYPTO=y`, already on). On first boot the
-loader writes the pubkey hash to OTP. Watch for:
+`setburn` sets `burn-key-hash = <1>` in the SPL DTB (requires
+`CONFIG_SPL_FIT_HW_CRYPTO=y`, already on) and clears the signature, so the image
+must be re-signed. Only `idblock.img` is armed: `rkdeveloptool ul download.bin`
+writes the unarmed copy inside `download.bin` instead. On first boot the SPL
+writes the pubkey hash to OTP. Watch for:
 
 ```
-otp write key success!!!
-SecureBootEn = 1, SecureBootLock = 1
-## Verified-boot: 1              <- was 0
+RSA: Write RSA key hash successfully.
+## Verified-boot: 1              <- was 0; from the next boot on
 ```
 
 > **Bench result (2026-09, RV1103 Mini):** the prebuilt-folder path's
@@ -298,8 +304,7 @@ SecureBootEn = 1, SecureBootLock = 1
 > `--burn`-signed loader produced no `otp write key success`, `Verified-boot`
 > stayed `0`, and the board was left unfused and fully recoverable. `0x20` is the
 > RK3308/PX30 mechanism. **On RV1106 the burn only happens through the FIT
-> `--burn-key-hash` path, which requires a real U-Boot build tree** (Stage 1–2 /
-> `--build-tree`). The `sign-secure-boot.sh` prebuilt `--burn` path now refuses
+> `burn-key-hash` property in the SPL DTB**, set in-build or by `rkloader.py setburn`. The `sign-secure-boot.sh` prebuilt `--burn` path now refuses
 > for this reason.
 
 ## Stage 5 — confirm enforcement
@@ -326,7 +331,7 @@ full-volume read, not a hang.
 
 **Unfused board, same image.** LCD: orange *SHIELDSIGNER / SECURE BOOT not
 enabled*, held ~5 s, then normal boot. UART: `secure boot NOT fused
-(fuse.programmed=0 on cmdline, no =1) — skipping rootfs verification`. If a
+(no fuse.programmed=1 on cmdline and OTP byte not 0xff) — skipping rootfs verification`. If a
 *fused* board shows this instead, the fuse state is being misread — stop and
 investigate (see `secure-boot.md` §7.7, row E4, for how the first attempt failed exactly this way).
 
